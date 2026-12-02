@@ -11,9 +11,9 @@
 :root{--gold:#ffe2a0;--cyan:#7cf6e4;--ink:#080b22;--glass:rgba(18,22,57,.78);--line:rgba(255,226,160,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#f8f5ed;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#464080 0,transparent 48%),radial-gradient(ellipse at 90% 80%,#07536a55,transparent 35%),linear-gradient(145deg,#07091d,#17143d 55%,#080c27);overflow-x:hidden}
 button,input,textarea{font:inherit}button{cursor:pointer}.stars{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 85% 65%,#ffe6a5,transparent),radial-gradient(1px 1px at 35% 80%,#fff,transparent);background-size:260px 220px;animation:drift 35s linear infinite}@keyframes drift{to{background-position:260px 220px}}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:#090b22c9;border-bottom:1px solid var(--line);padding:12px max(16px,calc((100vw - 1180px)/2));display:flex;align-items:center;gap:14px;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:900;letter-spacing:.04em;color:var(--gold)}.brand-mark{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0bd,#b8792c 55%,#523b93);box-shadow:0 0 28px #e8bb6744;font-size:22px}.header-actions{display:flex;gap:8px;align-items:center}.pill,.btn{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#ffffff0c;color:#fff}.btn.primary{background:linear-gradient(120deg,#9a5be8,#edb84c);color:#1a1532;border:0;font-weight:800}.btn.small{padding:7px 11px;font-size:12px}.wrap{width:min(1180px,calc(100% - 28px));margin:auto}.hero{padding:48px 0 28px;text-align:center;position:relative}.eyebrow{color:var(--cyan);letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:800}.hero h1{font-size:clamp(30px,6vw,62px);line-height:1.05;margin:12px 0;background:linear-gradient(90deg,#fff5d8,#ffd36e,#d6c2ff);-webkit-background-clip:text;color:transparent;text-shadow:0 8px 50px #d8a34b22}.hero p{max-width:650px;margin:0 auto;color:#c7c9e2;line-height:1.7}.realm{margin:28px auto 24px;max-width:980px;min-height:280px;border:1px solid var(--line);border-radius:28px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 78%,#d69d5c44,transparent 28%),linear-gradient(180deg,#15143a,#292054 55%,#101b3e);box-shadow:0 24px 80px #0008,inset 0 1px #ffffff22;perspective:900px}.realm:before{content:"";position:absolute;inset:auto -10% -95px;height:220px;background:radial-gradient(ellipse,#f3c56d55,transparent 65%);filter:blur(18px)}.moon{position:absolute;right:13%;top:13%;width:75px;height:75px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8d6,#e5bd79 55%,#9c6b80);box-shadow:0 0 60px #f4d58a88}.palace{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:min(520px,88%);height:160px;filter:drop-shadow(0 12px 18px #0009)}.palace .base{position:absolute;bottom:0;left:8%;width:84%;height:44px;background:linear-gradient(90deg,#4d3268,#d6a95f,#573a78);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}.palace .hall{position:absolute;bottom:40px;left:22%;width:56%;height:82px;background:linear-gradient(90deg,#6a3d54,#e5b56c 48%,#623b5a);border:2px solid #f4d28c;clip-path:polygon(0 24%,50% 0,100% 24%,94% 100%,6% 100%)}.palace .roof{position:absolute;bottom:112px;left:12%;width:76%;height:55px;background:linear-gradient(180deg,#f8d88e,#9b4e42);clip-path:polygon(0 68%,18% 44%,35% 0,65% 0,82% 44%,100% 68%,88% 77%,72% 57%,28% 57%,12% 77%)}.palace .spire{position:absolute;bottom:161px;left:49%;height:30px;width:5px;background:#f6d78e}.cloud{position:absolute;bottom:18px;color:#fff8;font-size:55px;filter:blur(1px);animation:float 8s ease-in-out infinite}.cloud.c1{left:4%}.cloud.c2{right:5%;animation-delay:-4s}@keyframes float{50%{transform:translateY(-13px)}}
+header{position:sticky;top:0;z-index:20;backdrop-filter:none;background:#090b22c9;border-bottom:1px solid var(--line);padding:12px max(16px,calc((100vw - 1180px)/2));display:flex;align-items:center;gap:14px;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:900;letter-spacing:.04em;color:var(--gold)}.brand-mark{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0bd,#b8792c 55%,#523b93);box-shadow:0 0 28px #e8bb6744;font-size:22px}.header-actions{display:flex;gap:8px;align-items:center}.pill,.btn{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#ffffff0c;color:#fff}.btn.primary{background:linear-gradient(120deg,#9a5be8,#edb84c);color:#1a1532;border:0;font-weight:800}.btn.small{padding:7px 11px;font-size:12px}.wrap{width:min(1180px,calc(100% - 28px));margin:auto}.hero{padding:48px 0 28px;text-align:center;position:relative}.eyebrow{color:var(--cyan);letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:800}.hero h1{font-size:clamp(30px,6vw,62px);line-height:1.05;margin:12px 0;background:linear-gradient(90deg,#fff5d8,#ffd36e,#d6c2ff);-webkit-background-clip:text;color:transparent;text-shadow:0 8px 50px #d8a34b22}.hero p{max-width:650px;margin:0 auto;color:#c7c9e2;line-height:1.7}.realm{margin:28px auto 24px;max-width:980px;min-height:280px;border:1px solid var(--line);border-radius:28px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 78%,#d69d5c44,transparent 28%),linear-gradient(180deg,#15143a,#292054 55%,#101b3e);box-shadow:0 24px 80px #0008,inset 0 1px #ffffff22;perspective:900px}.realm:before{content:"";position:absolute;inset:auto -10% -95px;height:220px;background:radial-gradient(ellipse,#f3c56d55,transparent 65%);filter:blur(18px)}.moon{position:absolute;right:13%;top:13%;width:75px;height:75px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8d6,#e5bd79 55%,#9c6b80);box-shadow:0 0 60px #f4d58a88}.palace{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:min(520px,88%);height:160px;filter:drop-shadow(0 12px 18px #0009)}.palace .base{position:absolute;bottom:0;left:8%;width:84%;height:44px;background:linear-gradient(90deg,#4d3268,#d6a95f,#573a78);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}.palace .hall{position:absolute;bottom:40px;left:22%;width:56%;height:82px;background:linear-gradient(90deg,#6a3d54,#e5b56c 48%,#623b5a);border:2px solid #f4d28c;clip-path:polygon(0 24%,50% 0,100% 24%,94% 100%,6% 100%)}.palace .roof{position:absolute;bottom:112px;left:12%;width:76%;height:55px;background:linear-gradient(180deg,#f8d88e,#9b4e42);clip-path:polygon(0 68%,18% 44%,35% 0,65% 0,82% 44%,100% 68%,88% 77%,72% 57%,28% 57%,12% 77%)}.palace .spire{position:absolute;bottom:161px;left:49%;height:30px;width:5px;background:#f6d78e}.cloud{position:absolute;bottom:18px;color:#fff8;font-size:55px;filter:blur(1px);animation:float 8s ease-in-out infinite}.cloud.c1{left:4%}.cloud.c2{right:5%;animation-delay:-4s}@keyframes float{50%{transform:translateY(-13px)}}
 .realm-label{position:absolute;left:20px;top:18px;text-align:left}.realm-label b{display:block;color:var(--gold);font-size:13px;letter-spacing:.12em}.realm-label span{font-size:11px;color:#d0cce8}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 14px}.section-head h2{margin:0;color:var(--gold);font-size:21px}.muted{color:#aeb4d4;font-size:13px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.tile{min-height:132px;text-align:left;padding:17px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#ffffff12,#ffffff05);color:#fff;box-shadow:0 10px 30px #0002;transition:.2s;position:relative;overflow:hidden}.tile:hover{transform:translateY(-4px);border-color:#f4d18a88;background:#ffffff18}.tile .ico{font-size:27px;display:block;margin-bottom:12px}.tile b{display:block;color:#fff0ce;font-size:14px}.tile small{display:block;color:#adb4d2;margin-top:5px;line-height:1.4}.panel{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(16px);border-radius:22px;padding:20px;box-shadow:0 16px 40px #0003}.columns{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.form-row{display:flex;gap:8px;flex-wrap:wrap}.field{width:100%;background:#080c28;border:1px solid #ffffff25;color:#fff;border-radius:12px;padding:12px;outline:none}.field:focus{border-color:#f4d18a}.form-row .field{flex:1;min-width:160px}.list{display:grid;gap:9px;margin-top:14px}.entry{padding:12px;border-radius:13px;background:#ffffff0a;border:1px solid #ffffff12;display:flex;justify-content:space-between;gap:12px}.entry small{color:#aeb4d4}.score{font-size:30px;color:var(--gold);font-weight:900}.hidden{display:none!important}.auth{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:#060817ed;backdrop-filter:blur(16px)}.auth-card{width:min(430px,100%);padding:26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#24204d,#0d1232);box-shadow:0 25px 90px #000a}.auth-card h2{margin:0 0 8px;color:var(--gold)}.auth-card p{color:#bac0dd;font-size:13px;line-height:1.6}.auth-card label{display:block;margin:12px 0 6px;font-size:12px;color:#e8d9b9}.auth-tabs{display:flex;gap:8px;margin:16px 0}.auth-tabs button{flex:1}.notice{font-size:12px;color:#b8c1df;line-height:1.6;margin-top:12px}.toast{position:fixed;z-index:80;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#ffe3a0;color:#201833;border-radius:30px;padding:12px 18px;font-weight:800;font-size:13px;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;color:#8992b8;font-size:11px;padding:40px 10px 28px}.modal{position:fixed;inset:0;z-index:40;background:#030514d9;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(650px,100%);max-height:85vh;overflow:auto;background:#15183d;border:1px solid var(--line);border-radius:22px;padding:22px}.modal-card h3{color:var(--gold);margin-top:0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 14px}.section-head h2{margin:0;color:var(--gold);font-size:21px}.muted{color:#aeb4d4;font-size:13px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.tile{min-height:132px;text-align:left;padding:17px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#ffffff12,#ffffff05);color:#fff;box-shadow:0 10px 30px #0002;transition:.2s;position:relative;overflow:hidden}.tile:hover{transform:translateY(-4px);border-color:#f4d18a88;background:#ffffff18}.tile .ico{font-size:27px;display:block;margin-bottom:12px}.tile b{display:block;color:#fff0ce;font-size:14px}.tile small{display:block;color:#adb4d2;margin-top:5px;line-height:1.4}.panel{border:1px solid var(--line);background:var(--glass);backdrop-filter:none;border-radius:22px;padding:20px;box-shadow:0 16px 40px #0003}.columns{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.form-row{display:flex;gap:8px;flex-wrap:wrap}.field{width:100%;background:#080c28;border:1px solid #ffffff25;color:#fff;border-radius:12px;padding:12px;outline:none}.field:focus{border-color:#f4d18a}.form-row .field{flex:1;min-width:160px}.list{display:grid;gap:9px;margin-top:14px}.entry{padding:12px;border-radius:13px;background:#ffffff0a;border:1px solid #ffffff12;display:flex;justify-content:space-between;gap:12px}.entry small{color:#aeb4d4}.score{font-size:30px;color:var(--gold);font-weight:900}.hidden{display:none!important}.auth{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:#060817ed;backdrop-filter:none;}.auth-card{width:min(430px,100%);padding:26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#24204d,#0d1232);box-shadow:0 25px 90px #000a}.auth-card h2{margin:0 0 8px;color:var(--gold)}.auth-card p{color:#bac0dd;font-size:13px;line-height:1.6}.auth-card label{display:block;margin:12px 0 6px;font-size:12px;color:#e8d9b9}.auth-tabs{display:flex;gap:8px;margin:16px 0}.auth-tabs button{flex:1}.notice{font-size:12px;color:#b8c1df;line-height:1.6;margin-top:12px}.toast{position:fixed;z-index:80;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#ffe3a0;color:#201833;border-radius:30px;padding:12px 18px;font-weight:800;font-size:13px;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;color:#8992b8;font-size:11px;padding:40px 10px 28px}.modal{position:fixed;inset:0;z-index:40;background:#030514d9;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(650px,100%);max-height:85vh;overflow:auto;background:#15183d;border:1px solid var(--line);border-radius:22px;padding:22px}.modal-card h3{color:var(--gold);margin-top:0}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){header{padding:10px 12px}.brand{font-size:12px}.brand-mark{width:34px;height:34px}.header-actions .pill{display:none}.wrap{width:calc(100% - 22px)}.hero{padding-top:34px}.realm{min-height:245px;border-radius:20px}.palace{transform:translateX(-50%) scale(.8);transform-origin:bottom center}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{min-height:116px;padding:13px}.columns{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero h1{font-size:36px}}
 
 .link-item {color:#fff;text-decoration:none;align-items:center;transition:.18s}
@@ -33,7 +33,7 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:#0
 .realm-clock:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff05 48%,transparent 72%);background-size:220% 100%;animation:realmShimmer 12s linear infinite}
 @keyframes realmShimmer{to{background-position:-220% 0}}
 .realm-clock>*{position:relative;z-index:1}
-.clock-card{min-height:174px;backdrop-filter:blur(12px);box-shadow:0 12px 30px #0003,inset 0 1px #ffffff20}
+.clock-card{min-height:174px;backdrop-filter:none;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff20}
 .human-clock{background:radial-gradient(circle at 90% 8%,#62d9f522,transparent 45%),linear-gradient(145deg,#12364b99,#101b36)}
 .lunar-clock{background:radial-gradient(circle at 90% 8%,#c6a2ff22,transparent 45%),linear-gradient(145deg,#33234f99,#171633)}
 .clock-calendar{margin-top:18px;padding:17px;border:1px solid #d8c18c44;border-radius:18px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);box-shadow:inset 0 1px #ffffff12}
@@ -148,7 +148,7 @@ header{
 .panel,.clock-card,.v7-card{
   border-color:rgba(255,226,160,.25);
   box-shadow:var(--ultra-shadow),inset 0 1px rgba(255,255,255,.09);
-  backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:none;
 }
 .tile{
   border-color:rgba(255,226,160,.28);
@@ -161,7 +161,7 @@ header{
   box-shadow:0 20px 48px rgba(0,0,0,.38),0 0 28px rgba(255,211,125,.14);
 }
 .btn,.pill,.v6-action,.v7-tag{
-  backdrop-filter:blur(10px);
+  backdrop-filter:none;
   box-shadow:inset 0 1px rgba(255,255,255,.1);
 }
 .btn.primary{
@@ -198,7 +198,7 @@ footer{letter-spacing:.035em}
 @media(max-width:600px){
   .hero h1{font-size:clamp(30px,9vw,42px)}
   .tile:hover{transform:translateY(-2px)}
-  .panel,.clock-card{backdrop-filter:blur(12px)}
+  .panel,.clock-card{backdrop-filter:none;}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
@@ -450,7 +450,7 @@ img,canvas,svg{max-width:100%}
   #mainLoader .loader-card{width:min(440px,100%);text-align:center;padding:30px 24px;
     border:1px solid rgba(255,226,160,.35);border-radius:26px;
     background:linear-gradient(145deg,rgba(31,34,79,.88),rgba(10,14,43,.9));
-    box-shadow:0 28px 90px #0009,inset 0 1px #ffffff22;backdrop-filter:blur(18px)}
+    box-shadow:0 28px 90px #0009,inset 0 1px #ffffff22;backdrop-filter:none;}
   #mainLoader .loader-emblem{width:76px;height:76px;margin:0 auto 18px;display:grid;place-items:center;
     border-radius:24px;font-size:38px;color:#fff0c4;
     background:linear-gradient(145deg,#b78b55,#7951a8);
@@ -516,15 +516,341 @@ body{background:radial-gradient(ellipse at 50% -12%,#4b438f 0,transparent 46%),r
 @media(max-width:650px){.v8core-stats{grid-template-columns:1fr 1fr}.v8core-form{grid-template-columns:1fr}.v8core-row{grid-template-columns:minmax(0,1fr) auto}.v8core-row>small{grid-column:1}.v8core-row>button{grid-column:2;grid-row:1/3}}
 </style>
 
+<style id="ultra-v11-mega">
+:root{--v11-glow:0 18px 55px rgba(0,0,0,.38)}
+body{background-image:radial-gradient(ellipse at 50% -12%,rgba(105,91,205,.55),transparent 44%),radial-gradient(ellipse at 8% 72%,rgba(28,205,202,.15),transparent 34%),radial-gradient(ellipse at 94% 62%,rgba(172,112,255,.17),transparent 31%),linear-gradient(145deg,#030615,#10183a 52%,#070b25)}
+header{border-bottom-color:#8cf7ef55}.brand-mark{box-shadow:0 0 0 5px #8cf7ef0d,0 0 32px #8cf7ef55,inset 0 1px #fff9}
+.panel,.clock-card,.tile,.v7-card{box-shadow:var(--v11-glow),inset 0 1px #ffffff12}.tile{border-color:#8cf7ef35}
+.tile:focus-visible,.btn:focus-visible,.calendar-day:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.calendar-day{cursor:pointer;transition:transform .16s,border-color .16s,background .16s}.calendar-day:hover{transform:translateY(-2px);border-color:#91fff1aa;background:#91fff11a}.calendar-day.selected{border-color:#91fff1;background:linear-gradient(145deg,#91fff12b,#c6adff22);box-shadow:inset 0 0 0 1px #91fff155,0 0 18px #91fff122}.calendar-day.has-event:after{content:"";width:5px;height:5px;border-radius:50%;background:#91fff1;box-shadow:0 0 8px #91fff1}
+.v11-calendar-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:15px}.v11-calendar-box{padding:15px;border:1px solid #8cf7ef30;border-radius:15px;background:#ffffff08;min-width:0}.v11-calendar-box h3{margin:0 0 10px;color:var(--gold);font-size:15px}.v11-event-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px;border:1px solid #ffffff18;border-radius:11px;background:#ffffff08;margin-top:8px}.v11-event-row small{display:block;color:#aeb8d8;margin-top:4px}.v11-event-row button{flex:0 0 auto}.v11-empty{padding:12px;color:#aeb8d8;border:1px dashed #ffffff25;border-radius:11px;font-size:12px}.v11-release{color:#91fff1!important}
+@media(max-width:650px){.v11-calendar-tools{grid-template-columns:1fr}.calendar-day{min-height:52px}.calendar-day .solar{font-size:13px}.calendar-day .lunar{font-size:9px}}
+</style>
+
+
+<style id="v11-link-hub">
+.links-hub{isolation:isolate}
+.links-hub:before{background:radial-gradient(ellipse at 4% 0%,rgba(115,94,231,.24),transparent 42%),radial-gradient(ellipse at 100% 90%,rgba(50,231,212,.14),transparent 42%),linear-gradient(135deg,rgba(8,15,42,.25),transparent)}
+.links-hero{min-height:160px;border-color:#91fff15c;background:linear-gradient(112deg,rgba(29,39,92,.96),rgba(39,29,83,.88) 53%,rgba(10,91,91,.72));box-shadow:inset 0 1px #ffffff24,0 18px 45px #0005}
+.links-orbit{border-radius:50%;width:66px;height:66px;flex-basis:66px;background:radial-gradient(circle at 35% 28%,#fff4cf,#d9ae64 40%,#7561bc 75%);color:#18234b;box-shadow:0 0 0 8px #ffffff0a,0 0 34px #91fff155}
+.links-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #91fff155;border-radius:99px;background:#91fff112;letter-spacing:.16em}
+.links-kicker:before{content:"";width:6px;height:6px;border-radius:50%;background:#91fff1;box-shadow:0 0 10px #91fff1}
+.links-hero h2{letter-spacing:.015em;text-shadow:0 3px 18px #0006}
+.links-count{min-width:88px;padding:12px;border:1px solid #ffe2a055;border-radius:16px;background:#070d2b55;text-align:center}
+.links-count strong{display:block;font-size:30px;line-height:1.1;color:#ffe2a0;font-variant-numeric:tabular-nums}
+.links-count span{font-size:9px;letter-spacing:.18em;color:#b9f9f0}
+.links-tools{flex-wrap:wrap}
+.links-search-wrap{min-width:min(100%,280px)}
+.links-search-wrap .field{border-color:#91fff144;background:#08132cbb;box-shadow:inset 0 1px #ffffff0c}
+.links-filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 15px}
+.links-filter{border:1px solid #ffffff24;border-radius:99px;padding:8px 13px;background:#ffffff09;color:#c9d4ef;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:.18s}
+.links-filter:hover,.links-filter.active{border-color:#91fff1a8;color:#91fff1;background:#91fff11a;box-shadow:0 0 18px #91fff11a}
+.links-section-label{display:flex;align-items:center;gap:9px;margin:13px 0 10px;color:#ffe6a6;font-size:10px;font-weight:900;letter-spacing:.17em}
+.links-section-label:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#ffe6a644,transparent)}
+.link-card{position:relative;overflow:hidden;border-color:#9aabff30;background:linear-gradient(145deg,#ffffff12,#101c3a88);backdrop-filter:none;}
+.link-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,#91fff1,#b99bff,#ffe2a0);opacity:.65}
+.link-card.link-featured{border-color:#ffe2a066;background:linear-gradient(125deg,#7760c33a,#91fff10c)}
+.link-card.link-featured:before{width:3px;opacity:1}
+.link-symbol{background:linear-gradient(145deg,#91fff126,#b99bff24);border-color:#91fff14a}
+.link-copy b{font-size:13px}
+.link-open{color:#91fff1;background:#91fff117;border:1px solid #91fff12b}
+.link-card:hover .link-open{color:#07152b;background:#91fff1;transform:translate(2px,-2px)}
+.custom-links-grid .custom-link-row{min-height:78px;padding:12px 14px;background:linear-gradient(145deg,#ffffff12,#101c3a88);border-color:#91fff13a}
+.custom-link-row .link-symbol{width:40px;height:40px;flex-basis:40px;font-size:20px}
+.custom-link-row .link-copy{display:block;flex:1;min-width:0}
+.custom-link-row .link-copy b{display:block;color:#fff0ce;font-size:13px;overflow-wrap:anywhere}
+.custom-link-row .link-copy small{display:block;margin-top:4px;color:#aeb8d8;font-size:10px}
+.custom-link-row .link-open{width:26px;height:26px;display:grid;place-items:center;border-radius:9px;color:#91fff1;background:#91fff117}
+.custom-link-row button{flex:0 0 auto}
+.links-empty{grid-column:1/-1;padding:22px;border:1px dashed #91fff155;border-radius:15px;text-align:center;color:#b9c6e7;background:#ffffff06}
+@media(max-width:720px){.links-hero{gap:12px}.links-count{min-width:68px;padding:9px}.links-count strong{font-size:24px}.links-tools{align-items:stretch}.links-live{font-size:9px}.links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.links-hero{align-items:flex-start}.links-orbit{width:46px;height:46px;flex-basis:46px;font-size:27px}.links-count{min-width:58px}.links-count span{font-size:8px}.links-grid{grid-template-columns:1fr}.link-card{min-height:72px}}
+</style>
+
+
+<style id="v12-song-gioi-upgrade">
+.realm-clock{position:relative;overflow:hidden;border:1px solid #91fff14a;background:linear-gradient(145deg,rgba(18,29,66,.96),rgba(18,17,55,.94) 54%,rgba(8,49,62,.92));}
+.realm-clock:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 8% 0%,#91fff11c,transparent 40%),radial-gradient(ellipse at 96% 18%,#b99bff1d,transparent 36%);opacity:.9}
+.realm-clock>*{position:relative}
+.v12-clock-head{align-items:center;gap:12px;flex-wrap:wrap}
+.v12-clock-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v12-live-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #91fff155;border-radius:99px;background:#91fff112;color:#a9fff1!important;font-size:10px;font-weight:800;letter-spacing:.06em}
+.v12-today-btn{border:1px solid #ffe2a077;border-radius:99px;padding:8px 13px;background:linear-gradient(135deg,#ffe2a022,#b99bff1a);color:#ffe8b0;font:700 11px inherit;cursor:pointer}
+.v12-today-btn:hover{background:#ffe2a033;box-shadow:0 0 18px #ffe2a022}
+.clock-grid{gap:13px}
+.clock-card{position:relative;overflow:hidden;border:1px solid #91fff13b!important;border-radius:18px!important;background:linear-gradient(145deg,#ffffff12,#0b1635cc)!important;backdrop-filter:none;}
+.clock-card:after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#91fff1,#b99bff,#ffe2a0,transparent);opacity:.7}
+.human-clock .clock-time,.heaven-clock .clock-time{text-shadow:0 0 24px #91fff144}
+.lunar-clock .lunar-main{color:#ffe2a0;text-shadow:0 0 22px #ffe2a044}
+.clock-calendar{margin-top:16px!important;padding:clamp(13px,2.5vw,22px)!important;border:1px solid #91fff132!important;border-radius:19px!important;background:linear-gradient(145deg,#ffffff0c,#050d26a8)!important}
+.calendar-toolbar{align-items:center;gap:12px}
+.calendar-title{color:#fff0c7!important}
+.calendar-nav button{width:38px;height:38px;border:1px solid #91fff155!important;border-radius:12px!important;background:#91fff112!important;color:#b9fff4!important;font-size:23px!important}
+.calendar-nav button:hover{background:#91fff12b!important;transform:translateY(-1px)}
+.calendar-weekday{color:#9dece5!important;font-weight:800}
+.calendar-day{border:1px solid #ffffff16!important;border-radius:12px!important;background:linear-gradient(145deg,#ffffff0d,#ffffff04)!important}
+.calendar-day.today{border-color:#ffe2a0!important;box-shadow:inset 0 0 0 1px #ffe2a055,0 0 15px #ffe2a01c}
+.calendar-day.today .solar{color:#ffe2a0}
+.calendar-day .lunar{color:#a8b8df!important}
+.v12-calendar-note{display:flex;align-items:flex-start;gap:8px;padding:11px 13px!important;border:1px solid #91fff12b;border-radius:12px;background:#91fff10a;color:#c7d7f2!important}
+.v12-calendar-note span{color:#91fff1}
+.v11-calendar-box{background:linear-gradient(145deg,#ffffff0e,#0b1734aa)!important;border-color:#91fff13a!important}
+.v11-calendar-box h3{color:#ffe2a0!important}
+.v11-event-row{border-color:#91fff126!important;background:#ffffff09!important}
+.v11-event-row button{border-radius:9px}
+.clock-foot{color:#9caccf!important}
+@media(max-width:560px){
+ .v12-clock-head{align-items:flex-start}
+ .v12-clock-actions{width:100%;justify-content:space-between}
+ .v12-live-pill{font-size:9px}
+ .clock-card{min-width:0}
+ .calendar-day{min-height:48px!important;border-radius:9px!important}
+ .calendar-grid{gap:5px!important}
+ .calendar-legend{gap:8px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.calendar-day,.calendar-nav button,.v12-today-btn{transition:none!important}}
+</style>
+
+
+<style id="v14-perpetual-calendar-lite">
+/* V14 Lite: ưu tiên tốc độ, độ rõ và thiết bị cấu hình thấp */
+#mainLoader .loader-card{
+  background:#111b38;
+  border:1px solid #426b78;
+  box-shadow:0 10px 28px #0005;
+}
+#mainLoader .loader-emblem{color:#f1d99b;text-shadow:none}
+#mainLoader .loader-kicker{color:#a8e9df;letter-spacing:.1em}
+#mainLoader h2{color:#f5e9c9;text-shadow:none;line-height:1.3}
+#mainLoader .loader-sub{color:#c3cee0;line-height:1.55}
+#mainLoader .loader-track{background:#26334d;border:0}
+#mainLoader .loader-fill{background:#82d9cc;box-shadow:none}
+#mainLoader .loader-status{color:#a8e9df;letter-spacing:.06em}
+.realm-clock{
+  background:#111b35!important;
+  border:1px solid #34566a!important;
+  box-shadow:none!important;
+}
+.realm-clock:before{display:none!important}
+.realm-clock .clock-card{
+  background:#172440!important;
+  border:1px solid #344d68!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.realm-clock .clock-card:after{display:none!important}
+.realm-clock .clock-calendar{
+  background:#121e38!important;
+  border:1px solid #344d68!important;
+  box-shadow:none!important;
+}
+.realm-clock .clock-calendar:before{display:none!important}
+.v12-live-pill{
+  background:#193b42!important;
+  border-color:#477d78!important;
+  color:#b9f0e5!important;
+}
+.v12-today-btn{
+  background:#29334b!important;
+  border-color:#786c4b!important;
+  color:#f2dfae!important;
+  box-shadow:none!important;
+}
+.v13-calendar-kicker{color:#f2dfae!important;text-shadow:none!important}
+#realmCalendarTitle{text-shadow:none!important}
+#realmCalendarDays .calendar-day{
+  transition:none!important;
+  box-shadow:none!important;
+}
+#realmCalendarDays .calendar-day:hover{transform:none!important;background:#213452!important}
+#realmCalendarDays .calendar-day.today{box-shadow:inset 0 0 0 1px #d7bd7a!important}
+.v11-calendar-box{box-shadow:none!important}
+.v11-calendar-box h3{text-shadow:none!important}
+.v11-event-row{box-shadow:none!important;backdrop-filter:none!important}
+.v12-calendar-note{background:#182b43!important}
+@media(max-width:560px){
+  .realm-clock,.realm-clock .clock-card,.realm-clock .clock-calendar{border-radius:12px!important}
+  .calendar-grid{gap:4px!important}
+  #realmCalendarDays .calendar-day.today:after{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+
+
+<style id="v15-heaven-gate">
+/* Cổng Thiên Đình – giao diện đăng nhập V15 */
+.auth{background:rgba(5,10,25,.94)!important;padding:16px!important}
+.auth-card{
+  position:relative;overflow:hidden;width:min(440px,100%)!important;
+  padding:clamp(20px,5vw,30px)!important;
+  border:1px solid #b99bff55!important;border-radius:22px!important;
+  background:linear-gradient(155deg,#182747 0%,#171b3c 58%,#102b38 100%)!important;
+  box-shadow:0 18px 48px #0008!important;
+}
+.auth-card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#91fff1,#b99bff,#ffe2a0)}
+.auth-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:18px;color:#aab9d6;font-size:9px;font-weight:900;letter-spacing:.13em}
+.auth-local-badge{padding:6px 9px;border-radius:99px;border:1px solid #91fff14a;background:#91fff111;color:#a8fff0;font-size:9px;letter-spacing:.06em}
+.auth-card .auth-emblem{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 13px;border:1px solid #ffe2a077;border-radius:19px;background:#ffe2a012;color:#ffe2a0;font-size:34px;text-shadow:0 0 18px #ffe2a055}
+.auth-card h2{text-align:center!important;margin:0 0 10px!important;color:#ffe8b7!important;font-size:clamp(21px,5vw,26px);letter-spacing:.02em}
+.auth-card .auth-intro{text-align:center;margin:0 auto 14px;max-width:340px;color:#d1d9eb;font-size:13px;line-height:1.65}
+.auth-local-info{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;margin:0 0 17px;border:1px solid #91fff12b;border-radius:12px;background:#91fff10a;color:#b9c9df;font-size:11px;line-height:1.55}
+.auth-info-icon{flex:0 0 auto;color:#91fff1;font-size:15px}
+.auth-card label{color:#d9dff0!important;font-weight:700}
+.auth-card input.field{width:100%;box-sizing:border-box;border:1px solid #7185a755!important;border-radius:11px!important;background:#09152c!important;color:#fff!important;padding:12px 13px!important;outline:none}
+.auth-card input.field:focus{border-color:#91fff1!important;box-shadow:0 0 0 3px #91fff11a!important}
+.auth-card #authSubmit{border:1px solid #ffe2a066!important;border-radius:12px!important;background:linear-gradient(100deg,#7966b9,#3f9e9a)!important;color:#fff!important;font-weight:800;box-shadow:none!important}
+.auth-card #authClose{display:block;margin:12px auto 0!important;min-width:100px}
+#authNotice{padding-top:11px;border-top:1px solid #ffffff16;color:#aebbd3!important;text-align:center;font-size:10px}
+@media(max-width:420px){.auth-card{border-radius:18px!important}.auth-topline{font-size:8px}.auth-card .auth-emblem{width:56px;height:56px;font-size:29px}}
+@media(prefers-reduced-motion:reduce){.auth-card *{transition:none!important}}
+</style>
+
+
+<style id="v16-global-celestial-system">
+/* V16 – Bộ nhận diện và giao diện thống nhất toàn website */
+:root{
+ --v16-bg:#090f20;--v16-panel:#121d35;--v16-panel2:#172641;
+ --v16-line:#344967;--v16-gold:#f0d69b;--v16-cyan:#91e8dc;
+ --v16-text:#edf2fb;--v16-muted:#aebbd1;--v16-violet:#b9a4ef;
+}
+html{scroll-behavior:smooth}
+body{
+ background:radial-gradient(ellipse at 50% -18%,#23365b 0%,#101a31 34%,#090f20 76%)!important;
+ color:var(--v16-text)!important;
+}
+body:before{opacity:.18!important}
+header{
+ position:sticky;top:0;z-index:30;
+ background:rgba(9,15,32,.94)!important;
+ border-bottom:1px solid #91e8dc30!important;
+ box-shadow:0 5px 20px #0003!important;
+ backdrop-filter:blur(10px);
+}
+.brand{gap:11px!important;color:#fff0c9!important;font-weight:900;letter-spacing:.025em}
+.brand-mark{
+ display:grid;place-items:center;width:42px;height:42px;
+ border:1px solid #f0d69b80;border-radius:13px;
+ background:#f0d69b12;color:var(--v16-gold);
+ box-shadow:none!important;
+}
+.brand-subtitle{display:block;color:#aebbd1;font-size:9px;letter-spacing:.16em;margin-top:4px}
+.header-actions{gap:8px!important;flex-wrap:wrap}
+.pill,.mega-release,.v11-tag,.v7-tag{
+ border-color:#91e8dc40!important;background:#91e8dc0d!important;
+ color:#c6f4ed!important;box-shadow:none!important
+}
+.wrap{width:min(1160px,calc(100% - 30px))!important}
+.hero{
+ position:relative;overflow:hidden;
+ border:1px solid #91e8dc35!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#182a49 0%,#17213d 58%,#142b38 100%)!important;
+ box-shadow:0 12px 34px #0003!important;
+}
+.hero:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#91e8dc,#b9a4ef,#f0d69b)}
+.hero .eyebrow{color:#a8eee3!important;letter-spacing:.12em;font-weight:900}
+.hero h1{color:#f5e6bf!important;letter-spacing:.015em;text-shadow:none!important;line-height:1.12}
+.hero>p{color:#d0d9e9!important;max-width:720px;line-height:1.7}
+.mega-release{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.mega-live{box-shadow:0 0 0 4px #91e8dc15!important}
+.panel,.tile,.v7-card,.v8-card,.clock-card,.modal-card,.auth-card{
+ box-shadow:0 8px 24px #0002!important;
+}
+.panel,.tile,.v7-card,.v8-card{
+ border:1px solid #344967!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#172641,#111c33)!important;
+}
+.section-head h2,h2,h3{color:#f1dfb7}
+.muted,.notice,small{color:var(--v16-muted)}
+.btn,button.btn{
+ border:1px solid #637b9b!important;border-radius:11px!important;
+ background:#213451!important;color:#edf2fb!important;
+ box-shadow:none!important;font-weight:750;
+}
+.btn:hover,button.btn:hover{background:#2b4262!important;border-color:#91e8dc!important;transform:translateY(-1px)}
+.btn.primary,.btn.primary:hover{
+ background:linear-gradient(100deg,#3d7f82,#526b9d)!important;
+ border-color:#91e8dc80!important;color:#fff!important;
+}
+input,select,textarea,.field{
+ background:#0b162b!important;border:1px solid #435b7b!important;
+ border-radius:10px!important;color:#f2f5fb!important;
+}
+input:focus,select:focus,textarea:focus,.field:focus{
+ outline:none!important;border-color:#91e8dc!important;box-shadow:0 0 0 3px #91e8dc18!important
+}
+.entry,.list>div,.v11-event-row{
+ background:#0e1a30!important;border:1px solid #344967!important;
+ border-radius:11px!important;
+}
+.score{color:var(--v16-gold)!important;text-shadow:none!important}
+footer{
+ border-top:1px solid #344967!important;color:#9eacc4!important;
+ line-height:1.8!important;
+}
+.modal{background:#050b19eF!important}
+.modal-card{background:#14223d!important;border:1px solid #435a78!important;border-radius:18px!important}
+.toast{box-shadow:0 8px 24px #0005!important}
+.realm-clock{border-radius:18px!important}
+.calendar-day{background:#192945!important;border-color:#344967!important}
+.calendar-day.today{border-color:#f0d69b!important}
+#mainLoader .loader-card{box-shadow:0 12px 32px #0005!important}
+@media(max-width:680px){
+ header{position:relative}
+ .wrap{width:calc(100% - 20px)!important}
+ .brand-mark{width:36px;height:36px}
+ .brand-subtitle{font-size:8px;letter-spacing:.1em}
+ .header-actions{width:100%;justify-content:flex-start}
+ .hero{border-radius:16px!important}
+ .hero h1{font-size:clamp(26px,8vw,40px)!important}
+ .panel,.tile,.v7-card,.v8-card{border-radius:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+
+
+<style id="ultra-v20-suite">
+.v20-launch{border-color:#91e8dc55!important;background:linear-gradient(145deg,#1a3150,#17233d)!important}
+.v20-hero{padding:16px;border:1px solid #91e8dc40;border-radius:16px;background:linear-gradient(130deg,#1a3150,#171d3a);margin-bottom:14px}
+.v20-kicker{font-size:10px;letter-spacing:.14em;color:#a8eee3;font-weight:900}
+.v20-title{font-size:clamp(20px,4vw,28px);font-weight:900;color:#f4e2b8;margin:6px 0}
+.v20-sub{font-size:12px;line-height:1.6;color:#c4d1e4}
+.v20-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}
+.v20-stat{padding:13px;border:1px solid #344967;border-radius:13px;background:#13223a}
+.v20-stat b{display:block;font-size:22px;color:#f0d69b;margin-top:5px}
+.v20-stat small{font-size:10px;color:#aebbd1}
+.v20-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.v20-actions button{flex:0 0 auto}
+.v20-list{display:grid;gap:8px;margin-top:10px}
+.v20-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;border:1px solid #344967;border-radius:11px;background:#0f1c32}
+.v20-row small{display:block;color:#aebbd1;margin-top:3px}
+.v20-tag{display:inline-flex;align-items:center;border:1px solid #91e8dc44;border-radius:99px;padding:5px 8px;font-size:9px;color:#b9f0e5;background:#91e8dc0c}
+.v20-warning{padding:12px;border:1px solid #d7b66a66;border-radius:12px;background:#d7b66a0d;color:#e8d7ad;font-size:11px;line-height:1.6;margin:10px 0}
+.v20-chat{display:grid;gap:10px}
+.v20-chat-log{min-height:130px;max-height:330px;overflow:auto;padding:12px;border:1px solid #344967;border-radius:13px;background:#0b162b}
+.v20-chat-msg{max-width:92%;padding:10px 12px;margin:6px 0;border-radius:12px;background:#1a2b47;color:#e8eef8;font-size:12px;line-height:1.6;white-space:pre-wrap}
+.v20-chat-msg.user{margin-left:auto;background:#294b5a}
+.v20-search-result{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border:1px solid #344967;border-radius:10px;background:#13223a;color:#eaf0f9}
+.v20-search-result b{display:block}
+.v20-search-result small{color:#aebbd1}
+.v20-status-ok{color:#a8eee3}.v20-status-warn{color:#f0d69b}
+.v20-empty{padding:14px;border:1px dashed #50617b;border-radius:12px;color:#aebbd1;font-size:12px}
+@media(max-width:560px){.v20-row{align-items:flex-start;flex-direction:column}.v20-actions button{flex:1 1 auto}.v20-stat{padding:11px}}
+</style>
+
 </head>
 <body>
 
 <div id="mainLoader" role="status" aria-live="polite" aria-label="Đang tải website">
   <div class="loader-card">
     <div class="loader-emblem">卍</div>
-    <div class="loader-kicker">ULTRA V10 MEGA • THIÊN GIỚI SỐ</div>
-    <h2>Đang khởi động kỷ nguyên 22</h2>
-    <p class="loader-sub">Đang đồng bộ lõi tương lai và khai mở cổng ULTRA MEGA…</p>
+    <div class="loader-kicker">✦ THIÊN LỊCH SONG GIỚI • CELESTIAL TIME ✦</div>
+    <h2>Khai mở Thiên Lịch Song Giới</h2>
+    <p class="loader-sub">Đang kết nối nhật nguyệt, vận hành chu kỳ thời gian và đánh thức vạn niên lịch…</p>
     <div class="loader-percent" id="loaderPercent">0%</div>
     <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
     <div class="loader-status" id="loaderStatus">ĐANG KHỞI TẠO HỆ THỐNG</div>
@@ -540,11 +866,11 @@ body{background:radial-gradient(ellipse at 50% -12%,#4b438f 0,transparent 46%),r
   let progress=0,loaded=false,started=Date.now(),finished=false;
   const MIN_LOADING_MS=1600;
   const labels=[
-    [0,'ĐANG KHỞI TẠO HỆ THỐNG'],
-    [20,'ĐANG KẾT NỐI LÕI THIÊN GIỚI SỐ'],
-    [45,'ĐANG NẠP GIAO DIỆN MEGA'],
-    [70,'ĐANG KÍCH HOẠT KHÔNG GIAN TƯƠNG LAI'],
-    [90,'ĐANG HOÀN TẤT ĐỒNG BỘ']
+    [0,'ĐANG ĐÁNH THỨC THIÊN LỊCH'],
+    [20,'ĐANG KẾT NỐI NHỊP THỜI GIAN NHÂN GIAN'],
+    [45,'ĐANG ĐỒNG BỘ ÂM LỊCH VÀ DƯƠNG LỊCH'],
+    [70,'ĐANG KHAI MỞ LỊCH VẠN NIÊN SONG GIỚI'],
+    [90,'ĐANG HOÀN TẤT KẾT NỐI THIÊN LỊCH']
   ];
   function render(value){
     progress=Math.max(0,Math.min(100,Math.round(value)));
@@ -557,7 +883,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#4b438f 0,transparent 46%),r
   function finish(){
     if(finished)return;
     finished=true;render(100);
-    status.textContent='ULTRA V10 MEGA ĐÃ SẴN SÀNG';
+    status.textContent='THIÊN LỊCH SONG GIỚI ĐÃ SẴN SÀNG';
     setTimeout(()=>screen.classList.add('is-done'),450);
     setTimeout(()=>{if(screen.parentNode)screen.remove();},1200);
   }
@@ -589,15 +915,15 @@ body{background:radial-gradient(ellipse at 50% -12%,#4b438f 0,transparent 46%),r
 
 <div class="stars"></div>
 <header>
-  <div class="brand"><div class="brand-mark">卍</div><span>CUNG TRỜI HÓA LẠC <small style="display:block;color:#aeb4d4;font-size:9px;letter-spacing:.2em">ULTRA V10 MEGA • THIÊN GIỚI SỐ</small></span></div>
-  <div class="header-actions"><span class="pill" id="userLabel">Khách tham quan</span><button class="btn small" id="authOpen">Đăng nhập</button><button class="btn small hidden" id="adminOpen">⚙️ Quản lý MEGA</button><button class="btn small hidden" id="logoutBtn">Đăng xuất</button></div>
+  <div class="brand"><div class="brand-mark">卍</div><span>CUNG TRỜI HÓA LẠC <small class="brand-subtitle">ULTRA V11 MEGA • THIÊN GIỚI SỐ</small></span></div>
+  <div class="header-actions"><span class="pill" id="userLabel">Khách tham quan</span><button class="btn small" id="authOpen">Đăng nhập</button><button class="btn small hidden" id="adminOpen">⚙️ Quản lý MEGA</button><button class="btn small hidden" id="ultraV20Admin">🏛️ Control Center</button><button class="btn small hidden" id="logoutBtn">Đăng xuất</button></div>
 </header>
 <main class="wrap">
 <section class="hero">
-  <div class="eyebrow">✧ ULTRA V10 MEGA • THIÊN GIỚI SỐ • CELESTIAL REALM ✧</div>
-  <h1>ULTRA V10 MEGA</h1>
-  <p>Phiên bản thiên giới số — không gian thiên giới số với ánh sáng lượng tử, giao diện thế hệ mới và những công cụ lưu giữ hành trình mỗi ngày.</p>
-  <div class="mega-release" aria-label="Thông tin phiên bản"><span class="mega-live"></span><b>MEGA CELESTIAL EDITION</b><span>THIÊN GIỚI SỐ</span><span>ULTRA CORE • V8+</span></div>
+  <div class="eyebrow">✦ CUNG TRỜI HÓA LẠC • ULTRA V11 MEGA • THIÊN GIỚI SỐ ✦</div>
+  <h1>CUNG TRỜI HÓA LẠC</h1>
+  <p>Khám phá không gian Thiên Giới Số — nơi hội tụ lịch Song Giới, công cụ cá nhân và các điện chức năng trong một giao diện thống nhất.</p>
+  <div class="mega-release" aria-label="Thông tin phiên bản"><span class="mega-live"></span><b class="v11-release">ULTRA V11 MEGA • CELESTIAL EDITION</b><span>CUNG TRỜI HÓA LẠC</span><span>THIÊN GIỚI SỐ</span></div>
   <div class="realm" aria-label="Minh họa cung điện thiên giới 3D">
     <div class="moon"></div><div class="realm-label"><b>THƯỢNG GIỚI</b><span>Điện Ngọc • Mây lành • Ánh vàng</span></div>
     <div class="palace"><div class="spire"></div><div class="roof"></div><div class="hall"></div><div class="base"></div></div>
@@ -605,7 +931,10 @@ body{background:radial-gradient(ellipse at 50% -12%,#4b438f 0,transparent 46%),r
   </div>
 </section>
 <section class="panel realm-clock" aria-label="Đồng hồ và lịch Song Giới">
-  <div class="section-head" style="margin:0 0 14px"><div><h2>🕰️ Đồng hồ &amp; Lịch Song Giới</h2><div class="muted">Tự động cập nhật theo thời gian Việt Nam • UTC+7</div></div><span class="muted" id="clockSync">● Đang đồng bộ</span></div>
+  <div class="section-head v12-clock-head" style="margin:0 0 14px">
+    <div><h2>🕰️ Đồng hồ &amp; Lịch Song Giới</h2><div class="muted">Song hành Nhân gian – Thiên giới • Giờ Việt Nam UTC+7</div></div>
+    <div class="v12-clock-actions"><span class="v12-live-pill" id="clockSync">● Đang đồng bộ</span><button class="v12-today-btn" id="v12Today" type="button">⌖ Hôm nay</button></div>
+  </div>
   <div class="clock-grid">
     <article class="clock-card human-clock"><div class="clock-kicker">🌏 NHÂN GIAN</div><div class="clock-time" id="humanTime">--:--:--</div><div class="clock-date" id="solarDate">Đang tải ngày dương lịch…</div><div class="clock-sub" id="solarWeekday"></div></article>
     <article class="clock-card heaven-clock"><div class="clock-kicker">✨ THIÊN GIỚI</div><div class="clock-time" id="heavenTime">KHẮC --</div><div class="clock-date" id="heavenHour">Đang xác định thời thần…</div><div class="clock-sub" id="heavenSub">Thiên lịch • 12 thời thần × 100 thiên khắc</div><div class="heaven-meter"><span id="heavenMeter"></span></div><div class="heaven-progress" id="heavenProgress">Đang vận hành thiên khắc…</div></article>
@@ -613,7 +942,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#4b438f 0,transparent 46%),r
   </div>
   <div class="clock-calendar" aria-label="Lịch tháng Song Giới">
     <div class="calendar-toolbar">
-      <div><div class="clock-kicker">🗓️ LỊCH VẠN NIÊN SONG GIỚI</div><div class="calendar-title" id="realmCalendarTitle">Đang tải lịch…</div></div>
+      <div><div class="clock-kicker v13-calendar-kicker">✦ 🗓️ LỊCH VẠN NIÊN SONG GIỚI ✦</div><div class="calendar-title" id="realmCalendarTitle">Đang tải lịch…</div></div>
       <div class="calendar-nav"><button type="button" id="realmCalendarPrev" aria-label="Tháng trước">‹</button><button type="button" id="realmCalendarNext" aria-label="Tháng sau">›</button></div>
     </div>
     <div class="calendar-grid" id="realmCalendarWeekdays">
@@ -621,9 +950,17 @@ body{background:radial-gradient(ellipse at 50% -12%,#4b438f 0,transparent 46%),r
     </div>
     <div class="calendar-grid" id="realmCalendarDays" aria-live="polite"></div>
     <div class="calendar-legend"><span><i class="calendar-dot"></i> Ngày hiện tại</span><span>Ngày lớn: Dương lịch</span><span>Ngày nhỏ: Âm lịch</span></div>
-    <div class="calendar-note">Lịch tháng hiển thị ngày dương và ngày âm Việt Nam (UTC+7). Chọn tháng trước hoặc sau để tra cứu.</div>
+    <div class="calendar-note v12-calendar-note"><span>✦</span> Chọn ngày để xem lịch âm, ghi chú và sự kiện riêng. Dữ liệu được lưu an toàn trong bộ nhớ trình duyệt của thiết bị này.</div>
+    <div class="v11-calendar-tools">
+      <div class="v11-calendar-box"><h3>📌 Ngày đang chọn: <span id="v11SelectedDate">--</span></h3>
+        <form id="v11EventForm"><input class="field" id="v11EventTitle" maxlength="90" required placeholder="Tên sự kiện / việc cần nhớ">
+          <div class="form-row" style="margin-top:8px"><input class="field" id="v11EventTime" type="time" aria-label="Giờ sự kiện"><select class="field" id="v11EventType" aria-label="Loại sự kiện"><option value="personal">Cá nhân</option><option value="important">Quan trọng</option><option value="reminder">Nhắc việc</option></select></div>
+          <textarea class="field" id="v11EventNote" rows="2" maxlength="300" style="margin-top:8px" placeholder="Ghi chú (không bắt buộc)"></textarea><button class="btn primary" type="submit" style="margin-top:8px;width:100%">＋ Lưu sự kiện</button></form>
+        <p class="notice">Sự kiện lưu trên trình duyệt này, không tự đồng bộ giữa các thiết bị.</p></div>
+      <div class="v11-calendar-box"><h3>🗓️ Sự kiện trong ngày</h3><div id="v11EventList" aria-live="polite"></div></div>
+    </div>
   </div>
-  <div class="clock-foot">Lịch âm dùng phép tính lịch âm Việt Nam (múi giờ UTC+7). Đồng hồ Thiên giới dùng hệ Thiên Khắc riêng: 12 thời thần, mỗi thời thần chia 100 khắc; không hiển thị lại giờ:phút:giây của Nhân gian.</div>
+  <div class="clock-foot">LỊCH VẠN NIÊN SONG GIỚI • Theo dõi ngày tháng âm – dương trong cùng một nhịp thời gian. Lịch âm dùng phép tính lịch âm Việt Nam (múi giờ UTC+7). Đồng hồ Thiên giới dùng hệ Thiên Khắc riêng: 12 thời thần, mỗi thời thần chia 100 khắc; không hiển thị lại giờ:phút:giây của Nhân gian.</div>
 </section>
 <section>
  <div class="section-head"><div><h2>🏛️ Mười Tám Điện Thiên Đình</h2><div class="muted">Chọn một điện để mở chức năng</div></div><span class="muted">ULTRA 2027</span></div>
@@ -663,6 +1000,10 @@ body{background:radial-gradient(ellipse at 50% -12%,#4b438f 0,transparent 46%),r
   <button class="tile" data-page="v8security"><span class="ico">🛡️</span><b>An ninh & Nhật ký</b><small>Kiểm tra và ghi nhận thao tác</small></button>
   <button class="tile" data-page="v8backup"><span class="ico">💾</span><b>Sao lưu V10</b><small>Xuất và khôi phục dữ liệu</small></button>
   <button class="tile" data-page="v8assistant"><span class="ico">🤖</span><b>Trợ lý Thiên Giới V10</b><small>Hướng dẫn sử dụng ngoại tuyến</small></button>
+  <button class="tile v20-launch" data-page="v17center"><span class="ico">🏛️</span><b>V17 • Control Center</b><small>Điều hành tài khoản, cấp bậc và nhật ký</small></button>
+  <button class="tile v20-launch" data-page="v18pro"><span class="ico">🗓️</span><b>V18 • Song Giới PRO</b><small>Lịch, sự kiện, nhắc nhở và ghi chú</small></button>
+  <button class="tile v20-launch" data-page="v19security"><span class="ico">🛡️</span><b>V19 • Thiên Giới Security</b><small>Phân quyền, an ninh và sao lưu</small></button>
+  <button class="tile v20-launch" data-page="v20assistant"><span class="ico">🤖</span><b>V20 • AI MEGA</b><small>Trợ lý, tìm kiếm và thông báo</small></button>
 
  </div>
  </div>
@@ -682,26 +1023,36 @@ body{background:radial-gradient(ellipse at 50% -12%,#4b438f 0,transparent 46%),r
     <div class="links-hero-copy">
       <span class="links-kicker">CỔNG KẾT NỐI • V10 ULTRA</span>
       <h2>🔗 Hệ Thống Liên Kết</h2>
-      <p>Khám phá các không gian trực tuyến trong hệ sinh thái Cung Trời Hóa Lạc.</p>
+      <p>Một điểm đến thống nhất để khám phá, truy cập nhanh và quản lý toàn bộ không gian trực tuyến trong hệ sinh thái Cung Trời Hóa Lạc.</p>
     </div>
-    <div class="links-count"><strong>09</strong><span>WEBSITE</span></div>
+    <div class="links-count"><strong id="linksTotalCount">09</strong><span>WEBSITE</span></div>
   </div>
   <div class="links-tools">
-    <div class="links-search-wrap"><span>⌕</span><input class="field" id="linkSearch" type="search" placeholder="Tìm website theo tên..." aria-label="Tìm kiếm liên kết"></div>
-    <span class="links-live"><i></i> CỔNG LIÊN KẾT</span><span class="links-live" id="linksResultCount">09 WEBSITE</span>
+    <div class="links-search-wrap"><span>⌕</span><input class="field" id="linkSearch" type="search" placeholder="Tìm theo tên website hoặc nội dung..." aria-label="Tìm kiếm liên kết"></div>
+    <span class="links-live"><i></i> HỆ THỐNG TRỰC TUYẾN</span><span class="links-live" id="linksResultCount">09 WEBSITE</span>
   </div>
+  <div class="links-filter-bar" id="linksFilterBar" aria-label="Lọc nhóm liên kết">
+    <button type="button" class="links-filter active" data-link-filter="all" aria-pressed="true">✦ Tất cả</button>
+    <button type="button" class="links-filter" data-link-filter="control" aria-pressed="false">👑 Điều hành</button>
+    <button type="button" class="links-filter" data-link-filter="community" aria-pressed="false">🌱 Cộng đồng</button>
+    <button type="button" class="links-filter" data-link-filter="knowledge" aria-pressed="false">📜 Tri thức</button>
+    <button type="button" class="links-filter" data-link-filter="special" aria-pressed="false">✨ Chuyên đề</button>
+  </div>
+  <div class="links-section-label">CÁC CỔNG KẾT NỐI CHÍNH</div>
   <div class="links-grid" id="linksContainer">
-    <a class="link-item link-card link-featured" href="https://khangpanh6851007-hue.github.io/Ngocdecungtroihoalac/" target="_blank" rel="noopener"><span class="link-symbol">👑</span><span class="link-copy"><b>Ngọc Đế</b><small>Trung tâm điều hành</small></span><span class="link-open">↗</span></a>
-    <a class="link-item link-card link-featured" href="https://khangpanh6851007-hue.github.io/Chamthihoilonghoa/" target="_blank" rel="noopener"><span class="link-symbol">📝</span><span class="link-copy"><b>Hội Long Hoa</b><small>Cổng thông tin Hội Long Hoa</small></span><span class="link-open">↗</span></a>
-    <a class="link-item link-card" href="https://khangpanh6851007-hue.github.io/ThienDinh/" target="_blank" rel="noopener"><span class="link-symbol">🏛️</span><span class="link-copy"><b>Thiên Đình</b><small>Không gian Thiên Đình</small></span><span class="link-open">↗</span></a>
-    <a class="link-item link-card" href="https://khangpanh6851007-hue.github.io/Lamviecthien/" target="_blank" rel="noopener"><span class="link-symbol">🌱</span><span class="link-copy"><b>Làm Việc Thiện Tăng Phước Đức</b><small>Ghi nhận hành động thiện lành</small></span><span class="link-open">↗</span></a>
-    <a class="link-item link-card" href="https://khangpanh6851007-hue.github.io/ChuyenLuanThanhVuong/" target="_blank" rel="noopener"><span class="link-symbol">🫅</span><span class="link-copy"><b>Chuyển Luân Thánh Vương</b><small>Không gian chuyên đề</small></span><span class="link-open">↗</span></a>
-    <a class="link-item link-card" href="https://khangpanh6851007-hue.github.io/Thuongnguonducthanhdanhchonguoihienduc/" target="_blank" rel="noopener"><span class="link-symbol">☸️</span><span class="link-copy"><b>Thượng Ngươn Thánh Đức</b><small>Dành cho người hiền đức</small></span><span class="link-open">↗</span></a>
-    <a class="link-item link-card" href="https://khangpanh6851007-hue.github.io/Man3chuyencuoidaithanhloc/" target="_blank" rel="noopener"><span class="link-symbol">🌐</span><span class="link-copy"><b>Thời Kỳ Cuối – Màn 3</b><small>Đò chiều chuyến cuối</small></span><span class="link-open">↗</span></a>
-    <a class="link-item link-card" href="https://khangpanh6851007-hue.github.io/Thanhlocloainguoi/" target="_blank" rel="noopener"><span class="link-symbol">🔥</span><span class="link-copy"><b>Thanh Lọc Loài Người</b><small>Chuyên đề thanh lọc</small></span><span class="link-open">↗</span></a>
-    <a class="link-item link-card" href="https://khangpanh6851007-hue.github.io/Duchuynhgiaochuhuynhphuso/" target="_blank" rel="noopener"><span class="link-symbol">☸️</span><span class="link-copy"><b>Đức Huỳnh Giáo Chủ</b><small>Huỳnh Phú Sổ</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card link-featured" data-link-category="control" href="https://khangpanh6851007-hue.github.io/Ngocdecungtroihoalac/" target="_blank" rel="noopener"><span class="link-symbol">👑</span><span class="link-copy"><b>Ngọc Đế</b><small>Trung tâm điều hành</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card link-featured" data-link-category="community" href="https://khangpanh6851007-hue.github.io/Chamthihoilonghoa/" target="_blank" rel="noopener"><span class="link-symbol">📝</span><span class="link-copy"><b>Hội Long Hoa</b><small>Cổng thông tin Hội Long Hoa</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card" data-link-category="control" href="https://khangpanh6851007-hue.github.io/ThienDinh/" target="_blank" rel="noopener"><span class="link-symbol">🏛️</span><span class="link-copy"><b>Thiên Đình</b><small>Không gian Thiên Đình</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card" data-link-category="community" href="https://khangpanh6851007-hue.github.io/Lamviecthien/" target="_blank" rel="noopener"><span class="link-symbol">🌱</span><span class="link-copy"><b>Làm Việc Thiện Tăng Phước Đức</b><small>Ghi nhận hành động thiện lành</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card" data-link-category="special" href="https://khangpanh6851007-hue.github.io/ChuyenLuanThanhVuong/" target="_blank" rel="noopener"><span class="link-symbol">🫅</span><span class="link-copy"><b>Chuyển Luân Thánh Vương</b><small>Không gian chuyên đề</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card" data-link-category="knowledge" href="https://khangpanh6851007-hue.github.io/Thuongnguonducthanhdanhchonguoihienduc/" target="_blank" rel="noopener"><span class="link-symbol">☸️</span><span class="link-copy"><b>Thượng Ngươn Thánh Đức</b><small>Dành cho người hiền đức</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card" data-link-category="special" href="https://khangpanh6851007-hue.github.io/Man3chuyencuoidaithanhloc/" target="_blank" rel="noopener"><span class="link-symbol">🌐</span><span class="link-copy"><b>Thời Kỳ Cuối – Màn 3</b><small>Đò chiều chuyến cuối</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card" data-link-category="special" href="https://khangpanh6851007-hue.github.io/Thanhlocloainguoi/" target="_blank" rel="noopener"><span class="link-symbol">🔥</span><span class="link-copy"><b>Thanh Lọc Loài Người</b><small>Chuyên đề thanh lọc</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card" data-link-category="knowledge" href="https://khangpanh6851007-hue.github.io/Duchuynhgiaochuhuynhphuso/" target="_blank" rel="noopener"><span class="link-symbol">☸️</span><span class="link-copy"><b>Đức Huỳnh Giáo Chủ</b><small>Huỳnh Phú Sổ</small></span><span class="link-open">↗</span></a>
   </div>
+  <div class="links-section-label" id="customLinksLabel">LIÊN KẾT ĐƯỢC BỔ SUNG</div>
   <div id="customLinks" class="links-grid custom-links-grid"></div>
+  <div class="links-empty hidden" id="linksNoResults">Không tìm thấy liên kết phù hợp. Hãy thử từ khóa khác hoặc chọn “Tất cả”.</div>
   <div id="managerLinksBox" class="hidden links-manager">
     <h3>⚙️ Quản lý liên kết – Ngọc Đế</h3>
     <div class="form-row">
@@ -724,8 +1075,10 @@ body{background:radial-gradient(ellipse at 50% -12%,#4b438f 0,transparent 46%),r
 </main>
 <div class="auth hidden" id="authModal">
  <div class="auth-card">
+  <div class="auth-topline"><span>THIÊN ĐÌNH • LOCAL ACCESS</span><span class="auth-local-badge">● LƯU CỤC BỘ</span></div>
   <div class="auth-emblem" aria-hidden="true">卍</div><h2>卍 Cổng Thiên Đình</h2>
-  <p>Đăng nhập hoặc sử dụng tài khoản đã được cấp quyền trên thiết bị này. Dữ liệu hiện lưu cục bộ, chưa có máy chủ xác thực.</p>
+  <p class="auth-intro">Đăng nhập hoặc sử dụng tài khoản đã được cấp quyền trên thiết bị này.</p>
+  <div class="auth-local-info"><span class="auth-info-icon">ⓘ</span><span>Dữ liệu hiện được lưu cục bộ trên thiết bị. Máy chủ xác thực nâng cấp chưa được kết nối.</span></div>
   <form id="authForm">
    <label>Tên tài khoản</label>
    <input class="field" type="text" id="username" required autocomplete="username" placeholder="Nhập tên tài khoản">
@@ -769,20 +1122,26 @@ function renderLinks(){
   const host=$('#customLinks');if(!host)return;
   host.innerHTML='';
   getCustomLinks().forEach(item=>{
-    const row=document.createElement('div');row.className='entry custom-link-row';
-    const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener';a.textContent=item.name;
-    row.appendChild(a);
+    const row=document.createElement('div');row.className='link-item link-card custom-link-row';row.dataset.linkCategory='special';
+    const symbol=document.createElement('span');symbol.className='link-symbol';symbol.textContent='🔗';
+    const copy=document.createElement('span');copy.className='link-copy';
+    const name=document.createElement('b');name.textContent=item.name;
+    const desc=document.createElement('small');desc.textContent='Liên kết do quản trị viên bổ sung';
+    copy.append(name,desc);
+    const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener';a.className='link-open';a.textContent='↗';a.setAttribute('aria-label','Mở '+item.name);
+    row.append(symbol,copy,a);
     if(currentUser){
       const del=document.createElement('button');del.type='button';del.textContent='Xóa';
       del.onclick=()=>{
         if(!confirm('Bạn muốn xóa liên kết "'+item.name+'"?'))return;
         localStorage.setItem(CUSTOM_LINKS_KEY,JSON.stringify(getCustomLinks().filter(x=>x.id!==item.id)));
-        renderLinks();toast('Đã xóa liên kết');
+        renderLinks();applyLinkFilters();toast('Đã xóa liên kết');
       };
       row.appendChild(del);
     }
     host.appendChild(row);
   });
+  applyLinkFilters();
 }
 function openAdminPanel(){
   if(!currentUser){toast('Vui lòng đăng nhập tài khoản quản lý');$('#authModal').classList.remove('hidden');return}
@@ -791,7 +1150,7 @@ function openAdminPanel(){
     <div class="grid">
       <div class="tile"><span class="ico">👥</span><b>1 tài khoản quản lý</b><small>${MANAGER_USERNAME}</small></div>
       <div class="tile"><span class="ico">🌱</span><b>${state.merit.length} nhật ký</b><small>Hoạt động đã lưu</small></div>
-      <div class="tile"><span class="ico">🔗</span><b>${links.length+7} liên kết</b><small>7 liên kết gốc và ${links.length} liên kết thêm</small></div>
+      <div class="tile"><span class="ico">🔗</span><b>${links.length+9} liên kết</b><small>9 liên kết gốc và ${links.length} liên kết thêm</small></div>
     </div>
     <p class="notice">Dữ liệu đang lưu trên trình duyệt/thiết bị này. Muốn chia sẻ dữ liệu giữa nhiều thiết bị cần có máy chủ riêng.</p>
   `);
@@ -850,11 +1209,32 @@ $('#addLinkBtn').onclick=()=>{
   $('#newLinkName').value='';$('#newLinkUrl').value='';
   renderLinks();toast('Đã thêm liên kết');
 };
-$('#linkSearch').addEventListener('input',()=>{
-  const q=$('#linkSearch').value.trim().toLocaleLowerCase('vi');
-  $$('#linksContainer .link-item').forEach(a=>a.classList.toggle('hidden',!a.textContent.toLocaleLowerCase('vi').includes(q)));
-  $$('#customLinks .custom-link-row').forEach(a=>a.classList.toggle('hidden',!a.textContent.toLocaleLowerCase('vi').includes(q)));
-});
+let activeLinkFilter='all';
+function applyLinkFilters(){
+  const q=($('#linkSearch')?.value||'').trim().toLocaleLowerCase('vi');
+  const cards=$$('#linksContainer .link-item,#customLinks .link-item');
+  let visible=0;
+  cards.forEach(card=>{
+    const category=card.dataset.linkCategory||'special';
+    const matchCategory=activeLinkFilter==='all'||category===activeLinkFilter;
+    const matchText=!q||card.textContent.toLocaleLowerCase('vi').includes(q)||((card.getAttribute('href')||'').toLocaleLowerCase('vi').includes(q));
+    const show=matchCategory&&matchText;
+    card.classList.toggle('hidden',!show);
+    if(show)visible++;
+  });
+  $('#linksResultCount').textContent=String(visible).padStart(2,'0')+' HIỂN THỊ';
+  const total=$$('#linksContainer .link-item,#customLinks .link-item').length;
+  const totalNode=$('#linksTotalCount');if(totalNode)totalNode.textContent=String(total).padStart(2,'0');
+  $('#linksNoResults')?.classList.toggle('hidden',visible!==0);
+  const customVisible=$$('#customLinks .link-item:not(.hidden)').length;
+  $('#customLinksLabel')?.classList.toggle('hidden',customVisible===0);
+}
+$('#linkSearch').addEventListener('input',applyLinkFilters);
+$$('[data-link-filter]').forEach(button=>button.addEventListener('click',()=>{
+  activeLinkFilter=button.dataset.linkFilter;
+  $$('[data-link-filter]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+  applyLinkFilters();
+}));
 $('#modalClose').onclick=()=>$('#contentModal').classList.remove('open');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
 // Bản một tệp HTML: không đăng ký service worker ngoài. PWA/offline đầy đủ
@@ -902,29 +1282,39 @@ function updateRealmClock(){
 }
 updateRealmClock();setInterval(updateRealmClock,1000);
 
-// Lịch tháng Song Giới: đối chiếu dương lịch và âm lịch Việt Nam.
+// Lịch Song Giới V11: lịch âm Việt Nam + sự kiện cá nhân lưu cục bộ.
+const V11_EVENTS_KEY='cthl_v11_calendar_events';
+const v11ReadEvents=()=>{try{const x=JSON.parse(localStorage.getItem(V11_EVENTS_KEY)||'[]');return Array.isArray(x)?x:[]}catch{return[]}};
+const v11WriteEvents=x=>{try{localStorage.setItem(V11_EVENTS_KEY,JSON.stringify(x));return true}catch{toast('Bộ nhớ trình duyệt đã đầy, chưa thể lưu sự kiện');return false}};
+const v11Pad=n=>String(n).padStart(2,'0');
 let realmCalendarCursor=(()=>{const p=vnDateParts(new Date());return{year:Number(p.year),month:Number(p.month)}})();
-function renderRealmCalendar(){
-  const y=realmCalendarCursor.year,m=realmCalendarCursor.month;
-  const title=new Date(Date.UTC(y,m-1,1,12)).toLocaleDateString('vi-VN',{month:'long',year:'numeric',timeZone:'UTC'});
-  $('#realmCalendarTitle').textContent=title.charAt(0).toLocaleUpperCase('vi')+title.slice(1);
-  const first=new Date(Date.UTC(y,m-1,1,12)).getUTCDay();
-  const offset=(first+6)%7,days=new Date(Date.UTC(y,m,0,12)).getUTCDate();
-  const today=vnDateParts(new Date()),todayKey=`${today.year}-${today.month}-${today.day}`;
-  let html='';
-  for(let i=0;i<offset;i++)html+='<div class="calendar-day empty" aria-hidden="true"></div>';
-  for(let d=1;d<=days;d++){
-    const lunar=solarToLunar(d,m,y,7),key=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const isToday=key===todayKey;
-    html+=`<div class="calendar-day${isToday?' today':''}"${isToday?' aria-current="date"':''}><span class="solar">${d}</span><span class="lunar">${lunar.day}/${lunar.month}${lunar.leap?'N':''}</span></div>`;
-  }
-  $('#realmCalendarDays').innerHTML=html;
-}
+let v11SelectedDate=(()=>{const p=vnDateParts(new Date());return `${p.year}-${p.month}-${p.day}`})();
+function v11FormatDate(key){const [y,m,d]=key.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'long',year:'numeric',timeZone:'UTC'})}
+function v11RenderSelectedEvents(){const label=$('#v11SelectedDate'),list=$('#v11EventList');if(!label||!list)return;label.textContent=v11FormatDate(v11SelectedDate);const events=v11ReadEvents().filter(e=>e.date===v11SelectedDate).sort((a,b)=>(a.time||'').localeCompare(b.time||''));list.innerHTML=events.map(e=>`<div class="v11-event-row"><div><b>${escapeHtml(e.title)}</b><small>${e.time?escapeHtml(e.time)+' · ':''}${e.type==='important'?'⭐ Quan trọng':e.type==='reminder'?'⏰ Nhắc việc':'👤 Cá nhân'}${e.note?' · '+escapeHtml(e.note):''}</small></div><button class="v6-action" type="button" data-v11-delete="${escapeHtml(e.id)}" aria-label="Xóa sự kiện">Xóa</button></div>`).join('')||'<div class="v11-empty">Chưa có sự kiện. Thêm lịch hẹn hoặc ghi nhớ cho ngày này.</div>';list.querySelectorAll('[data-v11-delete]').forEach(b=>b.onclick=()=>{if(!confirm('Xóa sự kiện này?'))return;v11WriteEvents(v11ReadEvents().filter(e=>e.id!==b.dataset.v11Delete));renderRealmCalendar();v11RenderSelectedEvents()})}
+function renderRealmCalendar(){const y=realmCalendarCursor.year,m=realmCalendarCursor.month;const title=new Date(Date.UTC(y,m-1,1,12)).toLocaleDateString('vi-VN',{month:'long',year:'numeric',timeZone:'UTC'});$('#realmCalendarTitle').textContent=title.charAt(0).toLocaleUpperCase('vi')+title.slice(1);const first=new Date(Date.UTC(y,m-1,1,12)).getUTCDay(),offset=(first+6)%7,days=new Date(Date.UTC(y,m,0,12)).getUTCDate();const today=vnDateParts(new Date()),todayKey=`${today.year}-${today.month}-${today.day}`,eventDates=new Set(v11ReadEvents().map(e=>e.date));let html='';for(let i=0;i<offset;i++)html+='<div class="calendar-day empty" aria-hidden="true"></div>';for(let d=1;d<=days;d++){const lunar=solarToLunar(d,m,y,7),key=`${y}-${v11Pad(m)}-${v11Pad(d)}`,isToday=key===todayKey;html+=`<button type="button" class="calendar-day${isToday?' today':''}${key===v11SelectedDate?' selected':''}${eventDates.has(key)?' has-event':''}" data-v11-date="${key}" aria-label="${d}/${m}/${y}, âm lịch ${lunar.day}/${lunar.month}"><span class="solar">${d}</span><span class="lunar">${lunar.day}/${lunar.month}${lunar.leap?'N':''}</span></button>`}$('#realmCalendarDays').innerHTML=html;$('#realmCalendarDays').querySelectorAll('[data-v11-date]').forEach(b=>b.onclick=()=>{v11SelectedDate=b.dataset.v11Date;renderRealmCalendar();v11RenderSelectedEvents()});v11RenderSelectedEvents()}
 function shiftRealmCalendar(delta){let m=realmCalendarCursor.month+delta,y=realmCalendarCursor.year;if(m<1){m=12;y--}if(m>12){m=1;y++}realmCalendarCursor={year:y,month:m};renderRealmCalendar()}
-$('#realmCalendarPrev').addEventListener('click',()=>shiftRealmCalendar(-1));
-$('#realmCalendarNext').addEventListener('click',()=>shiftRealmCalendar(1));
+$('#realmCalendarPrev').addEventListener('click',()=>shiftRealmCalendar(-1));$('#realmCalendarNext').addEventListener('click',()=>shiftRealmCalendar(1));
+$('#v11EventForm').addEventListener('submit',e=>{e.preventDefault();const title=$('#v11EventTitle').value.trim();if(!title)return;const events=v11ReadEvents();events.push({id:(crypto.randomUUID?.()||`evt-${Date.now()}-${Math.random().toString(36).slice(2,8)}`),date:v11SelectedDate,title,time:$('#v11EventTime').value,type:$('#v11EventType').value,note:$('#v11EventNote').value.trim(),createdAt:new Date().toISOString()});if(v11WriteEvents(events)){e.currentTarget.reset();renderRealmCalendar();v11RenderSelectedEvents();toast('Đã lưu sự kiện vào lịch Song Giới')}});
 renderRealmCalendar();
 
+// V12: nút đưa lịch về ngày hiện tại theo múi giờ Việt Nam.
+(function(){
+  const btn=document.getElementById('v12Today');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    try{
+      const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit'}).formatToParts(new Date());
+      const v={};p.forEach(x=>{if(x.type!=='literal')v[x.type]=x.value});
+      if(typeof realmCalendarCursor!=='undefined'){
+        realmCalendarCursor={year:Number(v.year),month:Number(v.month)};
+        const dayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+        const d={};dayParts.forEach(x=>{if(x.type!=='literal')d[x.type]=x.value});
+        v11SelectedDate=`${d.year}-${d.month}-${d.day}`;
+        renderRealmCalendar();
+      }
+    }catch(err){console.warn('Không thể chuyển lịch về hôm nay',err)}
+  });
+})();
 
 currentUser=sessionStorage.getItem(AUTH_SESSION_KEY)==='1'?{username:MANAGER_USERNAME,role:'admin'}:null;
 renderDashboard();updateAuthUI();renderLinks();
@@ -1071,16 +1461,17 @@ function v5SetUser(u){
 }
 $('#authForm').onsubmit=async e=>{
  e.preventDefault();
+ const lockUntil=Number(sessionStorage.getItem('cthl_v11_auth_lock_until')||0);if(Date.now()<lockUntil){toast(`Thử lại sau ${Math.ceil((lockUntil-Date.now())/1000)} giây`);return}
  const username=$('#username').value.trim().toLowerCase(),password=$('#password').value;
  try{
   const local=v5Users().find(x=>x.username===username);
   if(local && await v5Hash(password)===local.passwordHash){
-   v5SetUser({username:local.username,role:local.role});$('#authModal').classList.add('hidden');$('#password').value='';v5Log('Đăng nhập');toast('Đăng nhập thành công');return;
+   sessionStorage.removeItem('cthl_v11_auth_attempts');sessionStorage.removeItem('cthl_v11_auth_lock_until');v5SetUser({username:local.username,role:local.role});$('#authModal').classList.add('hidden');$('#password').value='';v5Log('Đăng nhập');toast('Đăng nhập thành công');return;
   }
   if(username===MANAGER_USERNAME.toLowerCase() && await v5Hash(password)===v6OwnerHash()){
-   v5SetUser({username:MANAGER_USERNAME,role:'ngocde',legacy:true});$('#authModal').classList.add('hidden');$('#password').value='';v5Log('Ngọc Đế đăng nhập');toast('Đăng nhập Ngọc Đế thành công');return;
+   sessionStorage.removeItem('cthl_v11_auth_attempts');sessionStorage.removeItem('cthl_v11_auth_lock_until');v5SetUser({username:MANAGER_USERNAME,role:'ngocde',legacy:true});$('#authModal').classList.add('hidden');$('#password').value='';v5Log('Ngọc Đế đăng nhập');toast('Đăng nhập Ngọc Đế thành công');return;
   }
-  $('#authNotice').textContent='Tên tài khoản hoặc mật khẩu không chính xác.';toast('Sai tài khoản hoặc mật khẩu');
+  const attempts=Number(sessionStorage.getItem('cthl_v11_auth_attempts')||0)+1;sessionStorage.setItem('cthl_v11_auth_attempts',String(attempts));if(attempts>=5){sessionStorage.setItem('cthl_v11_auth_lock_until',String(Date.now()+60000));sessionStorage.removeItem('cthl_v11_auth_attempts');$('#authNotice').textContent='Đã nhập sai 5 lần. Tạm khóa đăng nhập trong 60 giây.';toast('Tạm khóa đăng nhập 60 giây')}else{$('#authNotice').textContent=`Tên tài khoản hoặc mật khẩu không chính xác. Còn ${5-attempts} lần thử trước khi tạm khóa.`;toast('Sai tài khoản hoặc mật khẩu')}
  }catch(err){$('#authNotice').textContent='Trình duyệt không hỗ trợ hàm mã hóa cần thiết.';toast('Không thể xác thực trên trình duyệt này')}
 };
 $('#logoutBtn').onclick=()=>{v5Log('Đăng xuất');v5SetUser(null);toast('Đã đăng xuất');pages.dashboard()};
@@ -1444,7 +1835,7 @@ function v8CoreRender(){
 }
 pages.v8core=function(){v8CoreRender()};
 
-v8Audit('Khởi chạy V10 ULTRA MEGA');
+v8Audit('Khởi chạy ULTRA V11 MEGA');
 
 
 // Live count for the redesigned link directory.
@@ -1464,4 +1855,216 @@ v8Audit('Khởi chạy V10 ULTRA MEGA');
  update();
 })();
 
-</script></body></html>
+</script>
+<script id="ultra-v20-suite">
+(function(){
+'use strict';
+const K={
+ sync:'cthl_v20_sync_config',
+ notifications:'cthl_v20_notifications',
+ assistant:'cthl_v20_assistant_history'
+};
+const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??fallback}catch{return fallback}};
+const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){if(typeof toast==='function')toast('Bộ nhớ thiết bị không đủ');return false}};
+const esc=v=>typeof escapeHtml==='function'?escapeHtml(String(v??'')):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isManager=()=>typeof v5CanManage==='function'&&v5CanManage();
+const isOwner=()=>typeof v5IsOwner==='function'&&v5IsOwner();
+const go=key=>{if(pages[key])pages[key]();else if(typeof toast==='function')toast('Chức năng chưa khả dụng')};
+const audit=action=>{try{if(typeof v5Log==='function')v5Log('[V20] '+action);if(typeof v8Audit==='function')v8Audit('[V20] '+action)}catch{}};
+const users=()=>typeof v5Users==='function'?v5Users():[];
+const allAudit=()=>{
+ const a=[];
+ try{const x=JSON.parse(localStorage.getItem('cthl_v3_audit')||'[]');if(Array.isArray(x))a.push(...x)}catch{}
+ try{const x=JSON.parse(localStorage.getItem('cthl_v8_audit')||'[]');if(Array.isArray(x))a.push(...x)}catch{}
+ return a.sort((x,y)=>String(y.at||'').localeCompare(String(x.at||''))).slice(0,100);
+};
+const countData=()=>{
+ const state=typeof readState==='function'?readState():{merit:[]};
+ const arr=k=>read(k,[]);
+ return {
+  users:users().length+1,
+  merit:(state.merit||[]).length,
+  notes:arr('cthl_v7_notes').length,
+  events:arr('cthl_v7_events').length,
+  reminders:arr('cthl_v7_reminders').length,
+  logs:allAudit().length
+ };
+};
+
+pages.v17center=function(){
+ if(!isManager()){toast('V17 dành cho Ngọc Đế và Quản trị viên');return}
+ const c=countData(),a=allAudit(),u=users();
+ showPanel('🏛️ V17 – THIÊN ĐÌNH CONTROL CENTER','Trung tâm điều hành tài khoản, cấp bậc, dữ liệu và nhật ký hệ thống',`
+  <div class="v20-hero"><div class="v20-kicker">ULTRA V20 • STAGE 01 / 04</div><div class="v20-title">THIÊN ĐÌNH CONTROL CENTER</div><div class="v20-sub">Xin chào ${esc(currentUser?.username||'Quản trị viên')}. Tại đây bạn có thể quản lý tài khoản cục bộ, rà soát quyền và mở nhanh các công cụ vận hành.</div><div class="v20-actions"><span class="v20-tag">● ĐANG HOẠT ĐỘNG CỤC BỘ</span><span class="v20-tag">${esc(V5_ROLE_LABEL[currentUser?.role]||'Quản trị viên')}</span></div></div>
+  <div class="v20-grid">
+   <div class="v20-stat"><small>TÀI KHOẢN</small><b>${c.users}</b></div>
+   <div class="v20-stat"><small>HOẠT ĐỘNG GHI NHẬN</small><b>${c.merit}</b></div>
+   <div class="v20-stat"><small>SỰ KIỆN</small><b>${c.events}</b></div>
+   <div class="v20-stat"><small>GHI CHÚ</small><b>${c.notes}</b></div>
+   <div class="v20-stat"><small>NHẮC NHỞ</small><b>${c.reminders}</b></div>
+   <div class="v20-stat"><small>NHẬT KÝ GẦN ĐÂY</small><b>${c.logs}</b></div>
+  </div>
+  <h3>⚙️ Điều hành nhanh</h3>
+  <div class="v20-actions">
+   <button class="btn primary" id="v17Accounts">👥 Quản lý tài khoản & cấp bậc</button>
+   <button class="btn" id="v17Security">🛡️ Nhật ký & an ninh</button>
+   <button class="btn" id="v17Backup">💾 Sao lưu dữ liệu</button>
+   <button class="btn" id="v17Calendar">🗓️ Lịch Song Giới PRO</button>
+  </div>
+  <h3>🔐 Ma trận vai trò</h3>
+  <div class="v20-list">
+   ${[['Ngọc Đế','Toàn quyền quản trị'],['Thiên Tôn','Điều phối nội dung, không quản trị bảo mật'],['Quản trị viên','Quản lý tài khoản và nội dung theo quyền được cấp'],['Thành viên','Sử dụng công cụ cá nhân']].map(x=>`<div class="v20-row"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}
+  </div>
+  <h3>👥 Tài khoản đã cấp</h3>
+  <div class="v20-list">${u.slice(0,12).map(x=>`<div class="v20-row"><b>${esc(x.username)}</b><small>${esc(V5_ROLE_LABEL[x.role]||x.role||'Thành viên')} • ${x.createdAt?new Date(x.createdAt).toLocaleDateString('vi-VN'):'Tài khoản cục bộ'}</small></div>`).join('')||'<div class="v20-empty">Chưa có tài khoản phụ.</div>'}</div>
+  <h3>📜 Nhật ký hoạt động mới nhất</h3>
+  <div class="v20-list">${a.slice(0,8).map(x=>`<div class="v20-row"><div><b>${esc(x.action||'Hoạt động')}</b><small>${esc(x.user||'Khách')} • ${x.at?new Date(x.at).toLocaleString('vi-VN'):''}</small></div></div>`).join('')||'<div class="v20-empty">Chưa có nhật ký.</div>'}</div>
+  <p class="v20-warning">V17 đang điều hành dữ liệu trên thiết bị/trình duyệt này. Vai trò phía trình duyệt không thể thay thế kiểm tra quyền trên máy chủ.</p>`);
+ $('#v17Accounts').onclick=()=>v5AccountPanel();
+ $('#v17Security').onclick=()=>go('v19security');
+ $('#v17Backup').onclick=()=>go('v8backup');
+ $('#v17Calendar').onclick=()=>go('v18pro');
+ audit('Mở Control Center');
+};
+
+pages.v18pro=function(){
+ const events=read('cthl_v7_events',[]).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+ const reminders=read('cthl_v7_reminders',[]).slice().sort((a,b)=>String(a.at||'').localeCompare(String(b.at||'')));
+ const notes=read('cthl_v7_notes',[]);
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
+ const upcoming=events.filter(x=>x.date>=today).slice(0,5);
+ const pending=reminders.filter(x=>!x.done).slice(0,5);
+ const sync=read(K.sync,{endpoint:'',mode:'local'});
+ showPanel('🗓️ V18 – SONG GIỚI PRO','Lịch vạn niên, sự kiện, nhắc nhở, ghi chú và trạng thái đồng bộ',`
+  <div class="v20-hero"><div class="v20-kicker">STAGE 02 / 04 • SONG GIỚI PRO</div><div class="v20-title">LỊCH VẠN NIÊN & ĐIỀU PHỐI THỜI GIAN</div><div class="v20-sub">Kết nối các công cụ lịch và ghi chú đang có trong website. Dữ liệu cá nhân vẫn lưu trên thiết bị hiện tại.</div></div>
+  <div class="v20-grid">
+   <div class="v20-stat"><small>SỰ KIỆN</small><b>${events.length}</b></div>
+   <div class="v20-stat"><small>SẮP DIỄN RA</small><b>${upcoming.length}</b></div>
+   <div class="v20-stat"><small>NHẮC NHỞ CHƯA XỬ LÝ</small><b>${reminders.filter(x=>!x.done).length}</b></div>
+   <div class="v20-stat"><small>GHI CHÚ</small><b>${notes.length}</b></div>
+  </div>
+  <h3>🧭 Mở công cụ Song Giới</h3>
+  <div class="v20-actions"><button class="btn primary" id="v18Calendar">🗓️ Lịch & sự kiện</button><button class="btn" id="v18Notes">📚 Ghi chú</button><button class="btn" id="v18Reminders">⏰ Nhắc nhở</button><button class="btn" id="v18Search">🔎 Tìm kiếm</button></div>
+  <h3>📅 Sự kiện sắp tới</h3>
+  <div class="v20-list">${upcoming.map(x=>`<div class="v20-row"><div><b>${esc(x.name||'Sự kiện')}</b><small>${esc(x.date||'')} ${esc(x.time||'')} ${esc(x.desc||'')}</small></div></div>`).join('')||'<div class="v20-empty">Chưa có sự kiện sắp tới.</div>'}</div>
+  <h3>⏰ Nhắc nhở đang chờ</h3>
+  <div class="v20-list">${pending.map(x=>`<div class="v20-row"><div><b>${esc(x.text||'Nhắc nhở')}</b><small>${x.at?new Date(x.at).toLocaleString('vi-VN'):''}</small></div></div>`).join('')||'<div class="v20-empty">Không có nhắc nhở đang chờ.</div>'}</div>
+  <h3>☁️ Trạng thái đồng bộ</h3>
+  <div class="v20-warning">Chưa kết nối máy chủ đồng bộ. Địa chỉ máy chủ có thể lưu làm cấu hình, nhưng thao tác truyền/nhận dữ liệu chỉ hoạt động khi có backend API tương thích.</div>
+  <form id="v18SyncForm" class="v20-list"><label>Địa chỉ API đồng bộ (tùy chọn)</label><input class="field" id="v18Endpoint" type="url" maxlength="500" placeholder="https://your-domain.example/api/sync" value="${esc(sync.endpoint||'')}"><button class="btn" type="submit">Lưu cấu hình API</button></form>
+  <p class="notice">Việc lưu địa chỉ API không có nghĩa là đã đồng bộ. Không nhập khóa bí mật hoặc mật khẩu vào trường này.</p>`);
+ $('#v18Calendar').onclick=()=>go('calendarPlus');
+ $('#v18Notes').onclick=()=>go('notesPlus');
+ $('#v18Reminders').onclick=()=>go('remindersPlus');
+ $('#v18Search').onclick=()=>go('searchPlus');
+ $('#v18SyncForm').onsubmit=e=>{e.preventDefault();const endpoint=$('#v18Endpoint').value.trim();if(endpoint&&!/^https:\/\//i.test(endpoint)){toast('API cần dùng HTTPS');return}write(K.sync,{endpoint,mode:'local',updatedAt:new Date().toISOString()});audit('Lưu cấu hình đồng bộ V18');toast('Đã lưu cấu hình. Chưa thực hiện đồng bộ máy chủ.')};
+};
+
+pages.v19security=function(){
+ if(!isManager()){toast('V19 Security chỉ dành cho Ngọc Đế và Quản trị viên');return}
+ const a=allAudit(),u=users();
+ showPanel('🛡️ V19 – THIÊN GIỚI SECURITY','Quản lý an ninh, phân quyền, nhật ký và sao lưu',`
+  <div class="v20-hero"><div class="v20-kicker">STAGE 03 / 04 • SECURITY</div><div class="v20-title">THIÊN GIỚI SECURITY</div><div class="v20-sub">Kiểm tra phiên đăng nhập, cấp quyền hiện có và bảo vệ dữ liệu cục bộ.</div></div>
+  <div class="v20-grid">
+   <div class="v20-stat"><small>PHƯƠNG THỨC XÁC THỰC</small><b style="font-size:16px">Local</b></div>
+   <div class="v20-stat"><small>TÀI KHOẢN PHỤ</small><b>${u.length}</b></div>
+   <div class="v20-stat"><small>NHẬT KÝ</small><b>${a.length}</b></div>
+  </div>
+  <div class="v20-warning">⚠ Máy chủ xác thực chưa được cấu hình. Đăng nhập hiện tại được kiểm tra trong trình duyệt; không có bảo đảm bảo mật phía máy chủ hoặc phân quyền đa thiết bị.</div>
+  <h3>🔐 Phiên hiện tại</h3>
+  <div class="v20-list">
+   <div class="v20-row"><b>Tài khoản</b><small>${esc(currentUser?.username||'Khách')}</small></div>
+   <div class="v20-row"><b>Vai trò</b><small>${esc(V5_ROLE_LABEL[currentUser?.role]||'Khách tham quan')}</small></div>
+   <div class="v20-row"><b>Lưu phiên</b><small>sessionStorage • trình duyệt hiện tại</small></div>
+   <div class="v20-row"><b>Kết nối TLS/API</b><small>Chưa có máy chủ xác thực</small></div>
+  </div>
+  <h3>🧰 Công cụ bảo vệ dữ liệu</h3>
+  <div class="v20-actions"><button class="btn primary" id="v19Users">Quản lý tài khoản & phân quyền</button><button class="btn" id="v19Backup">Sao lưu / khôi phục</button><button class="btn" id="v19Audit">Mở nhật ký chi tiết</button></div>
+  <h3>📜 Nhật ký mới nhất</h3>
+  <div class="v20-list">${a.slice(0,20).map(x=>`<div class="v20-row"><div><b>${esc(x.action||'Hoạt động')}</b><small>${esc(x.user||'Khách')} • ${x.at?new Date(x.at).toLocaleString('vi-VN'):''}</small></div></div>`).join('')||'<div class="v20-empty">Chưa có hoạt động.</div>'}</div>
+  <p class="notice">Để triển khai V19 bảo mật thật cần backend: lưu mật khẩu băm an toàn phía máy chủ, phiên cookie HttpOnly/Secure/SameSite, kiểm tra quyền tại API, HTTPS, giới hạn đăng nhập và sao lưu cơ sở dữ liệu.</p>`);
+ $('#v19Users').onclick=()=>v5AccountPanel();
+ $('#v19Backup').onclick=()=>go('v8backup');
+ $('#v19Audit').onclick=()=>go('v8security');
+ audit('Mở Thiên Giới Security');
+};
+
+pages.v20assistant=function(){
+ const history=read(K.assistant,[]);
+ const targets=[...document.querySelectorAll('#templeGrid [data-page]')].map(b=>({key:b.dataset.page,title:b.querySelector('b')?.textContent||b.textContent,desc:b.querySelector('small')?.textContent||''}));
+ const answers=[
+  {keys:['đăng nhập','tài khoản','mật khẩu','phân quyền'],text:'Đăng nhập qua nút Cổng Thiên Đình. Ngọc Đế hoặc Quản trị viên có thể mở Control Center để tạo tài khoản và điều chỉnh vai trò. Bản hiện tại lưu tài khoản cục bộ, chưa có xác thực máy chủ.'},
+  {keys:['sao lưu','backup','khôi phục'],text:'Mở Điện Sao Lưu V10 hoặc V19 Security → Sao lưu/khôi phục. Xuất JSON trước khi nhập bản sao lưu mới để tránh mất dữ liệu.'},
+  {keys:['lịch','sự kiện','âm lịch'],text:'Mở Đồng hồ & Lịch Song Giới trên trang chính hoặc V18 Song Giới PRO → Lịch & sự kiện để quản lý lịch cá nhân.'},
+  {keys:['ghi chú','tàng thư'],text:'Mở Điện Tàng Thư để tạo, phân loại và quản lý ghi chú. Ghi chú được lưu trong bộ nhớ trình duyệt hiện tại.'},
+  {keys:['nhắc','thông báo'],text:'Mở Điện Nhắc Nhở để tạo lời nhắc. Trình duyệt cần được cấp quyền thông báo và website phải đang mở để kiểm tra định kỳ.'},
+  {keys:['đồng bộ','máy chủ','cloud'],text:'Đồng bộ nhiều thiết bị chưa hoạt động. V18 cho phép lưu địa chỉ API dự kiến, nhưng cần backend và API tương thích trước khi truyền dữ liệu.'},
+  {keys:['ai','trợ lý'],text:'Đây là trợ lý hướng dẫn ngoại tuyến chạy trong một file HTML, chưa kết nối mô hình AI trực tuyến. Để có AI thật cần dịch vụ API và máy chủ trung gian bảo vệ khóa truy cập.'}
+ ];
+ showPanel('🤖 V20 – THIÊN ĐÌNH AI MEGA','Trợ lý hướng dẫn, tìm kiếm chức năng và trung tâm thông báo',`
+  <div class="v20-hero"><div class="v20-kicker">STAGE 04 / 04 • AI MEGA</div><div class="v20-title">THIÊN ĐÌNH AI MEGA</div><div class="v20-sub">Trợ lý hiện chạy ngoại tuyến theo bộ hướng dẫn tích hợp. Tìm nhanh điện chức năng, lịch, ghi chú và nhắc nhở.</div></div>
+  <div class="v20-warning">Chế độ AI hiện tại: trợ lý thông minh dạng hướng dẫn cục bộ, chưa gọi AI trực tuyến hoặc gửi dữ liệu ra máy chủ.</div>
+  <h3>🔎 Tìm kiếm toàn website</h3>
+  <input class="field" id="v20Search" type="search" placeholder="Tìm chức năng, ví dụ: lịch, sao lưu, tài khoản...">
+  <div id="v20SearchResults" class="v20-list"><div class="v20-empty">Nhập từ khóa để tìm nhanh chức năng.</div></div>
+  <h3>💬 Trợ lý Thiên Giới</h3>
+  <div class="v20-chat"><div class="v20-chat-log" id="v20ChatLog"><div class="v20-chat-msg">Xin chào! Hãy hỏi về tài khoản, lịch, ghi chú, nhắc nhở, sao lưu hoặc đồng bộ.</div></div>
+   <form id="v20ChatForm" class="v20-actions"><input class="field" id="v20Question" maxlength="400" required placeholder="Nhập câu hỏi..."><button class="btn primary">Gửi</button></form>
+  </div>
+  <h3>🔔 Trung tâm thông báo</h3>
+  <div class="v20-actions"><button class="btn" id="v20NotifyPerm">Bật thông báo trình duyệt</button><button class="btn" id="v20RefreshAlerts">Làm mới thông báo</button></div>
+  <div id="v20Alerts" class="v20-list"></div>`);
+ const searchInput=$('#v20Search'),searchHost=$('#v20SearchResults');
+ searchInput.oninput=()=>{
+  const q=searchInput.value.trim().toLocaleLowerCase('vi');
+  if(!q){searchHost.innerHTML='<div class="v20-empty">Nhập từ khóa để tìm nhanh chức năng.</div>';return}
+  const found=targets.filter(x=>(x.title+' '+x.desc+' '+x.key).toLocaleLowerCase('vi').includes(q)).slice(0,15);
+  searchHost.innerHTML=found.map(x=>`<button class="v20-search-result" data-v20go="${esc(x.key)}"><b>${esc(x.title)}</b><small>${esc(x.desc)}</small></button>`).join('')||'<div class="v20-empty">Không tìm thấy chức năng phù hợp.</div>';
+  searchHost.querySelectorAll('[data-v20go]').forEach(b=>b.onclick=()=>go(b.dataset.v20go));
+ };
+ const answer=q=>{
+  const s=q.toLocaleLowerCase('vi');
+  const hit=answers.find(x=>x.keys.some(k=>s.includes(k)));
+  return hit?.text||'Mình có thể hướng dẫn về đăng nhập, phân quyền, sao lưu, lịch Song Giới, ghi chú, nhắc nhở và đồng bộ. Hãy nhập một trong các chủ đề đó để xem hướng dẫn cụ thể.';
+ };
+ const log=$('#v20ChatLog');
+ const addMsg=(text,cls)=>{const d=document.createElement('div');d.className='v20-chat-msg '+(cls||'');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight};
+ history.slice(-12).forEach(x=>{addMsg(x.q,'user');addMsg(x.a,'')});
+ $('#v20ChatForm').onsubmit=e=>{
+  e.preventDefault();const q=$('#v20Question').value.trim();if(!q)return;
+  const a=answer(q);addMsg(q,'user');addMsg(a,'');const h=read(K.assistant,[]);h.push({q,a,at:new Date().toISOString()});write(K.assistant,h.slice(-40));$('#v20Question').value='';
+ };
+ const refreshAlerts=()=>{
+  const now=Date.now(),ev=read('cthl_v7_events',[]).filter(x=>x.date).map(x=>({kind:'Sự kiện',title:x.name||'Sự kiện',when:x.date+' '+(x.time||'')})),
+   rem=read('cthl_v7_reminders',[]).filter(x=>!x.done).map(x=>({kind:'Nhắc nhở',title:x.text||'Nhắc nhở',when:x.at||''}));
+  const items=[...ev,...rem].sort((a,b)=>String(a.when).localeCompare(String(b.when))).slice(0,20);
+  $('#v20Alerts').innerHTML=items.map(x=>`<div class="v20-row"><div><b>${esc(x.kind)} • ${esc(x.title)}</b><small>${esc(x.when)}</small></div></div>`).join('')||'<div class="v20-empty">Chưa có thông báo hoặc sự kiện nào.</div>';
+ };
+ $('#v20RefreshAlerts').onclick=refreshAlerts;
+ $('#v20NotifyPerm').onclick=async()=>{if(!('Notification'in window)){toast('Trình duyệt không hỗ trợ thông báo');return}const p=await Notification.requestPermission();toast(p==='granted'?'Đã cấp quyền thông báo':'Chưa cấp quyền thông báo')};
+ refreshAlerts();
+};
+
+const oldHeader=typeof v5UpdateHeader==='function'?v5UpdateHeader:null;
+if(oldHeader){
+ v5UpdateHeader=function(){oldHeader();const b=document.getElementById('ultraV20Admin');if(b)b.classList.toggle('hidden',!isManager())};
+}
+const adminBtn=document.getElementById('ultraV20Admin');
+if(adminBtn)adminBtn.addEventListener('click',()=>go('v17center'));
+
+['v17center','v19security'].forEach(k=>{
+ const original=pages[k];
+ pages[k]=function(){if(!isManager()){toast('Bạn không có quyền mở khu vực quản trị');return}return original()};
+});
+['v18pro','v20assistant'].forEach(k=>{
+ const original=pages[k];
+ pages[k]=function(){if(!currentUser && k==='v18pro'){toast('Đăng nhập để quản lý dữ liệu cá nhân');$('#authModal').classList.remove('hidden');return}return original()};
+});
+if(typeof v5RefreshTiles==='function')v5RefreshTiles();
+if(typeof v5UpdateHeader==='function')v5UpdateHeader();
+document.title='CUNG TRỜI HÓA LẠC — ULTRA V20 AI MEGA';
+try{if(typeof v5Log==='function')v5Log('Khởi chạy ULTRA V20 MEGA')}catch{}
+})();
+</script>
+
+</body></html>

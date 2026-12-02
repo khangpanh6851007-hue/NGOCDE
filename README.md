@@ -1,59 +1,51 @@
-# ULTRA V10 MEGA — Thiên Giới Số
+# CUNG TRỜI HÓA LẠC — ULTRA V20 AI MEGA
 
-**Phiên bản tài liệu: GitHub 2026**
+Website một tệp HTML, tích hợp các hệ thống V17–V20 trên nền tảng ULTRA V16.
 
-Website giao diện tĩnh được xây dựng bằng HTML, CSS và JavaScript, có thể triển khai bằng GitHub Pages.
+## Thành phần
 
-## Tính năng hiện có
-
-- Giao diện ULTRA V10 MEGA theo phong cách Thiên Giới Số.
-- Khu vực tài khoản và giao diện quản trị phía trình duyệt.
-- Các khu vực chức năng và tiện ích được tích hợp trong `index.html`.
-- ULTRA CORE • V8+: quản lý nhiệm vụ, theo dõi thói quen và đồng hồ tập trung.
-- Hỗ trợ bố cục responsive cho điện thoại và máy tính.
-- Lưu một số dữ liệu bằng `localStorage` trên thiết bị/trình duyệt.
+- **V17 — THIÊN ĐÌNH CONTROL CENTER:** Trung tâm quản trị tài khoản cục bộ, cấp bậc và nhật ký hoạt động.
+- **V18 — SONG GIỚI PRO:** Lịch, sự kiện, nhắc nhở, ghi chú và khu vực cấu hình đồng bộ.
+- **V19 — THIÊN GIỚI SECURITY:** Công cụ kiểm tra phiên, xem nhật ký, phân quyền phía trình duyệt và sao lưu/khôi phục.
+- **V20 — THIÊN ĐÌNH AI MEGA:** Trợ lý hướng dẫn ngoại tuyến, tìm kiếm chức năng và bảng thông báo.
 
 ## Cấu trúc repository
 
 ```text
 .
 ├── index.html
-├── manifest.webmanifest
 ├── README.md
 └── .github/
     └── workflows/
         └── deploy.yml
 ```
 
-> Đặt `index.html` ở thư mục gốc của repository. Nếu website sử dụng thêm biểu tượng, ảnh, tệp JavaScript/CSS hoặc service worker riêng, hãy đưa các tệp đó vào repository và giữ đúng đường dẫn tương đối mà `index.html` đang tham chiếu.
+Đặt tệp `index.html` ULTRA V20 cùng cấp với `README.md`. GitHub Actions workflow nằm tại `.github/workflows/deploy.yml`.
 
 ## Triển khai GitHub Pages
 
-1. Tạo hoặc mở repository GitHub.
-2. Đưa `index.html`, `manifest.webmanifest` (nếu dùng), `README.md` và thư mục `.github/workflows/` vào nhánh `main`.
-3. Đảm bảo workflow nằm chính xác tại `.github/workflows/deploy.yml`.
-4. Mở **Settings → Pages**.
-5. Trong **Build and deployment → Source**, chọn **GitHub Actions**.
-6. Push thay đổi lên nhánh `main`, hoặc chạy thủ công workflow **Deploy ULTRA V10 MEGA to GitHub Pages** trong tab **Actions**.
-7. Chờ workflow hoàn tất; URL website được hiển thị trong job triển khai và phần Pages của repository.
+1. Tạo một repository trên GitHub.
+2. Tải `index.html`, `README.md` và thư mục `.github/workflows/` lên repository.
+3. Vào **Settings → Pages**.
+4. Trong **Build and deployment**, chọn **GitHub Actions** làm nguồn triển khai.
+5. Push lên nhánh `main`. Workflow sẽ tự động xuất bản website.
+6. Mở **Actions** để xem trạng thái triển khai. Địa chỉ website sẽ hiển thị trong phần Pages của repository.
 
-## Kiểm tra trước khi phát hành
+Workflow được cấu hình cho nhánh `main`. Nếu repository dùng nhánh mặc định khác, hãy sửa `branches` trong `deploy.yml`.
 
-- Mở website sau khi triển khai và kiểm tra trên điện thoại lẫn máy tính.
-- Kiểm tra các liên kết, manifest, biểu tượng, service worker và mọi tài nguyên phụ thuộc.
-- Kiểm tra tab **Actions** nếu triển khai thất bại.
-- Không đưa mật khẩu, token, khóa API hoặc dữ liệu riêng tư vào mã nguồn công khai.
+## Lưu ý quan trọng về dữ liệu và bảo mật
 
-## Lưu ý bảo mật và dữ liệu
+- Đây là ứng dụng HTML chạy phía trình duyệt; dữ liệu cục bộ được lưu trong trình duyệt/thiết bị của người dùng.
+- Đăng nhập và phân quyền hiện tại là cơ chế phía trình duyệt, **không phải xác thực hoặc kiểm soát truy cập an toàn phía máy chủ**.
+- Cấu hình URL API trong giao diện không tự tạo máy chủ hoặc kích hoạt đồng bộ. Muốn đồng bộ đa thiết bị cần backend/API thực tế.
+- Trợ lý V20 hiện là trợ lý hướng dẫn ngoại tuyến, chưa kết nối mô hình AI trực tuyến.
+- Không dùng bản HTML đơn lẻ này để lưu dữ liệu nhạy cảm hoặc làm hệ thống quản trị công khai có yêu cầu bảo mật cao.
+- Sao lưu dữ liệu từ giao diện trước khi xóa dữ liệu trình duyệt hoặc đổi thiết bị.
 
-Phiên bản giao diện tĩnh này không tự cung cấp backend an toàn. Việc ẩn nút quản trị hoặc kiểm tra vai trò trong JavaScript phía trình duyệt **không** thay thế xác thực và phân quyền phía máy chủ. Dữ liệu `localStorage` nằm trên trình duyệt hiện tại, có thể bị người dùng hoặc mã chạy cùng origin đọc/sửa và không tự đồng bộ giữa các thiết bị.
+## Cập nhật website
 
-Không dùng dữ liệu cục bộ làm nguồn xác thực cho điểm, chức danh, quyền Thiên Tôn hoặc quyền quản trị quan trọng. Muốn bảo vệ các dữ liệu đó, cần backend, xác thực phía máy chủ, kiểm tra quyền ở mỗi thao tác và cơ sở dữ liệu có kiểm soát truy cập.
+Mỗi lần cập nhật, thay `index.html` bằng phiên bản mới rồi commit/push lên `main`. GitHub Actions sẽ tự động triển khai lại.
 
-## GitHub Actions workflow
+## Giấy phép
 
-Workflow tại `.github/workflows/deploy.yml` triển khai nội dung tĩnh ở thư mục gốc lên GitHub Pages khi có push vào `main`, đồng thời hỗ trợ chạy thủ công (`workflow_dispatch`). Workflow cấp các quyền tối thiểu cần cho quy trình Pages: `contents: read`, `pages: write` và `id-token: write`.
-
----
-
-Tài liệu triển khai được soạn cho GitHub Pages năm 2026. Kiểm tra hướng dẫn GitHub hiện hành nếu nền tảng thay đổi.
+Chưa chỉ định giấy phép. Nếu muốn cho phép người khác sử dụng, chỉnh sửa hoặc phân phối mã nguồn, hãy thêm tệp LICENSE phù hợp.
