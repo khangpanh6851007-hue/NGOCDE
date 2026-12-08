@@ -1025,11 +1025,11 @@ footer{
       <h2>🔗 Hệ Thống Liên Kết</h2>
       <p>Một điểm đến thống nhất để khám phá, truy cập nhanh và quản lý toàn bộ không gian trực tuyến trong hệ sinh thái Cung Trời Hóa Lạc.</p>
     </div>
-    <div class="links-count"><strong id="linksTotalCount">09</strong><span>WEBSITE</span></div>
+    <div class="links-count"><strong id="linksTotalCount">10</strong><span>WEBSITE</span></div>
   </div>
   <div class="links-tools">
     <div class="links-search-wrap"><span>⌕</span><input class="field" id="linkSearch" type="search" placeholder="Tìm theo tên website hoặc nội dung..." aria-label="Tìm kiếm liên kết"></div>
-    <span class="links-live"><i></i> HỆ THỐNG TRỰC TUYẾN</span><span class="links-live" id="linksResultCount">09 WEBSITE</span>
+    <span class="links-live"><i></i> HỆ THỐNG TRỰC TUYẾN</span><span class="links-live" id="linksResultCount">10 WEBSITE</span>
   </div>
   <div class="links-filter-bar" id="linksFilterBar" aria-label="Lọc nhóm liên kết">
     <button type="button" class="links-filter active" data-link-filter="all" aria-pressed="true">✦ Tất cả</button>
@@ -1049,6 +1049,7 @@ footer{
     <a class="link-item link-card" data-link-category="special" href="https://khangpanh6851007-hue.github.io/Man3chuyencuoidaithanhloc/" target="_blank" rel="noopener"><span class="link-symbol">🌐</span><span class="link-copy"><b>Thời Kỳ Cuối – Màn 3</b><small>Đò chiều chuyến cuối</small></span><span class="link-open">↗</span></a>
     <a class="link-item link-card" data-link-category="special" href="https://khangpanh6851007-hue.github.io/Thanhlocloainguoi/" target="_blank" rel="noopener"><span class="link-symbol">🔥</span><span class="link-copy"><b>Thanh Lọc Loài Người</b><small>Chuyên đề thanh lọc</small></span><span class="link-open">↗</span></a>
     <a class="link-item link-card" data-link-category="knowledge" href="https://khangpanh6851007-hue.github.io/Duchuynhgiaochuhuynhphuso/" target="_blank" rel="noopener"><span class="link-symbol">☸️</span><span class="link-copy"><b>Đức Huỳnh Giáo Chủ</b><small>Huỳnh Phú Sổ</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card" data-link-category="knowledge" href="https://khangpanh6851007-hue.github.io/Datmatosu/" target="_blank" rel="noopener"><span class="link-symbol">🧘</span><span class="link-copy"><b>Đạt Ma Tổ Sư</b><small>Website Đạt Ma Tổ Sư</small></span><span class="link-open">↗</span></a>
   </div>
   <div class="links-section-label" id="customLinksLabel">LIÊN KẾT ĐƯỢC BỔ SUNG</div>
   <div id="customLinks" class="links-grid custom-links-grid"></div>
@@ -2064,6 +2065,204 @@ if(typeof v5RefreshTiles==='function')v5RefreshTiles();
 if(typeof v5UpdateHeader==='function')v5UpdateHeader();
 document.title='CUNG TRỜI HÓA LẠC — ULTRA V20 AI MEGA';
 try{if(typeof v5Log==='function')v5Log('Khởi chạy ULTRA V20 MEGA')}catch{}
+})();
+</script>
+
+
+<script id="ultra-v12-mega">
+(function(){
+'use strict';
+const V12={
+ ideas:'cthl_v12_ideas',
+ profiles:'cthl_v12_profiles',
+ inbox:'cthl_v12_inbox',
+ sync:'cthl_v12_sync'
+};
+const $=s=>document.querySelector(s);
+const read=(key,fallback)=>{try{const x=JSON.parse(localStorage.getItem(key)||'null');return x??fallback}catch{return fallback}};
+const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){if(typeof toast==='function')toast('Bộ nhớ thiết bị không đủ');return false}};
+const esc=s=>typeof escapeHtml==='function'?escapeHtml(String(s??'')):String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const logged=()=>!!currentUser;
+const admin=()=>typeof v5CanManage==='function'&&v5CanManage();
+const who=()=>String(currentUser?.username||'');
+const stamp=()=>new Date().toISOString();
+const id=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+const askLogin=()=>{if(logged())return true;toast('Vui lòng đăng nhập để sử dụng chức năng này');$('#authModal')?.classList.remove('hidden');return false};
+const profiles=()=>read(V12.profiles,{});
+const saveInbox=(username,item)=>{const a=read(V12.inbox,{});a[username]=Array.isArray(a[username])?a[username]:[];a[username].unshift(item);a[username]=a[username].slice(0,100);write(V12.inbox,a)};
+const approvedCount=username=>read(V12.ideas,[]).filter(x=>x.author===username&&x.status==='approved').length;
+const scoreFor=username=>approvedCount(username)*10;
+const profileFor=username=>profiles()[username]||{name:username,avatar:'🌟',bio:''};
+const setProfile=(username,value)=>{const a=profiles();a[username]=value;return write(V12.profiles,a)};
+const dateText=s=>{try{return new Date(s).toLocaleString('vi-VN')}catch{return s||''}};
+const statusText=s=>({pending:'Chờ duyệt',approved:'Đã duyệt',rejected:'Chưa được duyệt'}[s]||'Chờ duyệt');
+const statusColor=s=>s==='approved'?'#75e3bd':s==='rejected'?'#ff9b9b':'#ffe2a0';
+
+function renderIdeaCards(items,moderation){
+ if(!items.length)return '<div class="v12-empty">Chưa có đề xuất nào.</div>';
+ return items.map(x=>`<article class="v12-card">
+  <div class="v12-card-top"><b>${esc(x.title)}</b><span class="v12-status" style="color:${statusColor(x.status)}">${statusText(x.status)}</span></div>
+  <p>${esc(x.detail)}</p>
+  <small>Gửi bởi <b>${esc(x.displayName||x.author)}</b> • ${dateText(x.createdAt)}</small>
+  ${x.adminNote?`<div class="v12-note">Phản hồi quản trị: ${esc(x.adminNote)}</div>`:''}
+  ${moderation&&x.status==='pending'?`<div class="v12-actions"><button class="btn primary small" data-v12-approve="${esc(x.id)}">Duyệt ý tưởng</button><button class="btn small" data-v12-reject="${esc(x.id)}">Từ chối</button></div>`:''}
+ </article>`).join('');
+}
+function bindModeration(){
+ document.querySelectorAll('[data-v12-approve]').forEach(b=>b.onclick=()=>moderate(b.dataset.v12Approve,'approved'));
+ document.querySelectorAll('[data-v12-reject]').forEach(b=>b.onclick=()=>moderate(b.dataset.v12Reject,'rejected'));
+}
+function moderate(ideaId,status){
+ if(!admin()){toast('Chỉ quản trị viên mới được duyệt ý tưởng');return}
+ const a=read(V12.ideas,[]),item=a.find(x=>x.id===ideaId);if(!item)return;
+ item.status=status;item.reviewedAt=stamp();item.reviewedBy=who();
+ item.adminNote=status==='approved'?'Ý tưởng đã được duyệt. Cảm ơn bạn đã đóng góp!':'Cảm ơn bạn đã gửi ý tưởng. Quản trị viên chưa thể áp dụng đề xuất này.';
+ write(V12.ideas,a);
+ saveInbox(item.author,{id:id(),title:'Kết quả đề xuất tính năng',message:`"${item.title}": ${statusText(status)}. ${item.adminNote}`,createdAt:stamp(),read:false});
+ toast(status==='approved'?'Đã duyệt ý tưởng':'Đã cập nhật trạng thái đề xuất');
+ pages.v12ideas();
+}
+pages.v12ideas=function(){
+ const all=read(V12.ideas,[]).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+ const mine=all.filter(x=>x.author===who());
+ const pending=all.filter(x=>x.status==='pending');
+ showPanel('💡 Điện Hiến Kế – Đề xuất tính năng','Thành viên gửi ý tưởng • Quản trị viên xem xét và duyệt',`
+  <div class="v12-hero"><span>ULTRA V12 MEGA</span><h2>GÓP Ý XÂY DỰNG THIÊN GIỚI</h2><p>Chia sẻ tính năng bạn muốn có. Đề xuất sẽ được lưu trên thiết bị hiện tại để quản trị viên xem xét.</p></div>
+  ${logged()?`<form id="v12IdeaForm" class="v12-card">
+   <h3>✍️ Gửi ý tưởng mới</h3>
+   <label for="v12IdeaTitle">Tên ý tưởng</label><input class="field" id="v12IdeaTitle" maxlength="90" required placeholder="Ví dụ: Phòng sinh hoạt cộng đồng">
+   <label for="v12IdeaDetail">Mô tả tính năng</label><textarea class="field" id="v12IdeaDetail" rows="4" maxlength="1200" required placeholder="Tính năng hoạt động như thế nào? Giúp ích ra sao?"></textarea>
+   <button class="btn primary" type="submit">Gửi đề xuất</button>
+  </form>`:'<div class="v12-warning">Bạn cần đăng nhập để gửi ý tưởng. <button class="btn small" id="v12Login">Đăng nhập</button></div>'}
+  ${admin()?`<h3>🛡️ Khu vực quản trị • ${pending.length} đề xuất chờ duyệt</h3><div class="v12-list">${renderIdeaCards(pending,true)}</div><h3>📚 Toàn bộ đề xuất</h3><div class="v12-list">${renderIdeaCards(all.filter(x=>x.status!=='pending'),false)}</div>`:
+  `<h3>📨 Đề xuất của tôi (${mine.length})</h3><div class="v12-list">${renderIdeaCards(mine,false)}</div>`}
+  <p class="v12-footnote">Lưu ý: dữ liệu đề xuất hiện được lưu cục bộ trong trình duyệt. Để thành viên ở nhiều thiết bị cùng gửi và quản trị viên duyệt tập trung, cần kết nối cơ sở dữ liệu/máy chủ dùng chung.</p>`);
+ const login=$('#v12Login');if(login)login.onclick=()=>$('#authModal')?.classList.remove('hidden');
+ const form=$('#v12IdeaForm');
+ if(form)form.onsubmit=e=>{
+  e.preventDefault();if(!askLogin())return;
+  const title=$('#v12IdeaTitle').value.trim(),detail=$('#v12IdeaDetail').value.trim();
+  if(!title||!detail)return;
+  const p=profileFor(who()),a=read(V12.ideas,[]);
+  a.push({id:id(),title,detail,author:who(),displayName:p.name||who(),status:'pending',createdAt:stamp()});
+  if(write(V12.ideas,a)){auditV12('Gửi đề xuất: '+title);toast('Đã gửi ý tưởng để quản trị viên xem xét');pages.v12ideas()}
+ };
+ bindModeration();
+};
+function auditV12(action){try{if(typeof v5Log==='function')v5Log('[V12] '+action)}catch{}}
+
+pages.v12profile=function(){
+ if(!askLogin())return;
+ const p=profileFor(who()),score=scoreFor(who()),myIdeas=read(V12.ideas,[]).filter(x=>x.author===who()).length;
+ showPanel('🪪 Hồ sơ thành viên','Thông tin hiển thị và thành tích trên thiết bị hiện tại',`
+  <div class="v12-profile-head"><div class="v12-avatar">${esc(p.avatar||'🌟')}</div><div><h2>${esc(p.name||who())}</h2><small>@${esc(who())} • ${esc(currentUser?.role||'member')}</small></div></div>
+  <div class="v12-stats"><div class="v12-stat"><b>${score}</b><small>Điểm đóng góp</small></div><div class="v12-stat"><b>${myIdeas}</b><small>Ý tưởng đã gửi</small></div><div class="v12-stat"><b>${approvedCount(who())}</b><small>Ý tưởng được duyệt</small></div></div>
+  <form id="v12ProfileForm" class="v12-card">
+   <h3>Chỉnh sửa hồ sơ</h3><label for="v12DisplayName">Tên hiển thị</label><input class="field" id="v12DisplayName" maxlength="50" value="${esc(p.name||who())}" required>
+   <label for="v12Avatar">Biểu tượng đại diện (emoji)</label><input class="field" id="v12Avatar" maxlength="8" value="${esc(p.avatar||'🌟')}">
+   <label for="v12Bio">Giới thiệu ngắn</label><textarea class="field" id="v12Bio" rows="3" maxlength="240">${esc(p.bio||'')}</textarea>
+   <button class="btn primary">Lưu hồ sơ</button>
+  </form>
+  <p class="v12-footnote">Hồ sơ và điểm đóng góp được lưu cục bộ. Không hiển thị email, mật khẩu hoặc thông tin nhạy cảm.</p>`);
+ $('#v12ProfileForm').onsubmit=e=>{e.preventDefault();const next={name:$('#v12DisplayName').value.trim(),avatar:$('#v12Avatar').value.trim()||'🌟',bio:$('#v12Bio').value.trim()};if(setProfile(who(),next)){toast('Đã lưu hồ sơ');pages.v12profile()}};
+};
+
+pages.v12leaderboard=function(){
+ const accounts=typeof v5Users==='function'?v5Users():[];
+ const names=[...new Set([...accounts.map(x=>x.username),who()].filter(Boolean))];
+ const rows=names.map(username=>({username,...profileFor(username),score:scoreFor(username),approved:approvedCount(username)})).sort((a,b)=>b.score-a.score||b.approved-a.approved||a.username.localeCompare(b.username));
+ showPanel('🏆 Bảng xếp hạng đóng góp','Điểm ghi nhận từ ý tưởng được quản trị viên duyệt',`
+  <div class="v12-hero"><span>THÀNH TÍCH CỘNG ĐỒNG</span><h2>${rows.length} THÀNH VIÊN</h2><p>Mỗi ý tưởng được duyệt ghi nhận 10 điểm đóng góp. Không phải điểm phẩm hạnh hay giá trị cá nhân.</p></div>
+  <div class="v12-list">${rows.map((x,i)=>`<div class="v12-rank-row"><b class="v12-rank-no">${i+1}</b><span class="v12-avatar mini">${esc(x.avatar||'🌟')}</span><div class="v12-rank-name"><b>${esc(x.name||x.username)}</b><small>@${esc(x.username)} • ${x.approved} ý tưởng được duyệt</small></div><strong>${x.score} điểm</strong></div>`).join('')||'<div class="v12-empty">Chưa có thành viên để xếp hạng.</div>'}</div>
+  <p class="v12-footnote">Bảng xếp hạng chỉ tổng hợp tài khoản và đề xuất có trong trình duyệt này; chưa phải bảng xếp hạng trực tuyến toàn hệ thống.</p>`);
+};
+
+pages.v12notifications=function(){
+ if(!askLogin())return;
+ const inbox=read(V12.inbox,{}),items=Array.isArray(inbox[who()])?inbox[who()]:[];
+ showPanel('🔔 Trung tâm thông báo','Thông báo về trạng thái đề xuất và cập nhật tài khoản',`
+  <div class="v12-actions"><button class="btn small" id="v12ReadAll">Đánh dấu đã đọc</button><button class="btn small" id="v12Clear">Xóa thông báo</button></div>
+  <div class="v12-list">${items.map(x=>`<article class="v12-card ${x.read?'':'unread'}"><b>${esc(x.title)}</b><p>${esc(x.message)}</p><small>${dateText(x.createdAt)} • ${x.read?'Đã đọc':'Chưa đọc'}</small></article>`).join('')||'<div class="v12-empty">Bạn chưa có thông báo nào.</div>'}</div>`);
+ $('#v12ReadAll').onclick=()=>{const a=read(V12.inbox,{});a[who()]=(a[who()]||[]).map(x=>({...x,read:true}));write(V12.inbox,a);pages.v12notifications()};
+ $('#v12Clear').onclick=()=>{if(!confirm('Xóa toàn bộ thông báo của tài khoản này?'))return;const a=read(V12.inbox,{});a[who()]=[];write(V12.inbox,a);pages.v12notifications()};
+};
+
+pages.v12search=function(){
+ const menu=[...document.querySelectorAll('#templeGrid [data-page]')].map(b=>({type:'Chức năng',title:b.querySelector('b')?.textContent||b.textContent,detail:b.querySelector('small')?.textContent||'',key:b.dataset.page}));
+ showPanel('🔎 Tìm kiếm toàn hệ thống','Tìm nhanh chức năng, ghi chú, lịch, liên kết và đề xuất',`
+  <input class="field" id="v12SearchInput" type="search" placeholder="Nhập từ khóa cần tìm..." autocomplete="off">
+  <div class="v12-list" id="v12SearchResults"><div class="v12-empty">Nhập từ khóa để bắt đầu tìm kiếm.</div></div>`);
+ $('#v12SearchInput').oninput=()=>{
+  const q=$('#v12SearchInput').value.trim().toLocaleLowerCase('vi');
+  if(!q){$('#v12SearchResults').innerHTML='<div class="v12-empty">Nhập từ khóa để bắt đầu tìm kiếm.</div>';return}
+  const results=[];
+  menu.forEach(x=>{if((x.title+' '+x.detail+' '+x.key).toLocaleLowerCase('vi').includes(q))results.push({...x,action:`<button class="btn small" data-v12-goto="${esc(x.key)}">Mở</button>`})});
+  const add=(type,title,detail)=>{if((title+' '+detail).toLocaleLowerCase('vi').includes(q))results.push({type,title,detail})};
+  const notes=read('cthl_v7_notes',[]);notes.forEach(x=>add('Ghi chú',x.title||x.name||'Ghi chú',x.content||x.text||''));
+  const events=read('cthl_v7_events',[]);events.forEach(x=>add('Sự kiện',x.name||'Sự kiện',`${x.date||''} ${x.time||''}`));
+  const ideas=read(V12.ideas,[]);ideas.forEach(x=>add('Đề xuất',x.title,x.detail));
+  document.querySelectorAll('#linksContainer a').forEach(a=>add('Website',a.textContent.trim(),a.href));
+  $('#v12SearchResults').innerHTML=results.slice(0,40).map(x=>`<div class="v12-search-result"><div><small>${esc(x.type)}</small><b>${esc(x.title)}</b><p>${esc(x.detail).slice(0,180)}</p></div>${x.action||''}</div>`).join('')||'<div class="v12-empty">Không tìm thấy kết quả phù hợp.</div>';
+  document.querySelectorAll('[data-v12-goto]').forEach(b=>b.onclick=()=>pages[b.dataset.v12Goto]?.());
+ };
+};
+
+pages.v12sync=function(){
+ if(!askLogin())return;
+ const config=read(V12.sync,{endpoint:''});
+ showPanel('☁️ Sao lưu & Đồng bộ dữ liệu','Chuyển dữ liệu giữa thiết bị bằng tệp JSON an toàn',`
+  <div class="v12-hero"><span>LOCAL-FIRST DATA VAULT</span><h2>GIỮ AN TOÀN DỮ LIỆU</h2><p>Xuất dữ liệu để lưu trữ hoặc nhập bản sao lưu trên thiết bị khác.</p></div>
+  <div class="v12-card"><h3>⬇️ Xuất bản sao lưu</h3><p>Tạo tệp JSON chứa dữ liệu ứng dụng có tiền tố CTHL và danh sách tài khoản cục bộ.</p><button class="btn primary" id="v12Export">Tải bản sao lưu JSON</button></div>
+  <div class="v12-card"><h3>⬆️ Nhập bản sao lưu</h3><p>Nhập tệp JSON đã xuất từ website này. Dữ liệu cùng khóa sẽ được thay thế.</p><input class="field" id="v12ImportFile" type="file" accept="application/json,.json"><button class="btn" id="v12Import">Khôi phục dữ liệu</button></div>
+  <div class="v12-warning">Đồng bộ đám mây tự động chưa được bật. Website hiện chưa có backend/API dùng chung; không nhập địa chỉ máy chủ giả hoặc gửi mật khẩu lên dịch vụ không rõ nguồn gốc.</div>
+  <p class="v12-footnote">Bản sao lưu có thể chứa thông tin tài khoản cục bộ. Hãy giữ tệp riêng tư và không chia sẻ công khai.</p>`);
+ $('#v12Export').onclick=()=>{
+  const data={format:'cthl-v12-backup',createdAt:stamp(),storage:{}};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith('cthl_')||k===STORE||k===V5_USERS_KEY))data.storage[k]=localStorage.getItem(k)}
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='cung-troi-hoa-lac-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Đã tạo bản sao lưu');
+ };
+ $('#v12Import').onclick=async()=>{
+  const file=$('#v12ImportFile').files[0];if(!file){toast('Chọn tệp JSON trước');return}
+  try{const data=JSON.parse(await file.text());if(data.format!=='cthl-v12-backup'||!data.storage||typeof data.storage!=='object')throw new Error('invalid');
+   if(!confirm('Nhập dữ liệu sẽ thay thế các mục trùng khóa hiện tại. Bạn đã sao lưu dữ liệu đang có chưa?'))return;
+   Object.entries(data.storage).forEach(([k,v])=>{if(typeof v==='string'&&(k.startsWith('cthl_')||k===STORE||k===V5_USERS_KEY))localStorage.setItem(k,v)});
+   toast('Đã nhập dữ liệu. Trang sẽ tải lại.');location.reload();
+  }catch(e){toast('Tệp sao lưu không hợp lệ hoặc không đọc được')}
+ };
+};
+
+function addTiles(){
+ const grid=$('#templeGrid');if(!grid)return;
+ const items=[
+  ['v12ideas','💡','Điện Hiến Kế','Thành viên đề xuất • Quản trị viên duyệt'],
+  ['v12notifications','🔔','Trung tâm thông báo','Kết quả duyệt và tin nhắn cá nhân'],
+  ['v12profile','🪪','Hồ sơ thành viên','Thông tin và thành tích cá nhân'],
+  ['v12leaderboard','🏆','Bảng xếp hạng V12','Điểm đóng góp cộng đồng'],
+  ['v12search','🔎','Tìm kiếm toàn hệ thống','Tìm chức năng và dữ liệu nhanh'],
+  ['v12sync','☁️','Sao lưu & Đồng bộ','Chuyển dữ liệu giữa các thiết bị']
+ ];
+ items.forEach(([key,icon,title,desc])=>{
+  if(grid.querySelector(`[data-page="${key}"]`))return;
+  const b=document.createElement('button');b.className='tile';b.dataset.page=key;
+  b.innerHTML=`<span class="ico">${icon}</span><b>${title}</b><small>${desc}</small>`;
+  b.addEventListener('click',()=>pages[key]?.());
+  grid.appendChild(b);
+ });
+ if(typeof v5RoleAllowed==='function')grid.querySelectorAll('[data-page^="v12"]').forEach(b=>b.classList.toggle('hidden',!v5RoleAllowed(b.dataset.page)));
+}
+const style=document.createElement('style');
+style.textContent=`
+.v12-hero{padding:20px;border:1px solid #8cf7ef44;border-radius:18px;background:radial-gradient(circle at 85% 0,#6a5bd044,transparent 45%),linear-gradient(135deg,#101b42,#10112e);margin-bottom:16px}
+.v12-hero>span{font-size:10px;letter-spacing:.18em;color:#8cf7ef;font-weight:900}.v12-hero h2{color:#ffe2a0;margin:8px 0;font-size:clamp(19px,4vw,27px)}.v12-hero p,.v12-footnote{color:#b9c4e2;font-size:12px;line-height:1.65;margin:6px 0 0}
+.v12-card{padding:15px;margin:12px 0;border:1px solid #8cf7ef2c;border-radius:15px;background:#ffffff08}.v12-card h3{margin:0 0 12px;color:#ffe2a0}.v12-card p{line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.v12-card label{display:block;margin:10px 0 5px;color:#c6d1ee;font-size:13px}.v12-card .field{width:100%;margin-bottom:8px}
+.v12-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.v12-status{font-size:11px;font-weight:900;white-space:nowrap}.v12-card small{color:#aebbd9;font-size:11px}.v12-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.v12-list{display:grid;gap:9px}.v12-empty{padding:18px;border:1px dashed #ffffff30;border-radius:13px;text-align:center;color:#b8c2df}.v12-note,.v12-warning{padding:11px;margin-top:10px;border-radius:11px;background:#ffe2a014;color:#ffe2a0;font-size:12px;line-height:1.6}.v12-profile-head{display:flex;gap:14px;align-items:center;padding:18px;border-radius:16px;background:#ffffff0a}.v12-profile-head h2{margin:0 0 5px;color:#ffe2a0}.v12-avatar{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;font-size:30px;background:linear-gradient(135deg,#ffe2a044,#8cf7ef33);border:1px solid #ffe2a066}.v12-avatar.mini{width:40px;height:40px;font-size:22px;flex:0 0 auto}.v12-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.v12-stat{padding:13px 8px;text-align:center;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08}.v12-stat b{display:block;color:#ffe2a0;font-size:21px}.v12-stat small{color:#b9c4e2;font-size:10px}.v12-rank-row{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08}.v12-rank-no{width:25px;color:#ffe2a0;text-align:center}.v12-rank-name{flex:1;min-width:0}.v12-rank-name b,.v12-rank-name small{display:block;overflow-wrap:anywhere}.v12-rank-row>strong{color:#8cf7ef;font-size:13px;white-space:nowrap}.v12-search-result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08}.v12-search-result>div{min-width:0}.v12-search-result small,.v12-search-result b{display:block}.v12-search-result small{color:#8cf7ef}.v12-search-result p{font-size:12px;color:#b9c4e2;margin:4px 0 0;overflow-wrap:anywhere}.v12-card.unread{border-color:#8cf7ef88;background:#8cf7ef0d}
+@media(max-width:560px){.v12-stats{grid-template-columns:1fr 1fr}.v12-card-top{flex-direction:column;gap:5px}.v12-search-result{align-items:flex-start}.v12-rank-row{gap:7px}}
+`;
+document.head.appendChild(style);
+addTiles();
+if(typeof v5RefreshTiles==='function')v5RefreshTiles();
+auditV12('Kích hoạt ULTRA V12 MEGA');
 })();
 </script>
 
