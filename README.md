@@ -1,15 +1,12 @@
-# CUNG TRỜI HÓA LẠC — ULTRA V20 AI MEGA
+# Đạt Ma Tổ Sư — Cung Trời Hóa Lạc
 
-Website một tệp HTML, tích hợp các hệ thống V17–V20 trên nền tảng ULTRA V16.
+Website GitHub Pages của dự án **Đạt Ma Tổ Sư**.
 
-## Thành phần
+## Truy cập website
 
-- **V17 — THIÊN ĐÌNH CONTROL CENTER:** Trung tâm quản trị tài khoản cục bộ, cấp bậc và nhật ký hoạt động.
-- **V18 — SONG GIỚI PRO:** Lịch, sự kiện, nhắc nhở, ghi chú và khu vực cấu hình đồng bộ.
-- **V19 — THIÊN GIỚI SECURITY:** Công cụ kiểm tra phiên, xem nhật ký, phân quyền phía trình duyệt và sao lưu/khôi phục.
-- **V20 — THIÊN ĐÌNH AI MEGA:** Trợ lý hướng dẫn ngoại tuyến, tìm kiếm chức năng và bảng thông báo.
+https://khangpanh6851007-hue.github.io/Datmatosu/
 
-## Cấu trúc repository
+## Cấu trúc cần có
 
 ```text
 .
@@ -20,32 +17,27 @@ Website một tệp HTML, tích hợp các hệ thống V17–V20 trên nền t�
         └── deploy.yml
 ```
 
-Đặt tệp `index.html` ULTRA V20 cùng cấp với `README.md`. GitHub Actions workflow nằm tại `.github/workflows/deploy.yml`.
-
-## Triển khai GitHub Pages
-
-1. Tạo một repository trên GitHub.
-2. Tải `index.html`, `README.md` và thư mục `.github/workflows/` lên repository.
-3. Vào **Settings → Pages**.
-4. Trong **Build and deployment**, chọn **GitHub Actions** làm nguồn triển khai.
-5. Push lên nhánh `main`. Workflow sẽ tự động xuất bản website.
-6. Mở **Actions** để xem trạng thái triển khai. Địa chỉ website sẽ hiển thị trong phần Pages của repository.
-
-Workflow được cấu hình cho nhánh `main`. Nếu repository dùng nhánh mặc định khác, hãy sửa `branches` trong `deploy.yml`.
-
-## Lưu ý quan trọng về dữ liệu và bảo mật
-
-- Đây là ứng dụng HTML chạy phía trình duyệt; dữ liệu cục bộ được lưu trong trình duyệt/thiết bị của người dùng.
-- Đăng nhập và phân quyền hiện tại là cơ chế phía trình duyệt, **không phải xác thực hoặc kiểm soát truy cập an toàn phía máy chủ**.
-- Cấu hình URL API trong giao diện không tự tạo máy chủ hoặc kích hoạt đồng bộ. Muốn đồng bộ đa thiết bị cần backend/API thực tế.
-- Trợ lý V20 hiện là trợ lý hướng dẫn ngoại tuyến, chưa kết nối mô hình AI trực tuyến.
-- Không dùng bản HTML đơn lẻ này để lưu dữ liệu nhạy cảm hoặc làm hệ thống quản trị công khai có yêu cầu bảo mật cao.
-- Sao lưu dữ liệu từ giao diện trước khi xóa dữ liệu trình duyệt hoặc đổi thiết bị.
+GitHub Pages sẽ xuất bản nội dung trong thư mục gốc của repository. Tệp `index.html` là trang chủ.
 
 ## Cập nhật website
 
-Mỗi lần cập nhật, thay `index.html` bằng phiên bản mới rồi commit/push lên `main`. GitHub Actions sẽ tự động triển khai lại.
+1. Đặt phiên bản website muốn xuất bản vào repository với tên `index.html`.
+2. Đặt workflow tại `.github/workflows/deploy.yml`.
+3. Đưa `README.md` vào thư mục gốc.
+4. Commit và push các thay đổi lên nhánh `main`.
+5. Mở **Settings → Pages** trong repository và chọn **GitHub Actions** làm Build and deployment source nếu chưa thiết lập.
+6. Vào tab **Actions** để xem trạng thái triển khai.
 
-## Giấy phép
+Workflow sẽ tự chạy khi có push lên nhánh `main`; cũng có thể chạy thủ công bằng **Actions → Deploy GitHub Pages → Run workflow**.
 
-Chưa chỉ định giấy phép. Nếu muốn cho phép người khác sử dụng, chỉnh sửa hoặc phân phối mã nguồn, hãy thêm tệp LICENSE phù hợp.
+## Lưu ý về dữ liệu
+
+Các tính năng được lưu bằng bộ nhớ trình duyệt (local storage) chỉ lưu dữ liệu trên trình duyệt/thiết bị đang sử dụng. Chúng không tự đồng bộ giữa nhiều người dùng hoặc nhiều thiết bị. Muốn có dữ liệu dùng chung trực tuyến cần tích hợp máy chủ hoặc cơ sở dữ liệu.
+
+## Công nghệ
+
+- HTML
+- CSS
+- JavaScript
+- GitHub Pages
+- GitHub Actions
