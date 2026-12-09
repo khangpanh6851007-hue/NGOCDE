@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050817">
-<meta name="description" content="ULTRA V10 MEGA — Cung Trời Hóa Lạc, giao diện thiên giới số">
+<meta name="description" content="ULTRA V120 – THIÊN GIỚI | Cung Trời Hóa Lạc, nền tảng thiên giới số">
 
-<title>ULTRA V10 MEGA — Thiên Giới Số</title>
+<title>CUNG TRỜI HÓA LẠC — ULTRA V120 THIÊN GIỚI</title>
 <style>
 :root{--gold:#ffe2a0;--cyan:#7cf6e4;--ink:#080b22;--glass:rgba(18,22,57,.78);--line:rgba(255,226,160,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#f8f5ed;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#464080 0,transparent 48%),radial-gradient(ellipse at 90% 80%,#07536a55,transparent 35%),linear-gradient(145deg,#07091d,#17143d 55%,#080c27);overflow-x:hidden}
@@ -842,6 +842,26 @@ footer{
 @media(max-width:560px){.v20-row{align-items:flex-start;flex-direction:column}.v20-actions button{flex:1 1 auto}.v20-stat{padding:11px}}
 </style>
 
+<style id="ultra-v11-fullhd-menu-key">
+:root{--menu-glass:rgba(8,14,38,.94)}
+body{min-width:320px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.mega-main-menu{position:sticky;top:64px;z-index:19;display:flex;justify-content:center;align-items:center;gap:8px;padding:9px 14px;background:var(--menu-glass);border-bottom:1px solid #8cf7ef35;box-shadow:0 10px 28px #0003;backdrop-filter:blur(16px)}
+.mega-main-menu a,.mega-main-menu button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border:1px solid #8cf7ef22;border-radius:999px;background:#ffffff08;color:#e9f7ff;text-decoration:none;font:700 12px inherit;cursor:pointer;transition:.2s}
+.mega-main-menu a:hover,.mega-main-menu button:hover,.mega-main-menu a.active{color:#ffe9b5;border-color:#ffe2a077;background:#ffe2a015;transform:translateY(-1px)}
+.access-gate{position:fixed;inset:0;z-index:100000;display:none;place-items:center;padding:18px;background:rgba(2,5,18,.96);backdrop-filter:blur(14px)}
+.access-gate.open{display:grid}.access-card{width:min(420px,100%);padding:26px;border:1px solid #8cf7ef66;border-radius:24px;text-align:center;background:linear-gradient(145deg,#1d2854,#0a102d);box-shadow:0 25px 90px #000b,0 0 40px #55dfff18}
+.access-emblem{width:62px;height:62px;margin:0 auto 14px;display:grid;place-items:center;border-radius:19px;font-size:30px;background:linear-gradient(145deg,#9c78df,#d9a85e)}
+.access-card h2{color:#ffe9b5;margin:8px 0}.access-card p{color:#c4cce4;font-size:13px;line-height:1.6}.access-card label{display:block;text-align:left;margin:15px 0 6px;color:#ffe2a0;font-size:11px;font-weight:800}.access-card small{color:#98a8c9;font-size:10px}.access-error{min-height:18px;color:#ffabb9!important;margin:8px 0 0!important}
+@media(min-width:1200px){.wrap{width:min(1480px,calc(100% - 64px))}.panel{padding:26px}.hero h1{font-size:clamp(52px,5vw,78px)}.tile{min-height:150px}}
+@media(max-width:650px){header{top:0}.mega-main-menu{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:1000;justify-content:space-around;gap:3px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #8cf7ef44;border-bottom:0;background:rgba(5,10,29,.97)}.mega-main-menu a,.mega-main-menu button{flex:1;flex-direction:column;gap:3px;padding:7px 3px;border-radius:12px;font-size:17px}.mega-main-menu a span,.mega-main-menu button span{font-size:9px}.wrap{padding-bottom:84px}.access-card{padding:21px}}
+@media(prefers-reduced-motion:reduce){.mega-main-menu *{transition:none!important;transform:none!important}}
+</style>
+
+<style id="ultra-v120-release">
+.v120-release-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;margin:0 auto 24px;max-width:980px;padding:18px 20px;border:1px solid #ffe2a055;border-radius:20px;background:radial-gradient(circle at 95% 0,#d6a95f22,transparent 38%),linear-gradient(135deg,#17183cdd,#10152ddd);box-shadow:0 14px 42px #0004}
+.v120-kicker{font-size:10px;letter-spacing:.18em;font-weight:900;color:#91fff1}.v120-release-copy h2{margin:6px 0;color:#ffe2a0;font-size:clamp(18px,3vw,24px)}.v120-release-copy p{margin:0;color:#c4c9e2;font-size:12px;line-height:1.65;max-width:680px}.v120-release-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px}.v120-version-chip{align-self:flex-end;padding:6px 10px;border:1px solid #ffe2a055;border-radius:99px;color:#ffe2a0;font-size:10px;font-weight:900;letter-spacing:.1em}.v120-check-results{grid-column:1/-1;padding:10px 12px;border-radius:12px;background:#ffffff09;color:#bfc9e4;font-size:11px;line-height:1.7}.v120-check-results ul{margin:5px 0 0;padding-left:18px}.v120-check-results .ok{color:#9dffcf}.v120-check-results .warn{color:#ffd58c}
+@media(max-width:620px){.v120-release-panel{grid-template-columns:1fr;padding:15px}.v120-release-actions{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.v120-version-chip{align-self:center}}
+</style>
 </head>
 <body>
 
@@ -914,23 +934,42 @@ footer{
 </script>
 
 <div class="stars"></div>
-<header>
-  <div class="brand"><div class="brand-mark">卍</div><span>CUNG TRỜI HÓA LẠC <small class="brand-subtitle">ULTRA V11 MEGA • THIÊN GIỚI SỐ</small></span></div>
+<header id="top">
+  <div class="brand"><div class="brand-mark">卍</div><span>CUNG TRỜI HÓA LẠC <small class="brand-subtitle">ULTRA V120 – THIÊN GIỚI • FULL HD EDITION</small></span></div>
   <div class="header-actions"><span class="pill" id="userLabel">Khách tham quan</span><button class="btn small" id="authOpen">Đăng nhập</button><button class="btn small hidden" id="adminOpen">⚙️ Quản lý MEGA</button><button class="btn small hidden" id="ultraV20Admin">🏛️ Control Center</button><button class="btn small hidden" id="logoutBtn">Đăng xuất</button></div>
 </header>
+<nav class="mega-main-menu" aria-label="MENU CHÍNH">
+  <a href="#top" class="active">⌂ <span>Trang chủ</span></a>
+  <a href="#templeGrid">👑 <span>Điện chức năng</span></a>
+  <a href="#realmClock">🗓️ <span>Lịch Song Giới</span></a>
+  <a href="#linksSection">🔗 <span>Liên kết website</span></a>
+  <button type="button" id="keyInfoBtn">🔐 <span>KEY truy cập</span></button>
+</nav>
 <main class="wrap">
 <section class="hero">
-  <div class="eyebrow">✦ CUNG TRỜI HÓA LẠC • ULTRA V11 MEGA • THIÊN GIỚI SỐ ✦</div>
+  <div class="eyebrow">✦ CUNG TRỜI HÓA LẠC • ULTRA V120 – THIÊN GIỚI • THIÊN GIỚI SỐ ✦</div>
   <h1>CUNG TRỜI HÓA LẠC</h1>
   <p>Khám phá không gian Thiên Giới Số — nơi hội tụ lịch Song Giới, công cụ cá nhân và các điện chức năng trong một giao diện thống nhất.</p>
-  <div class="mega-release" aria-label="Thông tin phiên bản"><span class="mega-live"></span><b class="v11-release">ULTRA V11 MEGA • CELESTIAL EDITION</b><span>CUNG TRỜI HÓA LẠC</span><span>THIÊN GIỚI SỐ</span></div>
+  <div class="mega-release" aria-label="Thông tin phiên bản"><span class="mega-live"></span><b class="v11-release">ULTRA V120 – THIÊN GIỚI • CELESTIAL EDITION</b><span>CUNG TRỜI HÓA LẠC</span><span>THIÊN GIỚI SỐ</span></div>
+  <section class="v120-release-panel" aria-labelledby="v120ReleaseTitle">
+    <div class="v120-release-copy">
+      <span class="v120-kicker">✦ BẢN NÂNG CẤP MỚI</span>
+      <h2 id="v120ReleaseTitle">ULTRA V120 – THIÊN GIỚI</h2>
+      <p>Tiếp nối nền tảng V12 với trung tâm kiểm tra tương thích, trải nghiệm điều hướng thống nhất và công cụ rà soát các mô-đun chính.</p>
+    </div>
+    <div class="v120-release-actions">
+      <span class="v120-version-chip">VERSION 120</span>
+      <button class="btn primary" id="v120RunCheck" type="button">✓ Kiểm tra hệ thống</button>
+    </div>
+    <div class="v120-check-results" id="v120CheckResults" aria-live="polite">Chưa chạy kiểm tra. Nhấn nút để rà soát các thành phần trên thiết bị này.</div>
+  </section>
   <div class="realm" aria-label="Minh họa cung điện thiên giới 3D">
     <div class="moon"></div><div class="realm-label"><b>THƯỢNG GIỚI</b><span>Điện Ngọc • Mây lành • Ánh vàng</span></div>
     <div class="palace"><div class="spire"></div><div class="roof"></div><div class="hall"></div><div class="base"></div></div>
     <div class="cloud c1">☁</div><div class="cloud c2">☁</div>
   </div>
 </section>
-<section class="panel realm-clock" aria-label="Đồng hồ và lịch Song Giới">
+<section class="panel realm-clock" id="realmClock" aria-label="Đồng hồ và lịch Song Giới">
   <div class="section-head v12-clock-head" style="margin:0 0 14px">
     <div><h2>🕰️ Đồng hồ &amp; Lịch Song Giới</h2><div class="muted">Song hành Nhân gian – Thiên giới • Giờ Việt Nam UTC+7</div></div>
     <div class="v12-clock-actions"><span class="v12-live-pill" id="clockSync">● Đang đồng bộ</span><button class="v12-today-btn" id="v12Today" type="button">⌖ Hôm nay</button></div>
@@ -1010,7 +1049,7 @@ footer{
 </section>
 
 <section class="panel" style="margin-top:14px" id="v4Entry"><div class="section-head" style="margin:0 0 12px"><div><h2>🌌 Thiên Đình 3D thực thụ</h2><div class="muted">WebGL • camera tương tác • mô hình cung điện dựng bằng khối 3D</div></div></div><div class="v4-actions"><button class="btn primary" id="v4Open3D">Khám phá Thiên Đình 3D</button><button class="btn" id="v4OpenRoles">👑 Quản lý cấp bậc</button></div><p class="notice">Bản V5 chạy 3D bằng Three.js khi tải được thư viện. Tài khoản nhiều cấp được lưu cục bộ trên thiết bị; không đồng bộ máy chủ và không phù hợp cho website công khai.</p></section><section class="panel" id="v3Status" style="margin-top:14px">
-<div class="section-head" style="margin:0 0 12px"><div><h2>🚀 THIÊN ĐÌNH ULTRA V10 MEGA</h2><div class="muted">32+ điện chức năng • Lưu trữ cục bộ</div></div><span class="pill">ULTRA 2027</span></div>
+<div class="section-head" style="margin:0 0 12px"><div><h2>🚀 THIÊN ĐÌNH ULTRA V120 – THIÊN GIỚI</h2><div class="muted">32+ điện chức năng • Lưu trữ cục bộ</div></div><span class="pill">ULTRA 2027</span></div>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr))">
 <div class="tile"><span class="ico">🏛️</span><b>18 điện</b><small>10 điện gốc + 8 điện mở rộng</small></div>
 <div class="tile"><span class="ico">☁️</span><b>💾 Local Storage</b><small>Dữ liệu lưu trên thiết bị này</small></div>
@@ -1025,11 +1064,11 @@ footer{
       <h2>🔗 Hệ Thống Liên Kết</h2>
       <p>Một điểm đến thống nhất để khám phá, truy cập nhanh và quản lý toàn bộ không gian trực tuyến trong hệ sinh thái Cung Trời Hóa Lạc.</p>
     </div>
-    <div class="links-count"><strong id="linksTotalCount">10</strong><span>WEBSITE</span></div>
+    <div class="links-count"><strong id="linksTotalCount">11</strong><span>WEBSITE</span></div>
   </div>
   <div class="links-tools">
     <div class="links-search-wrap"><span>⌕</span><input class="field" id="linkSearch" type="search" placeholder="Tìm theo tên website hoặc nội dung..." aria-label="Tìm kiếm liên kết"></div>
-    <span class="links-live"><i></i> HỆ THỐNG TRỰC TUYẾN</span><span class="links-live" id="linksResultCount">10 WEBSITE</span>
+    <span class="links-live"><i></i> HỆ THỐNG TRỰC TUYẾN</span><span class="links-live" id="linksResultCount">11 WEBSITE</span>
   </div>
   <div class="links-filter-bar" id="linksFilterBar" aria-label="Lọc nhóm liên kết">
     <button type="button" class="links-filter active" data-link-filter="all" aria-pressed="true">✦ Tất cả</button>
@@ -1046,6 +1085,7 @@ footer{
     <a class="link-item link-card" data-link-category="community" href="https://khangpanh6851007-hue.github.io/Lamviecthien/" target="_blank" rel="noopener"><span class="link-symbol">🌱</span><span class="link-copy"><b>Làm Việc Thiện Tăng Phước Đức</b><small>Ghi nhận hành động thiện lành</small></span><span class="link-open">↗</span></a>
     <a class="link-item link-card" data-link-category="special" href="https://khangpanh6851007-hue.github.io/ChuyenLuanThanhVuong/" target="_blank" rel="noopener"><span class="link-symbol">🫅</span><span class="link-copy"><b>Chuyển Luân Thánh Vương</b><small>Không gian chuyên đề</small></span><span class="link-open">↗</span></a>
     <a class="link-item link-card" data-link-category="knowledge" href="https://khangpanh6851007-hue.github.io/Thuongnguonducthanhdanhchonguoihienduc/" target="_blank" rel="noopener"><span class="link-symbol">☸️</span><span class="link-copy"><b>Thượng Ngươn Thánh Đức</b><small>Dành cho người hiền đức</small></span><span class="link-open">↗</span></a>
+    <a class="link-item link-card link-featured" data-link-category="knowledge" href="https://khangpanh6851007-hue.github.io/Thuongnguonthanhduc2050-2100/" target="_blank" rel="noopener"><span class="link-symbol">📜</span><span class="link-copy"><b>Thượng Ngươn Thánh Đức</b><small>Giai đoạn 2050–2100</small></span><span class="link-open">↗</span></a>
     <a class="link-item link-card" data-link-category="special" href="https://khangpanh6851007-hue.github.io/Man3chuyencuoidaithanhloc/" target="_blank" rel="noopener"><span class="link-symbol">🌐</span><span class="link-copy"><b>Thời Kỳ Cuối – Màn 3</b><small>Đò chiều chuyến cuối</small></span><span class="link-open">↗</span></a>
     <a class="link-item link-card" data-link-category="special" href="https://khangpanh6851007-hue.github.io/Thanhlocloainguoi/" target="_blank" rel="noopener"><span class="link-symbol">🔥</span><span class="link-copy"><b>Thanh Lọc Loài Người</b><small>Chuyên đề thanh lọc</small></span><span class="link-open">↗</span></a>
     <a class="link-item link-card" data-link-category="knowledge" href="https://khangpanh6851007-hue.github.io/Duchuynhgiaochuhuynhphuso/" target="_blank" rel="noopener"><span class="link-symbol">☸️</span><span class="link-copy"><b>Đức Huỳnh Giáo Chủ</b><small>Huỳnh Phú Sổ</small></span><span class="link-open">↗</span></a>
@@ -1093,6 +1133,19 @@ footer{
 </div>
 <div class="modal" id="contentModal"><div class="modal-card"><button class="btn small" id="modalClose" style="float:right">Đóng ✕</button><div id="modalContent"></div></div></div>
 <div class="toast" id="toast"></div>
+<div class="access-gate" id="accessGate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <form class="access-card" id="accessForm">
+    <div class="access-emblem">🔐</div>
+    <div class="eyebrow">ULTRA V120 – THIÊN GIỚI • ACCESS PORTAL</div>
+    <h2 id="accessTitle">KEY TRUY CẬP</h2>
+    <p>Nhập KEY để mở cổng Thiên Giới Số trên thiết bị này.</p>
+    <label for="accessKeyInput">KEY TRUY CẬP</label>
+    <input class="field" id="accessKeyInput" type="password" autocomplete="off" placeholder="Nhập key truy cập" required>
+    <button class="btn primary" type="submit" style="width:100%;margin-top:12px">MỞ KHÓA WEBSITE</button>
+    <p class="access-error" id="accessError" aria-live="polite"></p>
+    <small>Quyền truy cập được ghi nhớ trong trình duyệt hiện tại.</small>
+  </form>
+</div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='cthl_ultra2027_demo_v1';
@@ -1590,13 +1643,13 @@ pages.goals=function(){
 function v6UpdateGoal(id,delta){const a=v6Read(V6_GOALS_KEY,[]),g=a.find(x=>x.id===id);if(!g)return;g.done=Math.max(0,Math.min(g.target,g.done+delta));if(v6Write(V6_GOALS_KEY,a)){v5Log('Cập nhật tiến độ mục tiêu');pages.goals()}}
 function v6AddStatus(){
  const hero=document.querySelector('.hero .eyebrow');
- if(hero&&!document.getElementById('v6VersionRibbon')){const b=document.createElement('div');b.id='v6VersionRibbon';b.className='v6-ribbon';b.textContent='✦ ULTRA V10 MEGA • THIÊN GIỚI SỐ';b.style.marginTop='12px';hero.after(b)}
+ if(hero&&!document.getElementById('v6VersionRibbon')){const b=document.createElement('div');b.id='v6VersionRibbon';b.className='v6-ribbon';b.textContent='✦ ULTRA V120 – THIÊN GIỚI • THIÊN GIỚI SỐ';b.style.marginTop='12px';hero.after(b)}
 }
 function v6StorageStatus(){
  try{const used=new Blob(Object.keys(localStorage).map(k=>localStorage.getItem(k)||'')).size;return (used/1024).toFixed(1)+' KB'}catch{return 'Không xác định'}
 }
 v6AddStatus();
-document.title='CUNG TRỜI HÓA LẠC — ULTRA V10 MEGA';
+document.title='CUNG TRỜI HÓA LẠC — ULTRA V120 THIÊN GIỚI';
 v5Log('Khởi chạy V7 MEGA 2027');
 
 
@@ -1634,7 +1687,7 @@ function v7CheckReminders(){if(!('Notification'in window)||Notification.permissi
 setInterval(v7CheckReminders,30000);v7CheckReminders();
 const v7Prefs=v7Read(V7_KEYS.prefs,{reduce:false});document.body.classList.toggle('v7-soft-motion',!!v7Prefs.reduce);
 ['calendarPlus','notesPlus','achievementsPlus','remindersPlus','searchPlus','preferencesPlus'].forEach(k=>{const fn=pages[k];pages[k]=function(){if(!v5RoleAllowed(k)){toast('Tài khoản không có quyền mở chức năng này');return}return fn()}});
-v5RefreshTiles();const ribbon=document.querySelector('#v6VersionRibbon');if(ribbon)ribbon.textContent='✦ ULTRA V10 MEGA • THIÊN GIỚI SỐ';v5Log('Khởi chạy V7 MEGA 2027');
+v5RefreshTiles();const ribbon=document.querySelector('#v6VersionRibbon');if(ribbon)ribbon.textContent='✦ ULTRA V120 – THIÊN GIỚI • THIÊN GIỚI SỐ';v5Log('Khởi chạy V7 MEGA 2027');
 
 
 // ===== V10 ULTRA MEGA: local-first upgrades; no server dependency =====
@@ -2264,6 +2317,40 @@ addTiles();
 if(typeof v5RefreshTiles==='function')v5RefreshTiles();
 auditV12('Kích hoạt ULTRA V12 MEGA');
 })();
+
+// ACCESS KEY + MENU CHÍNH. Đây là lớp kiểm soát phía trình duyệt, không thay thế xác thực máy chủ.
+(()=>{
+ const KEY='Khangpanh68', STORAGE='cthl_ultra_access_granted_v1';
+ const gate=document.getElementById('accessGate'),form=document.getElementById('accessForm'),input=document.getElementById('accessKeyInput');
+ const granted=()=>{try{return localStorage.getItem(STORAGE)==='1'}catch{return false}};
+ const openGate=()=>{gate.classList.add('open');setTimeout(()=>input.focus(),50)};
+ const closeGate=()=>gate.classList.remove('open');
+ if(!granted())openGate();
+ form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim()===KEY){try{localStorage.setItem(STORAGE,'1')}catch{}document.getElementById('accessError').textContent='';closeGate();if(typeof toast==='function')toast('KEY hợp lệ • Chào mừng trở lại')}else{document.getElementById('accessError').textContent='KEY không chính xác. Vui lòng thử lại.';input.select()}});
+ document.getElementById('keyInfoBtn')?.addEventListener('click',()=>{input.value='';document.getElementById('accessError').textContent='';openGate()});
+ document.querySelectorAll('.mega-main-menu a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.mega-main-menu a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+})();
 </script>
 
+
+<script id="ultra-v120-diagnostics">
+(()=>{
+ const button=document.getElementById('v120RunCheck');
+ const output=document.getElementById('v120CheckResults');
+ if(!button||!output)return;
+ button.addEventListener('click',()=>{
+  const checks=[];
+  let storageOK=false;
+  try{const k='__cthl_v120_check__';localStorage.setItem(k,'1');storageOK=localStorage.getItem(k)==='1';localStorage.removeItem(k)}catch{}
+  checks.push(['Bộ nhớ trình duyệt',storageOK,'Local Storage có thể ghi và đọc dữ liệu']);
+  checks.push(['Lịch Song Giới',!!document.getElementById('realmClock')&&!!document.getElementById('realmCalendarDays'),'Khu vực đồng hồ và lịch đã được gắn vào trang']);
+  checks.push(['Cổng KEY',!!document.getElementById('accessGate')&&!!document.getElementById('accessForm'),'Biểu mẫu truy cập đang hiện diện']);
+  checks.push(['Khu liên kết',!!document.getElementById('linksSection')&&!!document.getElementById('linksContainer'),'Khu vực liên kết và danh sách website']);
+  checks.push(['Thông báo trình duyệt','Notification' in window,'Khả năng hỗ trợ thông báo của trình duyệt']);
+  checks.push(['Service Worker','serviceWorker' in navigator,'API nền tảng cho PWA; cần HTTPS hoặc localhost']);
+  const passed=checks.filter(x=>x[1]).length;
+  output.innerHTML=`<b>Đã kiểm tra ${checks.length} hạng mục · ${passed}/${checks.length} khả dụng</b><ul>${checks.map(([name,ok,detail])=>`<li class="${ok?'ok':'warn'}">${ok?'✓':'!'} <b>${name}:</b> ${ok?'Khả dụng':'Chưa khả dụng'} — ${detail}</li>`).join('')}</ul><span>Kết quả chỉ phản ánh khả năng trên trình duyệt hiện tại, không phải kiểm thử bảo mật máy chủ.</span>`;
+ });
+})();
+</script>
 </body></html>

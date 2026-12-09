@@ -1,12 +1,8 @@
-# Đạt Ma Tổ Sư — Cung Trời Hóa Lạc
+# CUNG TRỜI HÓA LẠC — ULTRA V120 THIÊN GIỚI
 
-Website GitHub Pages của dự án **Đạt Ma Tổ Sư**.
+Website tĩnh chạy trực tiếp bằng trình duyệt. Gói này chỉ gồm cấu hình triển khai GitHub Pages (`deploy.yml`) và tài liệu hướng dẫn (`README.md`). Hãy giữ file `index.html` của website ở thư mục gốc repository.
 
-## Truy cập website
-
-https://khangpanh6851007-hue.github.io/Datmatosu/
-
-## Cấu trúc cần có
+## Cấu trúc repository
 
 ```text
 .
@@ -17,27 +13,25 @@ https://khangpanh6851007-hue.github.io/Datmatosu/
         └── deploy.yml
 ```
 
-GitHub Pages sẽ xuất bản nội dung trong thư mục gốc của repository. Tệp `index.html` là trang chủ.
+## Đưa website lên GitHub Pages
+
+1. Tạo hoặc mở repository GitHub muốn dùng để đăng website.
+2. Đặt `index.html` ở thư mục gốc repository.
+3. Đặt `README.md` ở thư mục gốc.
+4. Đặt file workflow tại `.github/workflows/deploy.yml` (GitHub Actions chỉ nhận workflow trong thư mục này).
+5. Commit và push các file lên nhánh `main` hoặc `master`.
+6. Mở **Settings → Pages** trong repository; chọn **GitHub Actions** làm Build and deployment source nếu GitHub yêu cầu.
+7. Mở tab **Actions**, chọn workflow **Deploy GitHub Pages** và đợi job triển khai hoàn tất.
+8. URL website sẽ xuất hiện trong **Settings → Pages** hoặc ở phần environment của lần chạy workflow.
+
+Workflow tự chạy khi có push lên `main`/`master`; cũng có thể chạy thủ công bằng **Actions → Deploy GitHub Pages → Run workflow**.
+
+## Lưu ý về dữ liệu và bảo mật
+
+- Đây là website tĩnh; các dữ liệu lưu bằng `localStorage`/`sessionStorage` nằm trong trình duyệt và thiết bị hiện tại, không tự đồng bộ sang thiết bị khác.
+- Không coi kiểm tra đăng nhập hoặc KEY chỉ chạy ở JavaScript phía trình duyệt là bảo mật thực sự. Không đưa mật khẩu, khóa bí mật, token hoặc dữ liệu riêng tư vào mã nguồn công khai.
+- Muốn có tài khoản dùng chung nhiều thiết bị, phân quyền đáng tin cậy hoặc dữ liệu đồng bộ, cần bổ sung dịch vụ backend và xác thực phía máy chủ.
 
 ## Cập nhật website
 
-1. Đặt phiên bản website muốn xuất bản vào repository với tên `index.html`.
-2. Đặt workflow tại `.github/workflows/deploy.yml`.
-3. Đưa `README.md` vào thư mục gốc.
-4. Commit và push các thay đổi lên nhánh `main`.
-5. Mở **Settings → Pages** trong repository và chọn **GitHub Actions** làm Build and deployment source nếu chưa thiết lập.
-6. Vào tab **Actions** để xem trạng thái triển khai.
-
-Workflow sẽ tự chạy khi có push lên nhánh `main`; cũng có thể chạy thủ công bằng **Actions → Deploy GitHub Pages → Run workflow**.
-
-## Lưu ý về dữ liệu
-
-Các tính năng được lưu bằng bộ nhớ trình duyệt (local storage) chỉ lưu dữ liệu trên trình duyệt/thiết bị đang sử dụng. Chúng không tự đồng bộ giữa nhiều người dùng hoặc nhiều thiết bị. Muốn có dữ liệu dùng chung trực tuyến cần tích hợp máy chủ hoặc cơ sở dữ liệu.
-
-## Công nghệ
-
-- HTML
-- CSS
-- JavaScript
-- GitHub Pages
-- GitHub Actions
+Chỉnh sửa `index.html`, commit và push lên `main`/`master`. GitHub Actions sẽ tự triển khai phiên bản mới.
