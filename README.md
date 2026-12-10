@@ -1,37 +1,35 @@
 # CUNG TRỜI HÓA LẠC — ULTRA V120 THIÊN GIỚI
 
-Website tĩnh chạy trực tiếp bằng trình duyệt. Gói này chỉ gồm cấu hình triển khai GitHub Pages (`deploy.yml`) và tài liệu hướng dẫn (`README.md`). Hãy giữ file `index.html` của website ở thư mục gốc repository.
+Website tĩnh chạy trực tiếp trên trình duyệt, giao diện tiếng Việt, thiết kế responsive cho điện thoại và máy tính.
 
-## Cấu trúc repository
+## Nội dung
 
-```text
-.
-├── index.html
-├── README.md
-└── .github/
-    └── workflows/
-        └── deploy.yml
-```
+- `index.html` — trang web chính.
+- `.github/workflows/deploy.yml` — GitHub Actions tự động triển khai lên GitHub Pages.
 
-## Đưa website lên GitHub Pages
+## Chạy thử
 
-1. Tạo hoặc mở repository GitHub muốn dùng để đăng website.
-2. Đặt `index.html` ở thư mục gốc repository.
-3. Đặt `README.md` ở thư mục gốc.
-4. Đặt file workflow tại `.github/workflows/deploy.yml` (GitHub Actions chỉ nhận workflow trong thư mục này).
-5. Commit và push các file lên nhánh `main` hoặc `master`.
-6. Mở **Settings → Pages** trong repository; chọn **GitHub Actions** làm Build and deployment source nếu GitHub yêu cầu.
-7. Mở tab **Actions**, chọn workflow **Deploy GitHub Pages** và đợi job triển khai hoàn tất.
-8. URL website sẽ xuất hiện trong **Settings → Pages** hoặc ở phần environment của lần chạy workflow.
+Mở `index.html` bằng trình duyệt hoặc dùng máy chủ tĩnh tại thư mục gốc dự án.
 
-Workflow tự chạy khi có push lên `main`/`master`; cũng có thể chạy thủ công bằng **Actions → Deploy GitHub Pages → Run workflow**.
+Một số nội dung 3D tải Three.js từ jsDelivr nên cần kết nối Internet khi sử dụng tính năng đó.
 
-## Lưu ý về dữ liệu và bảo mật
+## Đưa dự án lên GitHub
 
-- Đây là website tĩnh; các dữ liệu lưu bằng `localStorage`/`sessionStorage` nằm trong trình duyệt và thiết bị hiện tại, không tự đồng bộ sang thiết bị khác.
-- Không coi kiểm tra đăng nhập hoặc KEY chỉ chạy ở JavaScript phía trình duyệt là bảo mật thực sự. Không đưa mật khẩu, khóa bí mật, token hoặc dữ liệu riêng tư vào mã nguồn công khai.
-- Muốn có tài khoản dùng chung nhiều thiết bị, phân quyền đáng tin cậy hoặc dữ liệu đồng bộ, cần bổ sung dịch vụ backend và xác thực phía máy chủ.
+1. Tạo repository GitHub.
+2. Đưa `index.html`, `README.md` và thư mục `.github/workflows/` lên nhánh `main`.
+3. Vào **Settings → Pages**.
+4. Trong **Build and deployment**, chọn **GitHub Actions**.
+5. Push commit lên `main` (hoặc chạy workflow thủ công trong tab **Actions**).
 
-## Cập nhật website
+Sau khi workflow chạy thành công, địa chỉ GitHub Pages sẽ xuất hiện trong **Settings → Pages**.
 
-Chỉnh sửa `index.html`, commit và push lên `main`/`master`. GitHub Actions sẽ tự triển khai phiên bản mới.
+## Lưu ý kỹ thuật
+
+- Đây là website tĩnh; workflow triển khai trực tiếp nội dung repository, không cần Node.js hay bước build.
+- Dữ liệu ứng dụng được lưu cục bộ trong trình duyệt bằng `localStorage`; không tự đồng bộ giữa các thiết bị.
+- README và workflow không tạo backend, cơ sở dữ liệu, xác thực máy chủ hoặc dịch vụ chat trực tuyến.
+- Không đưa mật khẩu, token, khóa bí mật hoặc dữ liệu cá nhân vào repository công khai.
+
+## Phiên bản tài liệu
+
+GitHub deployment files — 2026.
