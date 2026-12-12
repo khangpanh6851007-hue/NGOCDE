@@ -1,35 +1,40 @@
-# CUNG TRỜI HÓA LẠC — ULTRA V120 THIÊN GIỚI
+# Thế Giới Tịnh Độ
 
-Website tĩnh chạy trực tiếp trên trình duyệt, giao diện tiếng Việt, thiết kế responsive cho điện thoại và máy tính.
+Website tĩnh được triển khai bằng **GitHub Pages**.
 
 ## Nội dung
 
-- `index.html` — trang web chính.
-- `.github/workflows/deploy.yml` — GitHub Actions tự động triển khai lên GitHub Pages.
+- Giao diện website chạy trực tiếp trên trình duyệt.
+- Các chức năng và dữ liệu cục bộ được lưu trên thiết bị bằng `localStorage` khi chức năng tương ứng hỗ trợ.
+- Không cần bước build hoặc cài đặt package để xuất bản phiên bản HTML tĩnh.
 
-## Chạy thử
+## Chạy website
 
-Mở `index.html` bằng trình duyệt hoặc dùng máy chủ tĩnh tại thư mục gốc dự án.
+Mở `index.html` bằng trình duyệt hoặc chạy website qua máy chủ tĩnh cục bộ.
 
-Một số nội dung 3D tải Three.js từ jsDelivr nên cần kết nối Internet khi sử dụng tính năng đó.
+## Triển khai GitHub Pages
 
-## Đưa dự án lên GitHub
+1. Đặt `index.html` ở thư mục gốc của repository.
+2. Thêm workflow tại `.github/workflows/deploy.yml`.
+3. Trên GitHub, mở **Settings → Pages**.
+4. Chọn **GitHub Actions** làm Build and deployment source.
+5. Push các thay đổi lên nhánh `main` (hoặc chạy workflow thủ công trong tab **Actions**).
 
-1. Tạo repository GitHub.
-2. Đưa `index.html`, `README.md` và thư mục `.github/workflows/` lên nhánh `main`.
-3. Vào **Settings → Pages**.
-4. Trong **Build and deployment**, chọn **GitHub Actions**.
-5. Push commit lên `main` (hoặc chạy workflow thủ công trong tab **Actions**).
+Workflow sẽ tải mã nguồn, đóng gói nội dung repository và triển khai lên GitHub Pages. Thư mục `.git` và chính thư mục `.github` không được đưa vào gói website.
 
-Sau khi workflow chạy thành công, địa chỉ GitHub Pages sẽ xuất hiện trong **Settings → Pages**.
+## Cấu trúc tối thiểu
 
-## Lưu ý kỹ thuật
+```text
+.
+├── index.html
+├── README.md
+└── .github/
+    └── workflows/
+        └── deploy.yml
+```
 
-- Đây là website tĩnh; workflow triển khai trực tiếp nội dung repository, không cần Node.js hay bước build.
-- Dữ liệu ứng dụng được lưu cục bộ trong trình duyệt bằng `localStorage`; không tự đồng bộ giữa các thiết bị.
-- README và workflow không tạo backend, cơ sở dữ liệu, xác thực máy chủ hoặc dịch vụ chat trực tuyến.
-- Không đưa mật khẩu, token, khóa bí mật hoặc dữ liệu cá nhân vào repository công khai.
+## Lưu ý
 
-## Phiên bản tài liệu
-
-GitHub deployment files — 2026.
+- Tên file workflow phải là `.github/workflows/deploy.yml`.
+- Nếu repository dùng nhánh mặc định khác `main`, hãy sửa `branches` trong workflow cho đúng.
+- Dữ liệu lưu bằng `localStorage` nằm trên từng trình duyệt/thiết bị; GitHub Pages không tự đồng bộ dữ liệu giữa người dùng hoặc thiết bị.
