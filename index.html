@@ -895,6 +895,16 @@ body{min-width:320px;text-rendering:optimizeLegibility;-webkit-font-smoothing:an
 @media(max-width:520px){.ucsec-incident-strip{gap:5px}.ucsec-incident-strip>div{padding:9px 5px}}
 </style>
 
+
+<style id="us-world-clock-upgrade">
+/* Đồng hồ Mỹ — hòa cùng giao diện Song Giới */
+.clock-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.us-clock{border-color:#7db5ff66!important;background:radial-gradient(circle at 90% 8%,#7db5ff22,transparent 48%),linear-gradient(145deg,#18345f,#101a38)!important}
+.us-clock .clock-time{color:#dceaff;text-shadow:0 0 22px #78adff55}
+.us-clock .clock-kicker{color:#c6dcff}
+@media(max-width:900px){.clock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.clock-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -1015,6 +1025,7 @@ body{min-width:320px;text-rendering:optimizeLegibility;-webkit-font-smoothing:an
     <article class="clock-card human-clock"><div class="clock-kicker">🌏 NHÂN GIAN</div><div class="clock-time" id="humanTime">--:--:--</div><div class="clock-date" id="solarDate">Đang tải ngày dương lịch…</div><div class="clock-sub" id="solarWeekday"></div></article>
     <article class="clock-card heaven-clock"><div class="clock-kicker">✨ THIÊN GIỚI</div><div class="clock-time" id="heavenTime">KHẮC --</div><div class="clock-date" id="heavenHour">Đang xác định thời thần…</div><div class="clock-sub" id="heavenSub">Thiên lịch • 12 thời thần × 100 thiên khắc</div><div class="heaven-meter"><span id="heavenMeter"></span></div><div class="heaven-progress" id="heavenProgress">Đang vận hành thiên khắc…</div></article>
     <article class="clock-card lunar-clock"><div class="clock-kicker">📜 LỊCH THIÊN GIỚI</div><div class="lunar-main" id="lunarDate">-- / --</div><div class="clock-date" id="lunarMonthYear">Đang tính âm lịch…</div><div class="clock-sub" id="lunarLeap"></div></article>
+    <article class="clock-card us-clock"><div class="clock-kicker">🇺🇸 HOA KỲ • MỸ</div><div class="clock-time" id="usTime">--:--:--</div><div class="clock-date" id="usDate">Đang đồng bộ giờ Mỹ…</div><div class="clock-sub" id="usZone">America/New_York</div></article>
   </div>
   <div class="clock-calendar" aria-label="Lịch tháng Song Giới">
     <div class="calendar-toolbar">
@@ -1382,6 +1393,14 @@ function updateRealmClock(){
  $('#heavenMeter').style.width=`${khac}%`;
  $('#heavenProgress').textContent=`Tiến trình thời thần: ${khac}% • Mỗi thiên khắc ≈ 72 giây nhân gian`;
  $('#clockSync').textContent='● Đồng bộ UTC+7';
+ // Đồng hồ Hoa Kỳ: dùng múi giờ New York, tự đổi EST/EDT theo quy tắc DST.
+ const usTime=$('#usTime'),usDate=$('#usDate'),usZone=$('#usZone');
+ if(usTime&&usDate&&usZone){
+  usTime.textContent=new Intl.DateTimeFormat('vi-VN',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(now);
+  usDate.textContent=new Intl.DateTimeFormat('vi-VN',{timeZone:'America/New_York',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
+  const zoneName=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'long'}).formatToParts(now).find(part=>part.type==='timeZoneName');
+  usZone.textContent=`New York • ${zoneName?zoneName.value:'Eastern Time'} • America/New_York`;
+ }
 }
 updateRealmClock();setInterval(updateRealmClock,1000);
 

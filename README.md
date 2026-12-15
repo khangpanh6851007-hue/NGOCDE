@@ -1,40 +1,47 @@
-# Thế Giới Tịnh Độ
+# CUNG TRỜI HÓA LẠC — THIÊN GIỚI SỐ
 
-Website tĩnh được triển khai bằng **GitHub Pages**.
+Website tĩnh một tệp HTML, giao diện tiếng Việt theo chủ đề Thiên Giới. Dự án sử dụng `index.html` làm trang chính và có thể triển khai bằng **GitHub Pages**.
 
 ## Nội dung
 
-- Giao diện website chạy trực tiếp trên trình duyệt.
-- Các chức năng và dữ liệu cục bộ được lưu trên thiết bị bằng `localStorage` khi chức năng tương ứng hỗ trợ.
-- Không cần bước build hoặc cài đặt package để xuất bản phiên bản HTML tĩnh.
+- Trang chủ Cung Trời Hóa Lạc.
+- Đồng hồ và lịch Song Giới: giờ Việt Nam, giờ Thiên Giới và lịch âm Việt Nam.
+- Khu vực chức năng và các tiện ích được tích hợp trong `index.html`.
+- Giao diện responsive cho máy tính và điện thoại.
 
-## Chạy website
+> Một số tính năng có thể lưu dữ liệu trong bộ nhớ trình duyệt của thiết bị. Dữ liệu lưu cục bộ không tự đồng bộ giữa các thiết bị.
 
-Mở `index.html` bằng trình duyệt hoặc chạy website qua máy chủ tĩnh cục bộ.
-
-## Triển khai GitHub Pages
-
-1. Đặt `index.html` ở thư mục gốc của repository.
-2. Thêm workflow tại `.github/workflows/deploy.yml`.
-3. Trên GitHub, mở **Settings → Pages**.
-4. Chọn **GitHub Actions** làm Build and deployment source.
-5. Push các thay đổi lên nhánh `main` (hoặc chạy workflow thủ công trong tab **Actions**).
-
-Workflow sẽ tải mã nguồn, đóng gói nội dung repository và triển khai lên GitHub Pages. Thư mục `.git` và chính thư mục `.github` không được đưa vào gói website.
-
-## Cấu trúc tối thiểu
+## Cấu trúc repository
 
 ```text
 .
 ├── index.html
-├── README.md
+├── manifest.webmanifest   # nếu dự án đang sử dụng PWA manifest
 └── .github/
     └── workflows/
         └── deploy.yml
 ```
 
-## Lưu ý
+## Chạy thử trên máy
 
-- Tên file workflow phải là `.github/workflows/deploy.yml`.
-- Nếu repository dùng nhánh mặc định khác `main`, hãy sửa `branches` trong workflow cho đúng.
-- Dữ liệu lưu bằng `localStorage` nằm trên từng trình duyệt/thiết bị; GitHub Pages không tự đồng bộ dữ liệu giữa người dùng hoặc thiết bị.
+Mở `index.html` bằng trình duyệt. Để kiểm tra đầy đủ các tính năng PWA hoặc tài nguyên tương đối, nên chạy qua máy chủ web cục bộ hoặc GitHub Pages.
+
+## Triển khai GitHub Pages
+
+1. Tạo repository trên GitHub.
+2. Đưa `index.html` vào thư mục gốc repository. Thêm các tài nguyên đi kèm mà trang đang tham chiếu, ví dụ `manifest.webmanifest` và biểu tượng PWA nếu có.
+3. Đưa workflow `deploy.yml` vào đúng đường dẫn `.github/workflows/deploy.yml`.
+4. Mở **Settings → Pages** của repository.
+5. Trong **Build and deployment**, chọn **GitHub Actions**.
+6. Đẩy mã nguồn lên nhánh `main`. Workflow sẽ tự động xuất bản trang khi có push lên `main`.
+7. Xem địa chỉ website trong **Settings → Pages** sau khi workflow hoàn tất.
+
+## Cập nhật website
+
+Chỉnh sửa `index.html`, commit và push lên nhánh `main`. GitHub Actions sẽ chạy lại quy trình triển khai.
+
+## Ghi chú
+
+- Workflow triển khai website tĩnh, không chạy bước build và không cần Node.js.
+- Nếu repository dùng nhánh mặc định khác `main`, hãy sửa điều kiện `on.push.branches` trong workflow.
+- Không đưa mật khẩu, khóa truy cập hoặc thông tin bí mật vào mã nguồn công khai.
