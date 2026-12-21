@@ -1,47 +1,34 @@
-# CUNG TRỜI HÓA LẠC — THIÊN GIỚI SỐ
+# CUNG TRỜI HÓA LẠC --- V1000
 
-Website tĩnh một tệp HTML, giao diện tiếng Việt theo chủ đề Thiên Giới. Dự án sử dụng `index.html` làm trang chính và có thể triển khai bằng **GitHub Pages**.
+Giao diện web **CUNG TRỜI HÓA LẠC • THIÊN GIỚI VĨNH HẰNG**.
 
-## Nội dung
+## Chạy thử
 
-- Trang chủ Cung Trời Hóa Lạc.
-- Đồng hồ và lịch Song Giới: giờ Việt Nam, giờ Thiên Giới và lịch âm Việt Nam.
-- Khu vực chức năng và các tiện ích được tích hợp trong `index.html`.
-- Giao diện responsive cho máy tính và điện thoại.
+1.  Tải hoặc clone repository về máy.
+2.  Mở `index.html` bằng trình duyệt hiện đại.
 
-> Một số tính năng có thể lưu dữ liệu trong bộ nhớ trình duyệt của thiết bị. Dữ liệu lưu cục bộ không tự đồng bộ giữa các thiết bị.
+## Triển khai lên GitHub Pages
 
-## Cấu trúc repository
+1.  Đưa `index.html` vào thư mục gốc của repository.
+2.  Đưa workflow `deploy.yml` vào `.github/workflows/`.
+3.  Trên GitHub, mở **Settings → Pages**.
+4.  Chọn **GitHub Actions** làm nguồn triển khai.
+5.  Push thay đổi lên nhánh `main`; workflow sẽ tự triển khai trang web.
 
-```text
+## Cấu trúc đề xuất
+
+``` text
 .
 ├── index.html
-├── manifest.webmanifest   # nếu dự án đang sử dụng PWA manifest
+├── README.md
 └── .github/
     └── workflows/
         └── deploy.yml
 ```
 
-## Chạy thử trên máy
-
-Mở `index.html` bằng trình duyệt. Để kiểm tra đầy đủ các tính năng PWA hoặc tài nguyên tương đối, nên chạy qua máy chủ web cục bộ hoặc GitHub Pages.
-
-## Triển khai GitHub Pages
-
-1. Tạo repository trên GitHub.
-2. Đưa `index.html` vào thư mục gốc repository. Thêm các tài nguyên đi kèm mà trang đang tham chiếu, ví dụ `manifest.webmanifest` và biểu tượng PWA nếu có.
-3. Đưa workflow `deploy.yml` vào đúng đường dẫn `.github/workflows/deploy.yml`.
-4. Mở **Settings → Pages** của repository.
-5. Trong **Build and deployment**, chọn **GitHub Actions**.
-6. Đẩy mã nguồn lên nhánh `main`. Workflow sẽ tự động xuất bản trang khi có push lên `main`.
-7. Xem địa chỉ website trong **Settings → Pages** sau khi workflow hoàn tất.
-
-## Cập nhật website
-
-Chỉnh sửa `index.html`, commit và push lên nhánh `main`. GitHub Actions sẽ chạy lại quy trình triển khai.
-
 ## Ghi chú
 
-- Workflow triển khai website tĩnh, không chạy bước build và không cần Node.js.
-- Nếu repository dùng nhánh mặc định khác `main`, hãy sửa điều kiện `on.push.branches` trong workflow.
-- Không đưa mật khẩu, khóa truy cập hoặc thông tin bí mật vào mã nguồn công khai.
+-   Đây là website tĩnh; workflow triển khai thư mục gốc lên GitHub
+    Pages.
+-   Nếu repository dùng nhánh mặc định khác `main`, hãy sửa điều kiện
+    `push.branches` trong workflow.
