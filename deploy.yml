@@ -1,4 +1,4 @@
-name: Deploy website to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload website artifact
+      - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .

@@ -1,37 +1,34 @@
-# KHANGPANH68 — Cung Trời Hóa Lạc
+# THIÊN GIỚI VĨNH HẰNG — GOLD ULTRA 5.0
 
-Website cá nhân dành riêng cho **KhangPanh68**, xây dựng theo chủ đề Thiên Giới với giao diện hoàng gia, ánh vàng và không gian huyền ảo.
+Giao diện web tiếng Việt theo phong cách hoàng gia – thiên giới, triển khai dưới dạng website tĩnh.
 
-## Tính năng chính
+## Chức năng chính
 
-- Trang chủ Cung Trời Hóa Lạc.
-- Đồng hồ Việt Nam và đồng hồ Thiên Giới.
-- Lịch Song Giới, lịch âm – dương và ghi chú sự kiện cục bộ.
-- Khu vực điện chức năng, tiện ích và điều hướng nhanh.
-- Hệ thống liên kết website.
-- Khu vực đăng nhập và cổng KEY ở phía giao diện.
-- Các tiện ích Mega Update: nhiệm vụ, ghi chú, tìm chức năng và sao lưu dữ liệu cục bộ.
-- Giao diện tương thích điện thoại và máy tính.
+- **Trung tâm điều hành:** truy cập nhanh các phân hệ.
+- **GOLD ULTRA 5.0:** hiệu ứng ánh vàng chuyển động và giao diện kính mờ.
+- **Kho báu vật phẩm:** tìm kiếm vật phẩm trong túi đồ.
+- **Cấp bậc Thiên Tôn:** hệ thống điểm và các mốc danh hiệu.
+- **Nhật ký an ninh:** xem và lọc nhật ký theo nội dung.
+- **Quản lý KEY:** giao diện kiểm tra và quản lý quyền truy cập phía trình duyệt.
 
-## Chạy website
+## Chạy trên máy
 
-Mở `index.html` bằng trình duyệt hoặc triển khai thư mục dự án lên GitHub Pages.
+1. Đặt `index.html` ở thư mục gốc của repository.
+2. Mở `index.html` bằng trình duyệt hiện đại.
 
 ## Triển khai GitHub Pages
 
-1. Đưa `index.html`, `README.md` và thư mục `.github/workflows/` lên repository.
-2. Trong GitHub, mở **Settings → Pages**.
-3. Ở mục **Build and deployment**, chọn **GitHub Actions**.
-4. Push lên nhánh `main`. Workflow `deploy.yml` sẽ tự động triển khai website.
-5. Mở URL GitHub Pages hiển thị trong phần **Settings → Pages**.
+1. Tạo repository GitHub và đưa `index.html`, `README.md` cùng thư mục `.github/workflows/` lên nhánh `main`.
+2. Vào **Settings → Pages**.
+3. Ở **Build and deployment**, chọn **GitHub Actions**.
+4. Push lên nhánh `main` hoặc chạy workflow **Deploy to GitHub Pages** trong tab **Actions**.
 
-## Lưu ý bảo mật và dữ liệu
+Workflow tại `.github/workflows/deploy.yml` sẽ tự động xuất bản nội dung repository lên GitHub Pages.
 
-Một số tính năng hiện chạy hoàn toàn trong trình duyệt và lưu dữ liệu bằng Local Storage. Dữ liệu không tự đồng bộ giữa các thiết bị. Đăng nhập/KEY phía frontend không thay thế xác thực máy chủ; không dùng để bảo vệ dữ liệu bí mật hoặc quyền truy cập nhạy cảm.
+## Lưu ý bảo mật
 
-## Công nghệ
+Đây là website tĩnh. Dữ liệu lưu trong trình duyệt (ví dụ `localStorage`) và kiểm tra KEY ở phía client không phải cơ chế xác thực an toàn. Không đặt mật khẩu, API key, token, hoặc dữ liệu bí mật trong mã nguồn công khai. Muốn xác thực thực sự cần backend và kiểm tra quyền ở phía máy chủ.
 
-- HTML
-- CSS
-- JavaScript
-- GitHub Pages
+## Năm phát hành
+
+2026
