@@ -1,34 +1,37 @@
-# CUNG TRỜI HÓA LẠC --- V1000
+# KHANGPANH68 — Cung Trời Hóa Lạc
 
-Giao diện web **CUNG TRỜI HÓA LẠC • THIÊN GIỚI VĨNH HẰNG**.
+Website cá nhân dành riêng cho **KhangPanh68**, xây dựng theo chủ đề Thiên Giới với giao diện hoàng gia, ánh vàng và không gian huyền ảo.
 
-## Chạy thử
+## Tính năng chính
 
-1.  Tải hoặc clone repository về máy.
-2.  Mở `index.html` bằng trình duyệt hiện đại.
+- Trang chủ Cung Trời Hóa Lạc.
+- Đồng hồ Việt Nam và đồng hồ Thiên Giới.
+- Lịch Song Giới, lịch âm – dương và ghi chú sự kiện cục bộ.
+- Khu vực điện chức năng, tiện ích và điều hướng nhanh.
+- Hệ thống liên kết website.
+- Khu vực đăng nhập và cổng KEY ở phía giao diện.
+- Các tiện ích Mega Update: nhiệm vụ, ghi chú, tìm chức năng và sao lưu dữ liệu cục bộ.
+- Giao diện tương thích điện thoại và máy tính.
 
-## Triển khai lên GitHub Pages
+## Chạy website
 
-1.  Đưa `index.html` vào thư mục gốc của repository.
-2.  Đưa workflow `deploy.yml` vào `.github/workflows/`.
-3.  Trên GitHub, mở **Settings → Pages**.
-4.  Chọn **GitHub Actions** làm nguồn triển khai.
-5.  Push thay đổi lên nhánh `main`; workflow sẽ tự triển khai trang web.
+Mở `index.html` bằng trình duyệt hoặc triển khai thư mục dự án lên GitHub Pages.
 
-## Cấu trúc đề xuất
+## Triển khai GitHub Pages
 
-``` text
-.
-├── index.html
-├── README.md
-└── .github/
-    └── workflows/
-        └── deploy.yml
-```
+1. Đưa `index.html`, `README.md` và thư mục `.github/workflows/` lên repository.
+2. Trong GitHub, mở **Settings → Pages**.
+3. Ở mục **Build and deployment**, chọn **GitHub Actions**.
+4. Push lên nhánh `main`. Workflow `deploy.yml` sẽ tự động triển khai website.
+5. Mở URL GitHub Pages hiển thị trong phần **Settings → Pages**.
 
-## Ghi chú
+## Lưu ý bảo mật và dữ liệu
 
--   Đây là website tĩnh; workflow triển khai thư mục gốc lên GitHub
-    Pages.
--   Nếu repository dùng nhánh mặc định khác `main`, hãy sửa điều kiện
-    `push.branches` trong workflow.
+Một số tính năng hiện chạy hoàn toàn trong trình duyệt và lưu dữ liệu bằng Local Storage. Dữ liệu không tự đồng bộ giữa các thiết bị. Đăng nhập/KEY phía frontend không thay thế xác thực máy chủ; không dùng để bảo vệ dữ liệu bí mật hoặc quyền truy cập nhạy cảm.
+
+## Công nghệ
+
+- HTML
+- CSS
+- JavaScript
+- GitHub Pages
