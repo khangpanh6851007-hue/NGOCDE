@@ -1,34 +1,25 @@
-# THIÊN GIỚI VĨNH HẰNG — GOLD ULTRA 5.0
+# CỔNG THIÊN GIỚI SỐ — V2000 STEEL FORTRESS
 
-Giao diện web tiếng Việt theo phong cách hoàng gia – thiên giới, triển khai dưới dạng website tĩnh.
+Website tĩnh **Cổng Thiên Giới Số** với giao diện GOLDEN DIVINE ULTRA và phân hệ Kết Giới Thiên Giới — STEEL FORTRESS V2000.
 
-## Chức năng chính
+## Nội dung
 
-- **Trung tâm điều hành:** truy cập nhanh các phân hệ.
-- **GOLD ULTRA 5.0:** hiệu ứng ánh vàng chuyển động và giao diện kính mờ.
-- **Kho báu vật phẩm:** tìm kiếm vật phẩm trong túi đồ.
-- **Cấp bậc Thiên Tôn:** hệ thống điểm và các mốc danh hiệu.
-- **Nhật ký an ninh:** xem và lọc nhật ký theo nội dung.
-- **Quản lý KEY:** giao diện kiểm tra và quản lý quyền truy cập phía trình duyệt.
-
-## Chạy trên máy
-
-1. Đặt `index.html` ở thư mục gốc của repository.
-2. Mở `index.html` bằng trình duyệt hiện đại.
+- `index.html` — trang web chính.
+- `.github/workflows/deploy.yml` — GitHub Actions workflow triển khai GitHub Pages.
 
 ## Triển khai GitHub Pages
 
-1. Tạo repository GitHub và đưa `index.html`, `README.md` cùng thư mục `.github/workflows/` lên nhánh `main`.
-2. Vào **Settings → Pages**.
-3. Ở **Build and deployment**, chọn **GitHub Actions**.
-4. Push lên nhánh `main` hoặc chạy workflow **Deploy to GitHub Pages** trong tab **Actions**.
+1. Đưa `index.html`, `README.md` và thư mục `.github/workflows/` vào thư mục gốc của repository.
+2. Đảm bảo workflow nằm đúng tại `.github/workflows/deploy.yml`.
+3. Trong GitHub, mở **Settings → Pages**.
+4. Ở mục **Build and deployment**, chọn **GitHub Actions** làm nguồn triển khai.
+5. Commit và push lên nhánh `main`.
+6. Mở tab **Actions** để theo dõi workflow `Deploy GitHub Pages`.
 
-Workflow tại `.github/workflows/deploy.yml` sẽ tự động xuất bản nội dung repository lên GitHub Pages.
+## Cập nhật website
+
+Mỗi lần push thay đổi lên nhánh `main`, workflow sẽ tự động đóng gói và triển khai nội dung repository lên GitHub Pages.
 
 ## Lưu ý bảo mật
 
-Đây là website tĩnh. Dữ liệu lưu trong trình duyệt (ví dụ `localStorage`) và kiểm tra KEY ở phía client không phải cơ chế xác thực an toàn. Không đặt mật khẩu, API key, token, hoặc dữ liệu bí mật trong mã nguồn công khai. Muốn xác thực thực sự cần backend và kiểm tra quyền ở phía máy chủ.
-
-## Năm phát hành
-
-2026
+Kết giới, KEY và các tiện ích lưu Local Storage trong bản HTML là chức năng phía trình duyệt. Chúng không thay thế xác thực phía máy chủ, tường lửa hoặc cơ chế bảo mật backend. Không đưa mật khẩu hay khóa bí mật vào repository công khai.
