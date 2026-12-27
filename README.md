@@ -1,21 +1,20 @@
-# CUNG TRỜI HÓA LẠC • V5000 / V9000 GOLD KEY
+# Cung Trời Hóa Lạc V5000 – Golden Divine Ultra
 
-Website tĩnh **Cung Trời Hóa Lạc – Thiên Giới Số**, giao diện vàng kim GOLD ULTRA.
+Website tĩnh chạy bằng HTML, CSS và JavaScript.
 
-## Tính năng chính
+## Triển khai GitHub Pages
 
-- Cổng truy cập và giao diện KEY DUY NHẤT.
-- Giao diện GOLD DIAMOND / vàng kim cho khu vực KEY.
-- Các khu vực lịch Song Giới, điện chức năng, kho báu, cấp bậc, nhiệm vụ và tiện ích.
-- Hỗ trợ hiển thị responsive trên điện thoại và máy tính.
-- Dữ liệu frontend hiện được lưu cục bộ trên trình duyệt (Local Storage).
+1. Tạo repository GitHub.
+2. Đưa `index.html` vào thư mục gốc repository.
+3. Đưa workflow `deploy.yml` vào thư mục `.github/workflows/`.
+4. Commit và push lên nhánh `main`.
+5. Vào **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai.
+6. Sau khi workflow chạy thành công, website sẽ được xuất bản tại địa chỉ GitHub Pages của repository.
 
-## Cấu trúc GitHub Pages
-
-Đặt website HTML mới nhất tại thư mục gốc repository và đổi tên thành `index.html`:
+## Cấu trúc thư mục
 
 ```text
-repository/
+.
 ├── index.html
 ├── README.md
 └── .github/
@@ -23,21 +22,11 @@ repository/
         └── deploy.yml
 ```
 
-## Triển khai GitHub Pages
+## Liên kết website
 
-1. Tạo hoặc mở repository trên GitHub.
-2. Đưa `index.html`, `README.md` và `.github/workflows/deploy.yml` vào repository theo cấu trúc trên.
-3. Mở **Settings → Pages**.
-4. Trong **Build and deployment**, chọn **GitHub Actions**.
-5. Push lên nhánh `main`. Workflow sẽ tự build và deploy GitHub Pages.
-6. Mở đường dẫn Pages được GitHub hiển thị trong phần Settings → Pages.
+- **Sổ Công Đức Và Phước Đức – Đang Phê Duyệt**  
+  https://khangpanh6851007-hue.github.io/SoGhiChepCongDucPhuocDuc/
 
-## Lưu ý bảo mật
+## Lưu ý
 
-Đây là website frontend tĩnh. KEY, mật khẩu hoặc dữ liệu lưu trong trình duyệt không phải cơ chế xác thực máy chủ an toàn. Không dùng Local Storage để bảo vệ bí mật hoặc dữ liệu nhạy cảm. Muốn xác thực thực tế, phân quyền quản trị và chống tấn công cần backend, HTTPS và kiểm soát truy cập phía máy chủ.
-
-## Phiên bản giao diện
-
-- Cổng Thiên Giới Số: V5000.
-- Khu vực KEY: V9000 • ACCESS CONTROL.
-- Giao diện KEY: phong cách vàng kim.
+Một số dữ liệu của website được lưu cục bộ trên trình duyệt (Local Storage), không tự đồng bộ giữa các thiết bị. Các tính năng xác thực, phân quyền và bảo mật máy chủ thực tế cần backend phù hợp.
