@@ -1,20 +1,19 @@
-# Cung Trời Hóa Lạc V5000 – Golden Divine Ultra
+# Cung Trời Hóa Lạc – 10 Giới Luật
 
-Website tĩnh chạy bằng HTML, CSS và JavaScript.
+Website tĩnh HTML có mục **🚫 10 Giới Luật Cung Trời Hóa Lạc**.
 
 ## Triển khai GitHub Pages
 
-1. Tạo repository GitHub.
-2. Đưa `index.html` vào thư mục gốc repository.
-3. Đưa workflow `deploy.yml` vào thư mục `.github/workflows/`.
-4. Commit và push lên nhánh `main`.
-5. Vào **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai.
-6. Sau khi workflow chạy thành công, website sẽ được xuất bản tại địa chỉ GitHub Pages của repository.
+1. Đưa tệp website `index_10_gioi_luat.html` vào repository và đổi tên thành `index.html`.
+2. Đặt `README.md` tại thư mục gốc repository.
+3. Đặt `deploy.yml` tại `.github/workflows/deploy.yml`.
+4. Mở **Settings → Pages**, chọn **GitHub Actions** làm nguồn triển khai.
+5. Commit và push lên nhánh `main`. Workflow sẽ tự động triển khai website.
 
-## Cấu trúc thư mục
+## Cấu trúc repository
 
 ```text
-.
+repository/
 ├── index.html
 ├── README.md
 └── .github/
@@ -22,11 +21,13 @@ Website tĩnh chạy bằng HTML, CSS và JavaScript.
         └── deploy.yml
 ```
 
-## Liên kết website
+## Tính năng
 
-- **Sổ Công Đức Và Phước Đức – Đang Phê Duyệt**  
-  https://khangpanh6851007-hue.github.io/SoGhiChepCongDucPhuocDuc/
+- Hiển thị 10 giới luật Cung Trời Hóa Lạc.
+- Nút truy cập nhanh đến phần giới luật.
+- Xác nhận đã đọc và hiểu.
+- Trạng thái xác nhận được lưu trong `localStorage` trên trình duyệt hiện tại.
 
 ## Lưu ý
 
-Một số dữ liệu của website được lưu cục bộ trên trình duyệt (Local Storage), không tự đồng bộ giữa các thiết bị. Các tính năng xác thực, phân quyền và bảo mật máy chủ thực tế cần backend phù hợp.
+Đây là website tĩnh chạy phía trình duyệt. Dữ liệu `localStorage` chỉ lưu trên trình duyệt/thiết bị hiện tại, không tự đồng bộ lên máy chủ.
