@@ -5446,8 +5446,20 @@ body.celestial-barrier-on .realm{box-shadow:0 24px 80px #0008,0 0 28px #e9c66b33
 @media(max-width:620px){#baoVeDanhDuCungTroi .bvd-grid{grid-template-columns:1fr}#baoVeDanhDuCungTroi .bvd-levels{grid-template-columns:1fr}#baoVeDanhDuCungTroi .bvd-full{grid-column:auto}}
 </style>
 <section id="baoVeDanhDuCungTroi" aria-labelledby="bvdTitle">
+  <div id="bvdKeyGate" style="max-width:520px;margin:0 auto 18px;padding:18px;border:1px solid #f2d18a88;border-radius:16px;background:#111a31;text-align:center">
+    <div style="font-size:22px">🔐 🛡️</div>
+    <h3 style="color:#ffe1a0;margin:8px 0">KHU VỰC BẢO VỆ DANH DỰ ĐANG KHÓA</h3>
+    <p style="color:#cbd1e3;font-size:12px;line-height:1.6">Nhập KEY duy nhất để mở khóa khu vực này.</p>
+    <form id="bvdKeyForm">
+      <input id="bvdAccessKey" type="password" autocomplete="off" required maxlength="40" placeholder="Nhập KEY truy cập" style="box-sizing:border-box;width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff40;background:#0b1224;color:white">
+      <button class="primary" type="submit" style="margin-top:10px;width:100%">🔓 MỞ KHÓA</button>
+    </form>
+    <div id="bvdKeyStatus" role="status" style="font-size:12px;color:#ffd1a1;margin-top:9px"></div>
+  </div>
+  <div id="bvdProtectedContent" style="display:none">
   <div style="text-align:center;font-size:10px;letter-spacing:.18em;color:#9ff5e5;font-weight:900">CELESTIAL HONOR • INCIDENT RECORD</div>
   <h2 id="bvdTitle">🛡️ BẢO VỆ DANH DỰ CUNG TRỜI HÓA LẠC</h2>
+  <div style="text-align:center;margin:10px 0 14px"><button type="button" id="bvdRelock">🔒 KHÓA LẠI KHU VỰC</button></div>
   <p class="bvd-sub">Ghi nhận phản ánh về hành vi chửi rủa, xúc phạm hoặc quấy rối. Mọi phản ánh cần được kiểm tra khách quan; không mặc định người bị nêu tên đã vi phạm.</p>
 
   <form id="bvdForm">
@@ -5656,7 +5668,7 @@ body.celestial-barrier-on .realm{box-shadow:0 24px 80px #0008,0 0 28px #e9c66b33
 </select></div>
       <div class="bvd-full"><label for="bvdDetails">Mô tả sự việc / bằng chứng tham chiếu (không đăng thông tin riêng tư)</label><textarea id="bvdDetails" maxlength="1200" placeholder="Ghi rõ sự việc, thời điểm và nguồn thông tin có thể kiểm chứng. Không nhập số giấy tờ, số điện thoại, địa chỉ nhà hoặc dữ liệu nhạy cảm."></textarea></div>
     </div>
-    <div style="margin-top:16px;color:#ffe7b5;font-weight:900;font-size:13px">⚖️ Mức xử lý biểu trưng trong website</div>
+    <div style="margin-top:16px;color:#ffe7b5;font-weight:900;font-size:13px">⚖️ Mức xử lý ở Cung Trời Hóa Lạc</div>
     <div class="bvd-levels">
       <label class="bvd-level"><input type="radio" name="bvdLevel" value="Trần Gian" checked style="width:auto;margin-right:6px"><b>🚫 Bị đày xuống Trần Gian</b>Mức nhắc nhở / cảnh báo biểu trưng.</label>
       <label class="bvd-level"><input type="radio" name="bvdLevel" value="Âm Phủ" style="width:auto;margin-right:6px"><b>🚫 Bị đày xuống Âm Phủ</b>Mức cảnh cáo nghiêm khắc biểu trưng.</label>
@@ -5677,7 +5689,45 @@ body.celestial-barrier-on .realm{box-shadow:0 24px 80px #0008,0 0 28px #e9c66b33
     <div id="bvdRecords" class="bvd-note">Chưa có dữ liệu.</div>
   </div>
   <p class="bvd-note">Lưu ý quan trọng: Ba mức “Trần Gian – Âm Phủ – Cõi U Minh” chỉ là nhãn nội bộ mang tính tưởng tượng, không phải hình phạt có thật và không được dùng để đe dọa ai. Biểu mẫu không xác minh tội lỗi, không tự động gửi tố cáo, không công khai danh tính và không áp dụng chế tài ngoài đời. Dữ liệu chỉ lưu trong Local Storage của trình duyệt này; người dùng thiết bị khác có thể truy cập dữ liệu nếu dùng chung trình duyệt. Chỉ ghi thông tin cần thiết, có căn cứ và được phép sử dụng.</p>
+  </div>
 </section>
+<script id="bao-ve-danh-du-key-engine">
+(()=>{
+  const KEY_VALUE='Khangpanh68';
+  const STATE_KEY='cthl_bvd_unlocked_v1';
+  const gate=document.getElementById('bvdKeyGate');
+  const content=document.getElementById('bvdProtectedContent');
+  const form=document.getElementById('bvdKeyForm');
+  const input=document.getElementById('bvdAccessKey');
+  const status=document.getElementById('bvdKeyStatus');
+  const relock=document.getElementById('bvdRelock');
+  if(!gate||!content||!form||!input||!status||!relock)return;
+  const render=()=>{
+    const open=localStorage.getItem(STATE_KEY)==='yes';
+    gate.style.display=open?'none':'block';
+    content.style.display=open?'block':'none';
+  };
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(input.value===KEY_VALUE){
+      localStorage.setItem(STATE_KEY,'yes');
+      input.value='';
+      status.textContent='';
+      render();
+    }else{
+      status.textContent='KEY không chính xác. Khu vực vẫn đang khóa.';
+      input.select();
+    }
+  });
+  relock.addEventListener('click',()=>{
+    localStorage.removeItem(STATE_KEY);
+    status.textContent='Khu vực đã được khóa lại.';
+    render();
+    gate.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  render();
+})();
+</script>
 <script id="bao-ve-danh-du-engine">
 (()=>{
  const KEY='cung_troi_hoa_lac_danh_du_reports_v1';
@@ -5826,9 +5876,13 @@ body.celestial-barrier-on .realm{box-shadow:0 24px 80px #0008,0 0 28px #e9c66b33
     <div class="thd-realm">🪷 Phật giới</div>
     <div class="thd-realm">🏵️ Thánh giới</div>
     <div class="thd-realm">🔥 Âm phủ</div>
-    <div class="thd-realm">🌏 Cõi người</div>
+    <div class="thd-realm">🌏 Cõi Người</div>
     <div class="thd-realm">⚔️ Atula</div>
-    <div class="thd-realm">🐾 Súc sanh</div>
+    <div class="thd-realm">🐾 Súc Sanh</div>
+    <div class="thd-realm">🐄 Súc vật</div>
+    <div class="thd-realm">🌸 Hoa cỏ</div>
+    <div class="thd-realm">🌳 Cây cối</div>
+    <div class="thd-realm">🪨 Đá</div>
     <div class="thd-realm">👻 Ngạ quỷ</div>
   </div>
   <div class="thd-note">Ghi chú: Đây là hồ sơ nhân vật / chức danh thuộc nội dung sáng tạo của website, không phải xác nhận về chức vụ, quyền quản lý hay thẩm quyền thực tế đối với con người, tôn giáo hoặc các cộng đồng ngoài đời.</div>
