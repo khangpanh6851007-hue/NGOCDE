@@ -5422,4 +5422,416 @@ body.celestial-barrier-on .realm{box-shadow:0 24px 80px #0008,0 0 28px #e9c66b33
 })();
 </script>
 
+
+<style id="bao-ve-danh-du-style">
+#baoVeDanhDuCungTroi{width:min(1080px,calc(100% - 28px));margin:24px auto;padding:clamp(16px,3vw,26px);border:1px solid rgba(255,205,125,.45);border-radius:22px;background:linear-gradient(145deg,#30203d,#11182e);color:#f5f0e8;box-shadow:0 18px 50px #0005}
+#baoVeDanhDuCungTroi h2{text-align:center;color:#ffe1a0;font-size:clamp(20px,4vw,29px);margin:8px 0}
+#baoVeDanhDuCungTroi .bvd-sub{text-align:center;color:#cbd1e3;font-size:13px;line-height:1.65;max-width:780px;margin:0 auto 18px}
+#baoVeDanhDuCungTroi .bvd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#baoVeDanhDuCungTroi label{display:block;color:#ffe8bd;font-size:12px;font-weight:800;margin-bottom:6px}
+#baoVeDanhDuCungTroi input,#baoVeDanhDuCungTroi select,#baoVeDanhDuCungTroi textarea{box-sizing:border-box;width:100%;padding:11px 12px;border:1px solid #ffffff30;border-radius:11px;background:#111a31;color:#fff;font:inherit;font-size:13px}
+#baoVeDanhDuCungTroi textarea{min-height:86px;resize:vertical}
+#baoVeDanhDuCungTroi .bvd-full{grid-column:1/-1}
+#baoVeDanhDuCungTroi .bvd-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+#baoVeDanhDuCungTroi .bvd-level{padding:12px;border:1px solid #ffffff26;border-radius:13px;background:#ffffff09;color:#ffe6b4;font-size:12px;line-height:1.5}
+#baoVeDanhDuCungTroi .bvd-level b{display:block;margin-bottom:4px}
+#baoVeDanhDuCungTroi .bvd-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:15px}
+#baoVeDanhDuCungTroi button{border:1px solid #f2d18a88;border-radius:999px;padding:11px 16px;background:#ffffff10;color:#fff0ca;font-weight:850;cursor:pointer}
+#baoVeDanhDuCungTroi button.primary{background:linear-gradient(110deg,#ffedbd,#d2a04c);color:#261a0b}
+#baoVeDanhDuCungTroi .bvd-note{font-size:11px;color:#b9c4db;line-height:1.65;margin:14px 0 0}
+#baoVeDanhDuCungTroi .bvd-status{text-align:center;color:#a8f0d4;font-size:12px;margin-top:12px;min-height:18px}
+#baoVeDanhDuCungTroi .bvd-records{margin-top:18px;border-top:1px solid #ffffff22;padding-top:14px}
+#baoVeDanhDuCungTroi .bvd-record{padding:11px;margin:8px 0;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+#baoVeDanhDuCungTroi .bvd-record strong{color:#ffe4a6}
+@media(max-width:620px){#baoVeDanhDuCungTroi .bvd-grid{grid-template-columns:1fr}#baoVeDanhDuCungTroi .bvd-levels{grid-template-columns:1fr}#baoVeDanhDuCungTroi .bvd-full{grid-column:auto}}
+</style>
+<section id="baoVeDanhDuCungTroi" aria-labelledby="bvdTitle">
+  <div style="text-align:center;font-size:10px;letter-spacing:.18em;color:#9ff5e5;font-weight:900">CELESTIAL HONOR • INCIDENT RECORD</div>
+  <h2 id="bvdTitle">🛡️ BẢO VỆ DANH DỰ CUNG TRỜI HÓA LẠC</h2>
+  <p class="bvd-sub">Ghi nhận phản ánh về hành vi chửi rủa, xúc phạm hoặc quấy rối. Mọi phản ánh cần được kiểm tra khách quan; không mặc định người bị nêu tên đã vi phạm.</p>
+
+  <form id="bvdForm">
+    <div class="bvd-grid">
+      <div><label for="bvdName">Tên người bị phản ánh (nếu biết)</label><input id="bvdName" maxlength="100" autocomplete="off" placeholder="Nhập tên người bị phản ánh (không ghi tên bị cấm)"><small style="display:block;color:#ffcf9c;font-size:10px;margin-top:5px">🚫 Không được nhập các tên nằm trong danh sách hạn chế (bao gồm Nguyễn Duy Khang, Khang, Cọp, Hường và các tên đã thiết lập; hệ thống nhận diện cả cách viết không dấu).</small></div>
+      <div><label for="bvdHamlet">Ấp / thôn / khu phố (không bắt buộc)</label><input id="bvdHamlet" maxlength="100" placeholder="Nhập ấp / thôn / khu phố"></div>
+      <div><label for="bvdCommune">Xã / phường (không bắt buộc)</label><input id="bvdCommune" maxlength="100" placeholder="Nhập xã / phường"></div>
+      <div><label for="bvdProvince">Tỉnh / thành phố (không bắt buộc)</label><input id="bvdProvince" maxlength="100" placeholder="Nhập tỉnh / thành phố"></div>
+      <div class="bvd-full"><label for="bvdScope">Phạm vi ghi nhận – chọn 1 trong 195 quốc gia</label><select id="bvdScope" required>
+<option value="">— Chọn quốc gia —</option>
+<option value="Afghanistan">Afghanistan</option>
+<option value="Albania">Albania</option>
+<option value="Algeria">Algeria</option>
+<option value="Andorra">Andorra</option>
+<option value="Angola">Angola</option>
+<option value="Antigua và Barbuda">Antigua và Barbuda</option>
+<option value="Argentina">Argentina</option>
+<option value="Armenia">Armenia</option>
+<option value="Úc">Úc</option>
+<option value="Áo">Áo</option>
+<option value="Azerbaijan">Azerbaijan</option>
+<option value="Bahamas">Bahamas</option>
+<option value="Bahrain">Bahrain</option>
+<option value="Bangladesh">Bangladesh</option>
+<option value="Barbados">Barbados</option>
+<option value="Belarus">Belarus</option>
+<option value="Bỉ">Bỉ</option>
+<option value="Belize">Belize</option>
+<option value="Benin">Benin</option>
+<option value="Bhutan">Bhutan</option>
+<option value="Bolivia">Bolivia</option>
+<option value="Bosnia và Herzegovina">Bosnia và Herzegovina</option>
+<option value="Botswana">Botswana</option>
+<option value="Brazil">Brazil</option>
+<option value="Brunei">Brunei</option>
+<option value="Bulgaria">Bulgaria</option>
+<option value="Burkina Faso">Burkina Faso</option>
+<option value="Burundi">Burundi</option>
+<option value="Cabo Verde">Cabo Verde</option>
+<option value="Campuchia">Campuchia</option>
+<option value="Cameroon">Cameroon</option>
+<option value="Canada">Canada</option>
+<option value="Cộng hòa Trung Phi">Cộng hòa Trung Phi</option>
+<option value="Chad">Chad</option>
+<option value="Chile">Chile</option>
+<option value="Trung Quốc">Trung Quốc</option>
+<option value="Colombia">Colombia</option>
+<option value="Comoros">Comoros</option>
+<option value="Cộng hòa Congo">Cộng hòa Congo</option>
+<option value="Costa Rica">Costa Rica</option>
+<option value="Bờ Biển Ngà">Bờ Biển Ngà</option>
+<option value="Croatia">Croatia</option>
+<option value="Cuba">Cuba</option>
+<option value="Cyprus">Cyprus</option>
+<option value="Czechia">Czechia</option>
+<option value="Triều Tiên">Triều Tiên</option>
+<option value="Cộng hòa Dân chủ Congo">Cộng hòa Dân chủ Congo</option>
+<option value="Đan Mạch">Đan Mạch</option>
+<option value="Djibouti">Djibouti</option>
+<option value="Dominica">Dominica</option>
+<option value="Cộng hòa Dominica">Cộng hòa Dominica</option>
+<option value="Ecuador">Ecuador</option>
+<option value="Ai Cập">Ai Cập</option>
+<option value="El Salvador">El Salvador</option>
+<option value="Guinea Xích Đạo">Guinea Xích Đạo</option>
+<option value="Eritrea">Eritrea</option>
+<option value="Estonia">Estonia</option>
+<option value="Eswatini">Eswatini</option>
+<option value="Ethiopia">Ethiopia</option>
+<option value="Fiji">Fiji</option>
+<option value="Phần Lan">Phần Lan</option>
+<option value="Pháp">Pháp</option>
+<option value="Gabon">Gabon</option>
+<option value="Gambia">Gambia</option>
+<option value="Georgia">Georgia</option>
+<option value="Đức">Đức</option>
+<option value="Ghana">Ghana</option>
+<option value="Hy Lạp">Hy Lạp</option>
+<option value="Grenada">Grenada</option>
+<option value="Guatemala">Guatemala</option>
+<option value="Guinea">Guinea</option>
+<option value="Guinea-Bissau">Guinea-Bissau</option>
+<option value="Guyana">Guyana</option>
+<option value="Haiti">Haiti</option>
+<option value="Tòa Thánh (Vatican)">Tòa Thánh (Vatican)</option>
+<option value="Honduras">Honduras</option>
+<option value="Hungary">Hungary</option>
+<option value="Iceland">Iceland</option>
+<option value="Ấn Độ">Ấn Độ</option>
+<option value="Indonesia">Indonesia</option>
+<option value="Iran">Iran</option>
+<option value="Iraq">Iraq</option>
+<option value="Ireland">Ireland</option>
+<option value="Israel">Israel</option>
+<option value="Ý">Ý</option>
+<option value="Jamaica">Jamaica</option>
+<option value="Nhật Bản">Nhật Bản</option>
+<option value="Jordan">Jordan</option>
+<option value="Kazakhstan">Kazakhstan</option>
+<option value="Kenya">Kenya</option>
+<option value="Kiribati">Kiribati</option>
+<option value="Kuwait">Kuwait</option>
+<option value="Kyrgyzstan">Kyrgyzstan</option>
+<option value="Lào">Lào</option>
+<option value="Latvia">Latvia</option>
+<option value="Liban">Liban</option>
+<option value="Lesotho">Lesotho</option>
+<option value="Liberia">Liberia</option>
+<option value="Libya">Libya</option>
+<option value="Liechtenstein">Liechtenstein</option>
+<option value="Lithuania">Lithuania</option>
+<option value="Luxembourg">Luxembourg</option>
+<option value="Madagascar">Madagascar</option>
+<option value="Malawi">Malawi</option>
+<option value="Malaysia">Malaysia</option>
+<option value="Maldives">Maldives</option>
+<option value="Mali">Mali</option>
+<option value="Malta">Malta</option>
+<option value="Quần đảo Marshall">Quần đảo Marshall</option>
+<option value="Mauritania">Mauritania</option>
+<option value="Mauritius">Mauritius</option>
+<option value="Mexico">Mexico</option>
+<option value="Micronesia">Micronesia</option>
+<option value="Monaco">Monaco</option>
+<option value="Mông Cổ">Mông Cổ</option>
+<option value="Montenegro">Montenegro</option>
+<option value="Morocco">Morocco</option>
+<option value="Mozambique">Mozambique</option>
+<option value="Myanmar">Myanmar</option>
+<option value="Namibia">Namibia</option>
+<option value="Nauru">Nauru</option>
+<option value="Nepal">Nepal</option>
+<option value="Hà Lan">Hà Lan</option>
+<option value="New Zealand">New Zealand</option>
+<option value="Nicaragua">Nicaragua</option>
+<option value="Niger">Niger</option>
+<option value="Nigeria">Nigeria</option>
+<option value="Bắc Macedonia">Bắc Macedonia</option>
+<option value="Na Uy">Na Uy</option>
+<option value="Oman">Oman</option>
+<option value="Pakistan">Pakistan</option>
+<option value="Palau">Palau</option>
+<option value="Nhà nước Palestine">Nhà nước Palestine</option>
+<option value="Panama">Panama</option>
+<option value="Papua New Guinea">Papua New Guinea</option>
+<option value="Paraguay">Paraguay</option>
+<option value="Peru">Peru</option>
+<option value="Philippines">Philippines</option>
+<option value="Ba Lan">Ba Lan</option>
+<option value="Bồ Đào Nha">Bồ Đào Nha</option>
+<option value="Qatar">Qatar</option>
+<option value="Hàn Quốc">Hàn Quốc</option>
+<option value="Moldova">Moldova</option>
+<option value="Romania">Romania</option>
+<option value="Nga">Nga</option>
+<option value="Rwanda">Rwanda</option>
+<option value="Saint Kitts và Nevis">Saint Kitts và Nevis</option>
+<option value="Saint Lucia">Saint Lucia</option>
+<option value="Saint Vincent và Grenadines">Saint Vincent và Grenadines</option>
+<option value="Samoa">Samoa</option>
+<option value="San Marino">San Marino</option>
+<option value="São Tomé và Príncipe">São Tomé và Príncipe</option>
+<option value="Ả Rập Xê Út">Ả Rập Xê Út</option>
+<option value="Senegal">Senegal</option>
+<option value="Serbia">Serbia</option>
+<option value="Seychelles">Seychelles</option>
+<option value="Sierra Leone">Sierra Leone</option>
+<option value="Singapore">Singapore</option>
+<option value="Slovakia">Slovakia</option>
+<option value="Slovenia">Slovenia</option>
+<option value="Quần đảo Solomon">Quần đảo Solomon</option>
+<option value="Somalia">Somalia</option>
+<option value="Nam Phi">Nam Phi</option>
+<option value="Nam Sudan">Nam Sudan</option>
+<option value="Tây Ban Nha">Tây Ban Nha</option>
+<option value="Sri Lanka">Sri Lanka</option>
+<option value="Sudan">Sudan</option>
+<option value="Suriname">Suriname</option>
+<option value="Thụy Điển">Thụy Điển</option>
+<option value="Thụy Sĩ">Thụy Sĩ</option>
+<option value="Syria">Syria</option>
+<option value="Tajikistan">Tajikistan</option>
+<option value="Thái Lan">Thái Lan</option>
+<option value="Timor-Leste">Timor-Leste</option>
+<option value="Togo">Togo</option>
+<option value="Tonga">Tonga</option>
+<option value="Trinidad và Tobago">Trinidad và Tobago</option>
+<option value="Tunisia">Tunisia</option>
+<option value="Thổ Nhĩ Kỳ">Thổ Nhĩ Kỳ</option>
+<option value="Turkmenistan">Turkmenistan</option>
+<option value="Tuvalu">Tuvalu</option>
+<option value="Uganda">Uganda</option>
+<option value="Ukraine">Ukraine</option>
+<option value="Các Tiểu vương quốc Ả Rập Thống nhất">Các Tiểu vương quốc Ả Rập Thống nhất</option>
+<option value="Vương quốc Anh">Vương quốc Anh</option>
+<option value="Tanzania">Tanzania</option>
+<option value="Hoa Kỳ">Hoa Kỳ</option>
+<option value="Uruguay">Uruguay</option>
+<option value="Uzbekistan">Uzbekistan</option>
+<option value="Vanuatu">Vanuatu</option>
+<option value="Venezuela">Venezuela</option>
+<option value="Việt Nam">Việt Nam</option>
+<option value="Yemen">Yemen</option>
+<option value="Zambia">Zambia</option>
+<option value="Zimbabwe">Zimbabwe</option>
+</select></div>
+      <div class="bvd-full"><label for="bvdDetails">Mô tả sự việc / bằng chứng tham chiếu (không đăng thông tin riêng tư)</label><textarea id="bvdDetails" maxlength="1200" placeholder="Ghi rõ sự việc, thời điểm và nguồn thông tin có thể kiểm chứng. Không nhập số giấy tờ, số điện thoại, địa chỉ nhà hoặc dữ liệu nhạy cảm."></textarea></div>
+    </div>
+    <div style="margin-top:16px;color:#ffe7b5;font-weight:900;font-size:13px">⚖️ Mức xử lý biểu trưng trong website</div>
+    <div class="bvd-levels">
+      <label class="bvd-level"><input type="radio" name="bvdLevel" value="Trần Gian" checked style="width:auto;margin-right:6px"><b>🚫 Bị đày xuống Trần Gian</b>Mức nhắc nhở / cảnh báo biểu trưng.</label>
+      <label class="bvd-level"><input type="radio" name="bvdLevel" value="Âm Phủ" style="width:auto;margin-right:6px"><b>🚫 Bị đày xuống Âm Phủ</b>Mức cảnh cáo nghiêm khắc biểu trưng.</label>
+      <label class="bvd-level"><input type="radio" name="bvdLevel" value="Cõi U Minh" style="width:auto;margin-right:6px"><b>🚫 Bị đày xuống Cõi U Minh</b>Mức xử lý cao nhất mang tính biểu trưng.</label>
+    </div>
+    <label style="display:flex;gap:9px;align-items:flex-start;font-weight:600;color:#d5dced;line-height:1.5"><input id="bvdConfirm" type="checkbox" required style="width:auto;margin-top:3px"> Tôi xác nhận đây là phản ánh thiện chí, không cố ý vu khống, đe dọa hoặc công khai dữ liệu riêng tư của người khác.</label>
+    <div class="bvd-actions">
+      <button class="primary" type="submit">＋ Lưu phản ánh trên thiết bị</button>
+      <button type="reset">Xóa nội dung biểu mẫu</button>
+      <button type="button" id="bvdClear">Xóa toàn bộ phản ánh đã lưu</button>
+    </div>
+    <div class="bvd-status" id="bvdStatus" role="status" aria-live="polite">Chưa có phản ánh mới được lưu.</div>
+  </form>
+  <div class="bvd-records">
+    <div style="font-weight:900;color:#ffe3a6;font-size:16px">📜 SỔ NAM TÀO BẮC ĐẨU</div>
+    <div style="color:#cbd1e3;font-size:11px;margin:5px 0 10px">NHẬT KÝ NGƯỜI BỊ PHẢN ÁNH • Lưu trữ cục bộ trên thiết bị này</div>
+    <div id="bvdJournalCount" class="bvd-note">Tổng số bản ghi: 0</div>
+    <div id="bvdRecords" class="bvd-note">Chưa có dữ liệu.</div>
+  </div>
+  <p class="bvd-note">Lưu ý quan trọng: Ba mức “Trần Gian – Âm Phủ – Cõi U Minh” chỉ là nhãn nội bộ mang tính tưởng tượng, không phải hình phạt có thật và không được dùng để đe dọa ai. Biểu mẫu không xác minh tội lỗi, không tự động gửi tố cáo, không công khai danh tính và không áp dụng chế tài ngoài đời. Dữ liệu chỉ lưu trong Local Storage của trình duyệt này; người dùng thiết bị khác có thể truy cập dữ liệu nếu dùng chung trình duyệt. Chỉ ghi thông tin cần thiết, có căn cứ và được phép sử dụng.</p>
+</section>
+<script id="bao-ve-danh-du-engine">
+(()=>{
+ const KEY='cung_troi_hoa_lac_danh_du_reports_v1';
+ const form=document.getElementById('bvdForm');
+ const status=document.getElementById('bvdStatus');
+ const list=document.getElementById('bvdRecords');
+ const journalCount=document.getElementById('bvdJournalCount');
+ const clear=document.getElementById('bvdClear');
+ if(!form||!status||!list||!clear)return;
+ const getAll=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}};
+ const show=()=>{
+   const items=getAll();
+   if(journalCount)journalCount.textContent='Tổng số bản ghi: '+items.length+' • Nhật ký lưu trên thiết bị hiện tại';
+   list.replaceChildren();
+   if(!items.length){list.textContent='Chưa có dữ liệu trong Sổ Nam Tào Bắc Đẩu.';return}
+   items.slice().reverse().forEach(item=>{
+     const card=document.createElement('div');card.className='bvd-record';
+     const title=document.createElement('strong');title.textContent='Phản ánh • '+item.date;
+     const body=document.createElement('div');
+     body.textContent='Tên: '+(item.name||'Không cung cấp')+' | Ấp: '+(item.hamlet||'—')+' | Xã: '+(item.commune||'—')+' | Tỉnh: '+(item.province||'—')+' | Phạm vi: '+item.scope+' | Mức biểu trưng: '+item.level+' | Nội dung: '+(item.details||'Không có mô tả');
+     card.append(title,body);list.append(card);
+   });
+ };
+ form.addEventListener('submit',e=>{
+   e.preventDefault();
+   if(!document.getElementById('bvdConfirm').checked){status.textContent='Vui lòng xác nhận nguyên tắc phản ánh thiện chí.';return}
+   const enteredName=document.getElementById('bvdName').value.trim();
+   const normalizedName=enteredName.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d');
+   const prohibitedExact = [
+     'nguyen duy khang',
+     'khang',
+     'cop',
+     'huong',
+     'nguyen thi huong',
+     'pham van minh',
+     'pham dang hong anh',
+     'dang thi hong lac',
+     'dang huu hoa',
+     'dang thi hop',
+     'trieu thi nuoi',
+     'nguyen van cong',
+     'huynh thi dong',
+     'pham minh tam',
+     'pham thi van',
+     'nguyen van hung',
+     'nguyen van tung',
+     'huynh thi mong thuy',
+     'le dong xuan',
+     'ho van khang',
+     'le nguyen tuong vy',
+     'le duy sang',
+     'mai thanh sang',
+     'ho the van',
+     'phung thanh do',
+     'to lam',
+     'duong ai vy',
+     'nguyen khac dong',
+     'pham dang phuong anh',
+     'nguyen hai dang',
+     'nguyen anh khoa',
+     'nguyen thi tra my',
+     'dinh anh kiet',
+     'tran thanh tung',
+     'le hong quyen',
+     'chau tuong vy',
+     'nguyen nhat duy',
+     'nguyen van son',
+     'nguyen thi sen',
+     'nguyen thi tim',
+     'nguyen thi nau',
+     'nguyen hoai an'
+   ];
+   if(prohibitedExact.includes(normalizedName)){
+     status.textContent='🚫 Tên này nằm trong danh sách không được phép nhập. Hệ thống không lưu phản ánh với tên này.';
+     document.getElementById('bvdName').focus();
+     return;
+   }
+   const selected=form.querySelector('input[name="bvdLevel"]:checked');
+   const item={
+     date:new Date().toLocaleString('vi-VN'),
+     name:enteredName,
+     hamlet:document.getElementById('bvdHamlet').value.trim(),
+     commune:document.getElementById('bvdCommune').value.trim(),
+     province:document.getElementById('bvdProvince').value.trim(),
+     scope:document.getElementById('bvdScope').value,
+     details:document.getElementById('bvdDetails').value.trim(),
+     level:selected?selected.value:'Trần Gian'
+   };
+   try{
+     const items=getAll();items.push(item);localStorage.setItem(KEY,JSON.stringify(items));
+     status.textContent='Đã lưu phản ánh cục bộ. Đây chưa phải kết luận vi phạm.';
+     form.reset();show();
+   }catch{status.textContent='Không thể lưu. Bộ nhớ trình duyệt có thể đã đầy hoặc bị tắt.'}
+ });
+ clear.addEventListener('click',()=>{
+   if(!confirm('Bạn có chắc muốn xóa toàn bộ phản ánh đã lưu trên trình duyệt này?'))return;
+   try{localStorage.removeItem(KEY);status.textContent='Đã xóa dữ liệu phản ánh trên thiết bị này.';show()}
+   catch{status.textContent='Không thể xóa dữ liệu.'}
+ });
+ show();
+})();
+</script>
+
+
+<style id="thong-tin-ngoc-hoang-style">
+#thongTinNgocHoangDaiDe{width:min(1080px,calc(100% - 28px));margin:24px auto;padding:clamp(18px,3vw,28px);border:1px solid rgba(255,218,145,.48);border-radius:24px;background:radial-gradient(ellipse at top,#594326 0%,#24213b 46%,#10172b 100%);color:#f6f0e5;box-shadow:0 18px 55px #0006}
+#thongTinNgocHoangDaiDe .thd-kicker{text-align:center;color:#a5f5e8;font-size:10px;letter-spacing:.2em;font-weight:900}
+#thongTinNgocHoangDaiDe h2{text-align:center;color:#ffe4a8;font-size:clamp(21px,4vw,30px);margin:9px 0}
+#thongTinNgocHoangDaiDe .thd-sub{text-align:center;color:#cbd3e5;font-size:12px;line-height:1.7;max-width:780px;margin:0 auto 18px}
+#thongTinNgocHoangDaiDe .thd-profile{max-width:760px;margin:0 auto 18px;padding:18px;border:1px solid #f5d58a66;border-radius:18px;background:linear-gradient(135deg,#fff2c51c,#ffffff08);text-align:center}
+#thongTinNgocHoangDaiDe .thd-crown{font-size:38px}
+#thongTinNgocHoangDaiDe .thd-name{font-size:clamp(19px,4vw,26px);font-weight:950;color:#fff0c7;margin:7px 0}
+#thongTinNgocHoangDaiDe .thd-title{display:inline-block;padding:8px 15px;border-radius:999px;background:linear-gradient(110deg,#fff0bd,#c9913e);color:#291b08;font-weight:950;font-size:13px}
+#thongTinNgocHoangDaiDe .thd-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;text-align:left}
+#thongTinNgocHoangDaiDe .thd-field{padding:12px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff09}
+#thongTinNgocHoangDaiDe .thd-field small{display:block;color:#aebbd2;font-size:10px;margin-bottom:4px}
+#thongTinNgocHoangDaiDe .thd-field strong{color:#fff0ca;font-size:13px}
+#thongTinNgocHoangDaiDe .thd-section{margin-top:18px;color:#ffe3a5;font-size:14px;font-weight:900}
+#thongTinNgocHoangDaiDe .thd-realms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+#thongTinNgocHoangDaiDe .thd-realm{padding:12px 10px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff09;color:#e6eaf4;font-size:12px;text-align:center}
+#thongTinNgocHoangDaiDe .thd-note{margin-top:16px;padding:12px;border-left:3px solid #e8bd6b;background:#ffffff09;color:#bac5dc;font-size:11px;line-height:1.7}
+@media(max-width:620px){#thongTinNgocHoangDaiDe .thd-fields{grid-template-columns:1fr}#thongTinNgocHoangDaiDe .thd-realms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="thongTinNgocHoangDaiDe" aria-labelledby="thdTitle">
+  <div class="thd-kicker">CUNG TRỜI HÓA LẠC • CELESTIAL PROFILE</div>
+  <h2 id="thdTitle">👑 THÔNG TIN MỚI • NGỌC HOÀNG ĐẠI ĐẾ</h2>
+  <p class="thd-sub">Hồ sơ nhân vật và chức vụ theo nội dung / thế giới giả tưởng được thiết lập trong website Cung Trời Hóa Lạc.</p>
+  <div class="thd-profile">
+    <div class="thd-crown">👑</div>
+    <div class="thd-name">Nguyễn Duy Khang</div>
+    <div style="color:#d8dced;font-size:12px;margin:4px 0 12px">Tên thường gọi dưới Trần Gian: <strong style="color:#fff0c7">Cọp</strong></div>
+    <div class="thd-title">NGỌC HOÀNG ĐẠI ĐẾ</div>
+    <div class="thd-fields">
+      <div class="thd-field"><small>HỌ VÀ TÊN</small><strong>Nguyễn Duy Khang</strong></div>
+      <div class="thd-field"><small>TÊN THƯỜNG GỌI DƯỚI TRẦN GIAN</small><strong>Cọp</strong></div>
+      <div class="thd-field"><small>CHỨC VỤ TRONG CUNG TRỜI HÓA LẠC</small><strong>Ngọc Hoàng Đại Đế</strong></div>
+      
+      <div class="thd-field"><small>PHẠM VI QUẢN LÝ THEO THIẾT LẬP</small><strong>Tất cả các cõi trong thế giới Tâm Linh</strong></div>
+    </div>
+  </div>
+  <div class="thd-section">🌌 PHẠM VI QUẢN LÝ • CÁC CÕI</div>
+  <div class="thd-realms">
+    <div class="thd-realm">☁️ Tất cả các cõi</div>
+    <div class="thd-realm">✨ Tiên giới</div>
+    <div class="thd-realm">⚡ Thần giới</div>
+    <div class="thd-realm">🪷 Phật giới</div>
+    <div class="thd-realm">🏵️ Thánh giới</div>
+    <div class="thd-realm">🔥 Âm phủ</div>
+    <div class="thd-realm">🌏 Cõi người</div>
+    <div class="thd-realm">⚔️ Atula</div>
+    <div class="thd-realm">🐾 Súc sanh</div>
+    <div class="thd-realm">👻 Ngạ quỷ</div>
+  </div>
+  <div class="thd-note">Ghi chú: Đây là hồ sơ nhân vật / chức danh thuộc nội dung sáng tạo của website, không phải xác nhận về chức vụ, quyền quản lý hay thẩm quyền thực tế đối với con người, tôn giáo hoặc các cộng đồng ngoài đời.</div>
+</section>
+
 </body></html>
