@@ -5673,6 +5673,8 @@ body.celestial-barrier-on .realm{box-shadow:0 24px 80px #0008,0 0 28px #e9c66b33
       <label class="bvd-level"><input type="radio" name="bvdLevel" value="Trần Gian" checked style="width:auto;margin-right:6px"><b>🚫 Bị đày xuống Trần Gian</b>Mức nhắc nhở / cảnh báo biểu trưng.</label>
       <label class="bvd-level"><input type="radio" name="bvdLevel" value="Âm Phủ" style="width:auto;margin-right:6px"><b>🚫 Bị đày xuống Âm Phủ</b>Mức cảnh cáo nghiêm khắc biểu trưng.</label>
       <label class="bvd-level"><input type="radio" name="bvdLevel" value="Cõi U Minh" style="width:auto;margin-right:6px"><b>🚫 Bị đày xuống Cõi U Minh</b>Mức xử lý cao nhất mang tính biểu trưng.</label>
+      <label class="bvd-level"><input type="radio" name="bvdLevel" value="Hóa Thành Cây, Cối" style="width:auto;margin-right:6px"><b>🚫 Bị Đày Xuống Hóa Thành Cây, Cối</b>Mức xử lý biểu trưng trong nội dung sáng tạo của website.</label>
+      <label class="bvd-level"><input type="radio" name="bvdLevel" value="Hóa Thành Súc Vật" style="width:auto;margin-right:6px"><b>🚫 Bị Đày Xuống Hóa Thành Súc Vật</b>Mức xử lý biểu trưng trong nội dung sáng tạo của website.</label>
     </div>
     <label style="display:flex;gap:9px;align-items:flex-start;font-weight:600;color:#d5dced;line-height:1.5"><input id="bvdConfirm" type="checkbox" required style="width:auto;margin-top:3px"> Tôi xác nhận đây là phản ánh thiện chí, không cố ý vu khống, đe dọa hoặc công khai dữ liệu riêng tư của người khác.</label>
     <div class="bvd-actions">
@@ -5854,7 +5856,19 @@ body.celestial-barrier-on .realm{box-shadow:0 24px 80px #0008,0 0 28px #e9c66b33
 <section id="thongTinNgocHoangDaiDe" aria-labelledby="thdTitle">
   <div class="thd-kicker">CUNG TRỜI HÓA LẠC • CELESTIAL PROFILE</div>
   <h2 id="thdTitle">👑 THÔNG TIN MỚI • NGỌC HOÀNG ĐẠI ĐẾ</h2>
+  <div id="thdKeyGate" style="max-width:520px;margin:14px auto;padding:18px;border:1px solid #e8bd6b88;border-radius:16px;background:#111a31;text-align:center">
+    <div style="font-size:22px">🔐 👑</div>
+    <h3 style="color:#ffe1a0;margin:8px 0">THÔNG TIN NGỌC HOÀNG ĐẠI ĐẾ ĐANG KHÓA</h3>
+    <p style="color:#cbd1e3;font-size:12px;line-height:1.6">Nhập KEY duy nhất để xem thông tin.</p>
+    <form id="thdKeyForm">
+      <input id="thdAccessKey" type="password" autocomplete="off" required maxlength="40" placeholder="Nhập KEY truy cập" style="box-sizing:border-box;width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff40;background:#0b1224;color:white">
+      <button class="primary" type="submit" style="margin-top:10px;width:100%">🔓 MỞ KHÓA THÔNG TIN</button>
+    </form>
+    <div id="thdKeyStatus" role="status" style="font-size:12px;color:#ffd1a1;margin-top:9px"></div>
+  </div>
+  <div id="thdProtectedContent" style="display:none">
   <p class="thd-sub">Hồ sơ nhân vật và chức vụ theo nội dung / thế giới giả tưởng được thiết lập trong website Cung Trời Hóa Lạc.</p>
+  <div style="text-align:center;margin:10px 0 14px"><button type="button" id="thdRelock">🔒 KHÓA LẠI THÔNG TIN</button></div>
   <div class="thd-profile">
     <div class="thd-crown">👑</div>
     <div class="thd-name">Nguyễn Duy Khang</div>
@@ -5886,6 +5900,46 @@ body.celestial-barrier-on .realm{box-shadow:0 24px 80px #0008,0 0 28px #e9c66b33
     <div class="thd-realm">👻 Ngạ quỷ</div>
   </div>
   <div class="thd-note">Ghi chú: Đây là hồ sơ nhân vật / chức danh thuộc nội dung sáng tạo của website, không phải xác nhận về chức vụ, quyền quản lý hay thẩm quyền thực tế đối với con người, tôn giáo hoặc các cộng đồng ngoài đời.</div>
+  </div>
 </section>
+
+
+<script id="thong-tin-ngoc-hoang-key-engine">
+(()=>{
+  const KEY_VALUE='Khangpanh68';
+  const STATE_KEY='cthl_thd_unlocked_v1';
+  const gate=document.getElementById('thdKeyGate');
+  const content=document.getElementById('thdProtectedContent');
+  const form=document.getElementById('thdKeyForm');
+  const input=document.getElementById('thdAccessKey');
+  const status=document.getElementById('thdKeyStatus');
+  const relock=document.getElementById('thdRelock');
+  if(!gate||!content||!form||!input||!status||!relock)return;
+  const render=()=>{
+    const open=localStorage.getItem(STATE_KEY)==='yes';
+    gate.style.display=open?'none':'block';
+    content.style.display=open?'block':'none';
+  };
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(input.value===KEY_VALUE){
+      localStorage.setItem(STATE_KEY,'yes');
+      input.value='';
+      status.textContent='';
+      render();
+    }else{
+      status.textContent='KEY không chính xác. Thông tin vẫn đang khóa.';
+      input.select();
+    }
+  });
+  relock.addEventListener('click',()=>{
+    localStorage.removeItem(STATE_KEY);
+    status.textContent='Thông tin đã được khóa lại.';
+    render();
+    gate.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  render();
+})();
+</script>
 
 </body></html>
