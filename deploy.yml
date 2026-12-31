@@ -2,8 +2,7 @@ name: Deploy website to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: "pages"
   cancel-in-progress: true
 
 jobs:
@@ -22,13 +21,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure GitHub Pages
+      - name: Prepare static website
+        run: |
+          if [ -f "index_nguyen_than.html" ]; then
+            cp "index_nguyen_than.html" "index.html"
+          elif [ ! -f "index.html" ]; then
+            echo "Không tìm thấy index.html hoặc index_nguyen_than.html"
+            exit 1
+          fi
+
+      - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload website artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: "."
 
   deploy:
     environment:
