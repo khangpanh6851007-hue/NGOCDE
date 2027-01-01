@@ -1,33 +1,29 @@
-# Cổng Thiên Giới Số – Ngọc Hoàng Đại Đế
+# CỔNG THIÊN GIỚI SỐ V5000 – GOLDEN DIVINE ULTRA
 
-Website HTML tĩnh, giao diện tiếng Việt, có thể triển khai miễn phí bằng GitHub Pages.
+Website HTML tĩnh, hỗ trợ GitHub Pages.
 
-## Cấu trúc GitHub
+## Cách triển khai
+
+1. Tạo repository GitHub mới.
+2. Tải `index_tiger.html` lên thư mục gốc.
+3. Tải workflow trong gói này lên đúng đường dẫn `.github/workflows/deploy.yml`.
+4. Tải `README.md` lên thư mục gốc.
+5. Push lên nhánh `main`. GitHub Actions sẽ tự triển khai website.
+6. Nếu cần, vào **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai.
+
+Workflow tự sao chép `index_tiger.html` thành `index.html` trước khi xuất bản.
+
+## Cấu trúc
 
 ```text
 .
-├── index_nguyen_than.html
+├── index_tiger.html
 ├── README.md
 └── .github/
     └── workflows/
         └── deploy.yml
 ```
 
-## Cách đưa website lên GitHub Pages
-
-1. Tạo một repository GitHub mới.
-2. Tải lên file website `index_nguyen_than.html` cùng `README.md`.
-3. Tạo đúng đường dẫn `.github/workflows/deploy.yml` và tải file workflow vào đó.
-4. Vào **Settings → Actions → General**, cho phép workflow có quyền ghi nếu repository đang giới hạn quyền.
-5. Vào **Settings → Pages**, chọn **GitHub Actions** làm nguồn triển khai.
-6. Đẩy commit lên nhánh `main`. Workflow sẽ tự chạy và xuất bản website.
-
-Workflow tự tạo bản `index.html` từ `index_nguyen_than.html` khi triển khai, vì GitHub Pages cần trang chủ có tên `index.html`.
-
-## Cập nhật website
-
-Mỗi lần cập nhật, thay file `index_nguyen_than.html` trong repository rồi commit/push lên nhánh `main`. GitHub Actions sẽ tự triển khai lại.
-
 ## Lưu ý
 
-Website hiện là ứng dụng HTML chạy phía trình duyệt. Các dữ liệu Local Storage chỉ lưu trên thiết bị/trình duyệt đang sử dụng, không tự đồng bộ giữa nhiều thiết bị. Không đưa mật khẩu, KEY bí mật hoặc dữ liệu cá nhân nhạy cảm vào mã nguồn công khai.
+Đây là website frontend tĩnh. Dữ liệu Local Storage chỉ nằm trên trình duyệt hiện tại, không tự đồng bộ giữa các thiết bị. Xác thực và phân quyền an toàn cần backend riêng.
