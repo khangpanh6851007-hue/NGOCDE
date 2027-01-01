@@ -6027,6 +6027,19 @@ $('reset').addEventListener('click',()=>{if(confirm('Đặt lại toàn bộ d�
 #v7000 .v7-progress{height:9px;background:#393020;border-radius:20px;overflow:hidden;margin:8px 0}.v7-progress span{display:block;height:100%;background:linear-gradient(90deg,#a87921,#ffe69b);width:0}
 #v7000 .v7-note{padding:11px;border-left:3px solid #d5ae50;background:#2a2111;border-radius:8px;color:#dfd0a9;font-size:.85rem}
 @media(max-width:560px){#v7000{margin:18px 8px;padding:13px;border-radius:17px}#v7000 .v7-hero{padding:16px}#v7000 .v7-item{flex-direction:column}}
+
+/* Gold Ultra V7000 — Vạn Giới Treasure Lock */
+.v7-treasure-lock{margin:14px 0;padding:22px;border:1px solid rgba(255,215,0,.58);border-radius:18px;background:linear-gradient(145deg,#302108,#17151b 68%,#28200e);text-align:center;box-shadow:inset 0 0 28px rgba(255,215,0,.10),0 10px 28px rgba(0,0,0,.28)}
+.v7-lock-emblem{font-size:42px;filter:drop-shadow(0 0 12px #d8a928)}
+.v7-treasure-lock h4{margin:8px 0;color:#ffdf7e;letter-spacing:1px}
+.v7-treasure-lock form{max-width:440px;margin:16px auto 0;text-align:left}
+.v7-treasure-lock input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px;border:1px solid #b98a25;border-radius:10px;background:#100f12;color:#fff}
+.v7-treasure-lock form button{width:100%;margin-top:12px;padding:13px;border:1px solid #ffe8a1;border-radius:10px;background:linear-gradient(120deg,#8c620d,#ffe08a,#b17b12);color:#241700;font-weight:900}
+.v7-treasure-lock small{display:block;margin-top:12px;opacity:.72}
+.v7-lock-error{min-height:1.3em;color:#ff7777;font-weight:700}
+.v7-unlocked-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0;color:#ffdc75;font-weight:900}
+.v7-treasure-unlocked[hidden]{display:none!important}
+
 </style>
 <section id="v7000" aria-labelledby="v7000-title">
   <div class="v7-hero">
@@ -6080,7 +6093,22 @@ $('reset').addEventListener('click',()=>{if(confirm('Đặt lại toàn bộ d�
     <div class="v7-card">
       <h3>💎 Kho báu Vạn Giới</h3>
       <p class="v7-muted">Bộ sưu tập biểu trưng trong thế giới sáng tạo.</p>
+      <div class="v7-treasure-lock" id="v7-treasure-lock">
+      <div class="v7-lock-emblem">🔐</div>
+      <h4>THIÊN KHỐ VẠN GIỚI ĐANG KHÓA</h4>
+      <p>Chỉ dành cho tài khoản ************. Nhập KEY để mở quyền truy cập.</p>
+      <form id="v7-treasure-key-form" autocomplete="off">
+        <label for="v7-treasure-key">KEY truy cập</label>
+        <input id="v7-treasure-key" type="password" maxlength="80" placeholder="**********************" required>
+        <button type="submit">🔓 MỞ KHO BÁU</button>
+      </form>
+      <p class="v7-lock-error" id="v7-treasure-key-error" role="alert" aria-live="polite"></p>
+      <small>Trạng thái mở khóa được lưu trên trình duyệt hiện tại.</small>
+    </div>
+    <div class="v7-treasure-unlocked" id="v7-treasure-unlocked" hidden>
+      <div class="v7-unlocked-head"><span>✨ ĐÃ MỞ KHÓA KHO BÁU</span><button type="button" class="secondary" id="v7-treasure-lock-again">🔒 Khóa lại</button></div>
       <div class="v7-list" id="v7-treasures"></div>
+    </div>
     </div>
   </div>
   <div class="v7-card">
@@ -6100,6 +6128,15 @@ $('reset').addEventListener('click',()=>{if(confirm('Đặt lại toàn bộ d�
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const KEY='celestial_v7000_vanjoi_data';
+const TREASURE_ACCESS_KEY='KhangPanh68';
+const TREASURE_UNLOCK_KEY='celestial_v7000_treasure_unlocked';
+const isTreasureUnlocked=()=>localStorage.getItem(TREASURE_UNLOCK_KEY)==='1';
+function syncTreasureLock(){
+ const lock=document.getElementById('v7-treasure-lock');
+ const panel=document.getElementById('v7-treasure-unlocked');
+ if(lock)lock.hidden=isTreasureUnlocked();
+ if(panel)panel.hidden=!isTreasureUnlocked();
+}
 const halls=['Ngọc Hoàng Đại Điện','Điện Thiên Đạo','Điện Nam Tào','Điện Bắc Đẩu','Điện Thiên Thư','Điện Công Đức','Điện Tâm Nguyện','Điện Phước Lộc','Điện Thiên Mệnh','Điện Thần Binh','Điện Linh Thú','Điện Thiên Hà','Điện Nhật Nguyệt','Điện Vạn Niên','Điện Cộng Đồng','Điện Thành Tựu','Điện Thiên Khố','Điện An Ninh','Điện Truyền Tin','Điện Thiên Lịch','Điện Đại Hội','Điện Tri Thức','Điện Tuệ Giác','Điện Hộ Sinh','Điện Hòa Bình','Điện Thiên Ân','Điện Bảo Vật','Điện Long Môn','Điện Phượng Các','Điện Tinh Tú','Điện Cửu Thiên','Điện Vô Cực','Điện Hoàng Kim','Điện Vạn Giới','Điện Tối Cao','Điện Vĩnh Hằng'];
 const treasures=['Ngọc Tỷ Vạn Giới','Long Ấn Chí Tôn','Kim Liên Bảo Tọa','Thiên Thư Vô Tự','Kiếm Lệnh Thiên Đình','Minh Châu Nhật Nguyệt','Vương Miện Đại Thiên Tôn','Bản Đồ Vạn Giới'];
 const defaults=()=>({edicts:[],tasks:[],merits:[],owned:[],visited:[]});
@@ -6123,7 +6160,19 @@ $('v7-edict-form').addEventListener('submit',e=>{e.preventDefault();data.edicts.
 $('v7-task-form').addEventListener('submit',e=>{e.preventDefault();data.tasks.push({title:$('v7-task-title').value.trim(),done:false});e.target.reset();save()});
 $('v7-merit-form').addEventListener('submit',e=>{e.preventDefault();data.merits.push({note:$('v7-merit-note').value.trim(),points:Number($('v7-merit-points').value),date:new Date().toLocaleString('vi-VN')});e.target.reset();$('v7-merit-points').value=100;save()});
 document.addEventListener('change',e=>{if(e.target.matches('[data-task]')){const i=+e.target.dataset.task;if(data.tasks[i]){data.tasks[i].done=e.target.checked;save()}}});
-document.addEventListener('click',e=>{const d=e.target.dataset;if(d.delEdict!==undefined){data.edicts.splice(+d.delEdict,1);save()}if(d.delTask!==undefined){data.tasks.splice(+d.delTask,1);save()}if(d.own!==undefined){const v=treasures[+d.own];if(data.owned.includes(v))data.owned=data.owned.filter(x=>x!==v);else data.owned.push(v);save()}});
+document.getElementById('v7-treasure-key-form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const field=document.getElementById('v7-treasure-key');
+ const error=document.getElementById('v7-treasure-key-error');
+ if(field.value===TREASURE_ACCESS_KEY){
+  localStorage.setItem(TREASURE_UNLOCK_KEY,'1');
+  field.value='';error.textContent='';syncTreasureLock();
+ }else{error.textContent='KEY không chính xác. Vui lòng thử lại.';field.select();}
+});
+document.getElementById('v7-treasure-lock-again').addEventListener('click',()=>{
+ localStorage.removeItem(TREASURE_UNLOCK_KEY);syncTreasureLock();
+});
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.delEdict!==undefined){data.edicts.splice(+d.delEdict,1);save()}if(d.delTask!==undefined){data.tasks.splice(+d.delTask,1);save()}if(d.own!==undefined){if(!isTreasureUnlocked()){alert('Kho báu đang khóa. Hãy nhập KEY để tiếp tục.');return}const v=treasures[+d.own];if(data.owned.includes(v))data.owned=data.owned.filter(x=>x!==v);else data.owned.push(v);save()}});
 $('v7-export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'CungTroiHoaLac',version:'V7000',data},null,2)],{type:'application/json'});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='v7000-van-gioi-chi-ton-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('v7-import').addEventListener('click',()=>$('v7-file').click());
 $('v7-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text()),d=j.data;if(!d||!['edicts','tasks','merits','owned','visited'].every(k=>Array.isArray(d[k])))throw Error('invalid');data={...defaults(),...d};save();alert('Đã khôi phục dữ liệu V7000.')}catch(_){alert('Tệp JSON không đúng định dạng sao lưu V7000.')}e.target.value=''});
